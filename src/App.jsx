@@ -1,6 +1,5 @@
 import Header from './components/Header.jsx'
 import Hero from './components/Hero.jsx'
-import Marquee from './components/Marquee.jsx'
 import Facts from './components/Facts.jsx'
 import About from './components/About.jsx'
 import Products from './components/Products.jsx'
@@ -19,9 +18,8 @@ export default function App() {
       <Header />
       <main>
         <Hero />
-        <Marquee />
-        <Facts />
         <About />
+        <Facts />
         <Products />
         <Sourcing />
         <WhyUs />

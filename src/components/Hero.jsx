@@ -1,13 +1,20 @@
-import Art from './Art.jsx'
 import Icon from './Icon.jsx'
+import { PHOTOS, PRODUCTS } from '../data.js'
+
+const TILES = [
+  { title: 'Nashik Onions', sub: 'Graded and cured for export', image: PRODUCTS[0].image },
+  { title: 'Guntur Chillies', sub: 'Green and dried red', image: PRODUCTS[2].image },
+  { title: 'Telangana and AP Rice', sub: 'Milled to specification', image: PRODUCTS[3].image },
+]
 
 export default function Hero() {
   return (
     <section id="top" className="hero">
-      <div className="hero__grid" aria-hidden="true" />
+      <div className="hero__bg" style={{ backgroundImage: `url(${PHOTOS.hero})` }} role="img" aria-label="Green crop fields in India" />
+      <div className="hero__shade" aria-hidden="true" />
       <div className="container hero__inner">
         <div className="hero__copy">
-          <span className="pill"><span className="pill__dot" /> India · Global export partner</span>
+          <span className="pill"><span className="pill__dot" /> Indian agri exporters</span>
           <h1>From Indian farms to <em>global markets.</em></h1>
           <p>
             Avenqro exports Nashik onions, Guntur chillies and premium rice from Telangana and Andhra Pradesh to importers in the UAE,
@@ -15,22 +22,18 @@ export default function Hero() {
           </p>
           <div className="hero__actions">
             <a href="#contact" className="btn btn--gold btn--lg">Request a quote <Icon name="arrow" size={18} /></a>
-            <a href="#products" className="btn btn--ghost btn--lg">Explore products</a>
+            <a href="#products" className="btn btn--outline btn--lg">Learn more <Icon name="arrow" size={18} /></a>
           </div>
-          <ul className="hero__trust">
-            <li><Icon name="shield" size={20} color="var(--gold)" /> Quality inspected</li>
-            <li><Icon name="file" size={20} color="var(--gold)" /> Full export documents</li>
-            <li><Icon name="ship" size={20} color="var(--gold)" /> Sea and air freight</li>
-          </ul>
         </div>
-
-        <div className="hero__art" aria-label="Avenqro products">
-          <div className="arch arch--a"><Art kind="onion" /><span className="arch__tag">Nashik</span></div>
-          <div className="arch arch--b"><Art kind="red" /><span className="arch__tag">Guntur</span></div>
-          <div className="arch arch--c"><Art kind="rice" /><span className="arch__tag">Telangana · AP</span></div>
-          <div className="float float--1"><span className="float__dot" /> Shipping to UAE · Qatar · UK · Europe</div>
-          <div className="float float--2"><Icon name="shield" size={18} color="var(--gold)" /> Graded and inspected</div>
-        </div>
+      </div>
+      <div className="container hero__tiles">
+        {TILES.map((t) => (
+          <a href="#products" className="tile" key={t.title}>
+            <img src={t.image} alt="" loading="lazy" />
+            <span className="tile__shade" aria-hidden="true" />
+            <span className="tile__text"><strong>{t.title}</strong><small>{t.sub}</small></span>
+          </a>
+        ))}
       </div>
     </section>
   )

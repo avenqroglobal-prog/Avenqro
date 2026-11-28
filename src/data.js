@@ -1,6 +1,18 @@
 // All editable business content lives here.
 // To add a real photo, put it in /public/images and set the `image` field, e.g. image: '/images/onions.jpg'
 
+// Free-to-use photos (Unsplash License). Replace with the client's own photos any time:
+// put files in /public/images and use e.g. '/images/onions.jpg' instead of photo('...').
+const photo = (id, w = 1200) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`
+export const PHOTOS = {
+  hero: photo('1753018302272-282d3ea2c430', 2200),
+  onions: photo('1639172486437-28d0e1ce6493'),
+  green: photo('1504394448285-7adeab975d7d'),
+  red: photo('1752007085497-e835495e2e25'),
+  rice: photo('1561504935-4e7d4516a2d1'),
+  port: photo('1769144256181-698b8f807066', 2000),
+}
+
 export const BRAND = {
   name: 'Avenqro',
   tagline: 'Imports & Exports',
@@ -41,7 +53,7 @@ export const PRODUCTS = [
     name: 'Onions',
     origin: 'Nashik',
     description: 'Firm, well-cured onions graded by size and packed in mesh bags or cartons for long sea voyages.',
-    image: null,
+    image: PHOTOS.onions,
     art: 'onion',
     tone: '#EBDDC3',
   },
@@ -49,7 +61,7 @@ export const PRODUCTS = [
     name: 'Green chilli',
     origin: 'Guntur',
     description: 'Fresh, bright green chillies picked and packed to hold colour and quality in transit.',
-    image: null,
+    image: PHOTOS.green,
     art: 'green',
     tone: '#DCE8CF',
   },
@@ -57,7 +69,7 @@ export const PRODUCTS = [
     name: 'Red chilli',
     origin: 'Guntur',
     description: 'Dried red chillies with consistent colour and heat, cleaned and packed dry.',
-    image: null,
+    image: PHOTOS.red,
     art: 'red',
     tone: '#F1D6CE',
   },
@@ -65,7 +77,7 @@ export const PRODUCTS = [
     name: 'Rice',
     origin: 'Telangana · Andhra Pradesh',
     description: 'Quality rice milled and sorted to specification, in retail and bulk packing.',
-    image: null,
+    image: PHOTOS.rice,
     art: 'rice',
     tone: '#F1E8D0',
   },

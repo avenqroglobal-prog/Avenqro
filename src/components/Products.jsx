@@ -8,14 +8,17 @@ function ProductCard({ product, index }) {
   return (
     <Reveal as="article" className="card product" delay={index * 90}>
       <div className="product__media" style={{ background: product.tone }}>
-        <span className="product__index">0{index + 1}</span>
         {product.image
           ? <img src={product.image} alt={product.name} loading="lazy" />
           : <Art kind={product.art} className="product__art" />}
-        <span className="product__origin"><Icon name="pin" size={14} /> {product.origin}</span>
+        <span className="product__shade" aria-hidden="true" />
+        <span className="product__index">0{index + 1}</span>
+        <div className="product__caption">
+          <span className="product__origin"><Icon name="pin" size={14} /> {product.origin}</span>
+          <h3>{product.name}</h3>
+        </div>
       </div>
       <div className="product__body">
-        <h3>{product.name}</h3>
         <p>{product.description}</p>
         <dl className="product__specs">
           <div><dt>Destinations</dt><dd>{DESTINATIONS.join(' · ')}</dd></div>
