@@ -20,9 +20,9 @@ export const BRAND = {
 
 export const CONTACT = {
   email: 'Avenqro.global@gmail.com', // enquiry form opens a prefilled mail to this address
-  phone: '+91 79957 60241', // primary number (shown in header and footer)
+  phone: '+91 99085 90305', // direct line: calls from header, footer and call button
   address: '8-3-3, Nizampeta, Khammam, Telangana 507001, India',
-  whatsapp: '917995760241', // digits with country code, e.g. 919876543210. A floating WhatsApp button appears when set.
+  whatsapp: '919908590305', // digits with country code, e.g. 919876543210. A floating WhatsApp button appears when set.
   mapUrl: '', // a Google Maps link to the office. A Get directions link appears when set.
 }
 

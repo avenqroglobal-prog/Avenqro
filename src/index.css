@@ -1105,3 +1105,14 @@ html,body{max-width:100%;overflow-x:hidden}
   .logo--center .logo__sub{font-size:8.5px;letter-spacing:.12em;gap:6px}
   .logo--center .logo__sub::before,.logo--center .logo__sub::after{width:10px}
 }
+
+/* direct line: call + WhatsApp */
+.fab--call{bottom:154px;background:var(--forest);color:var(--accent-l);border-radius:50%;border:1px solid rgba(227,182,92,.5)}
+.fab--call:hover{background:var(--forest-d)}
+#contact .contact__phones dd.contact__direct{flex-direction:row;flex-wrap:wrap;gap:8px}
+#contact .contact__direct .cd{align-self:auto;display:inline-flex;align-items:center;padding:10px 16px;border-radius:999px;font-size:14.5px;font-weight:700;border:0;color:#0B1B36}
+#contact .contact__direct .cd--call{background:linear-gradient(135deg,#F7E3B0,var(--accent-l))}
+#contact .contact__direct .cd--wa{background:#25D366;color:#fff}
+#contact .contact__direct .cd:hover{color:#0B1B36;filter:brightness(1.06)}
+#contact .contact__direct .cd--wa:hover{color:#fff}
+#contact .contact__phones .contact__more{margin-top:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.14);color:#9FB0C8}
