@@ -7,7 +7,7 @@ const SLIDES = [
   { kicker: 'Direct from Guntur', title: 'Green & red chilli', text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
   { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
 ]
-const DELAY = 6500
+const DELAY = 4500
 
 export default function Hero() {
   const [i, setI] = useState(0)
@@ -43,7 +43,7 @@ export default function Hero() {
               <span className="slide__kicker">{s.kicker}</span>
               <h1 className="slide__title" aria-label={s.title}>
                 {s.title.split(' ').map((w, k) => (
-                  <span className="word" aria-hidden="true" key={k}><span style={{ animationDelay: `${0.45 + k * 0.09}s` }}>{w}</span></span>
+                  <span className="word" aria-hidden="true" key={k}><span style={{ animationDelay: `${0.15 + k * 0.05}s` }}>{w}</span></span>
                 ))}
               </h1>
               <p className="slide__text">{s.text}</p>
