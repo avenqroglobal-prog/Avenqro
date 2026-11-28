@@ -14,7 +14,7 @@ export function useReveal() {
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })
     els.forEach((el) => {
       const sibs = [...el.parentElement.children].filter((c) => c.matches(SELECTOR))
-      el.style.setProperty('--d', `${Math.max(0, sibs.indexOf(el)) * 50}ms`)
+      el.style.setProperty('--d', `${Math.max(0, sibs.indexOf(el)) * 30}ms`)
       el.classList.add('reveal')
       io.observe(el)
     })
