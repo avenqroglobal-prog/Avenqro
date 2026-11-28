@@ -1,4 +1,5 @@
 import SectionHead from './SectionHead.jsx'
+import { PHOTOS } from '../data.js'
 
 const I = (d) => (
   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="square" aria-hidden="true">{d}</svg>
@@ -12,9 +13,9 @@ const SERVICES = [
 
 export default function Services() {
   return (
-    <section id="services" className="section section--alt">
+    <section id="services" className="section section--photo" style={{ backgroundImage: `url(${PHOTOS.port})` }}>
       <div className="container">
-        <SectionHead no="02" label="What we do" title="Everything an importer needs, handled by one team." />
+        <SectionHead light center no="02" label="What we do" title="Everything an importer needs, handled by one team." />
         <div className="services">
           {SERVICES.map((s) => (
             <article className="service" key={s.title}>
