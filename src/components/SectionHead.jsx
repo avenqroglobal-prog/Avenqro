@@ -1,8 +1,8 @@
-export default function SectionHead({ eyebrow, title, dark = false, children }) {
+export default function SectionHead({ no, label, title, children }) {
   return (
-    <div className={`section-head ${dark ? 'section-head--dark' : ''}`}>
-      <div className="section-head__text">
-        <span className="eyebrow">{eyebrow}</span>
+    <div className="head">
+      <div className="head__main">
+        <span className="head__label"><b>{no}</b> {label}</span>
         <h2>{title}</h2>
       </div>
       {children}

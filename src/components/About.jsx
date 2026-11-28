@@ -1,36 +1,30 @@
-import Icon from './Icon.jsx'
-import Reveal from './Reveal.jsx'
+import SectionHead from './SectionHead.jsx'
 import { PHOTOS } from '../data.js'
 
 export default function About() {
   return (
     <section id="about" className="section">
-      <div className="container about">
-        <Reveal className="about__media">
-          <div className="about__photos">
-            <img className="about__img about__img--a" src={PHOTOS.onions} alt="Red onions" loading="lazy" />
-            <img className="about__img about__img--b" src={PHOTOS.port} alt="Cargo ship loaded with containers at a port" loading="lazy" />
-            <div className="about__badge"><strong>Avenqro</strong><span>Exim · India</span></div>
+      <div className="container">
+        <SectionHead no="01" label="About" title="An India-based export company working directly with growers and millers." />
+        <div className="about">
+          <img className="about__img" src={PHOTOS.port} alt="Cargo ship loaded with containers at a port" loading="lazy" />
+          <div className="about__copy">
+            <p>
+              Avenqro Exim exports onions from Nashik, green and red chillies from Guntur, and rice from Telangana and Andhra Pradesh.
+              Our buyers are importers and wholesalers in the UAE, Qatar, the United Kingdom and Europe.
+            </p>
+            <p>
+              We keep the process simple: agree the specification, inspect and pack the goods, prepare the documents and ship on schedule.
+              Buyers deal with one team from the first enquiry to delivery.
+            </p>
+            <dl className="about__list">
+              <div><dt>Products</dt><dd>Onions, green chilli, red chilli, rice</dd></div>
+              <div><dt>Sourcing</dt><dd>Direct from growers and millers</dd></div>
+              <div><dt>Markets</dt><dd>UAE, Qatar, United Kingdom, Europe</dd></div>
+            </dl>
+            <a href="#products" className="textlink">View our products →</a>
           </div>
-        </Reveal>
-        <Reveal className="about__copy" delay={120}>
-          <span className="eyebrow">About Avenqro</span>
-          <h2>A dependable bridge between Indian growers and global buyers</h2>
-          <p>
-            Avenqro Exim is an India-based export company. We work directly with growers and millers in Nashik, Guntur, Telangana and
-            Andhra Pradesh, and deliver selected produce to importers across the Gulf, the UK and Europe.
-          </p>
-          <p>
-            Our focus is simple: consistent quality, transparent communication and shipments that arrive on schedule, so buyers can plan
-            with confidence.
-          </p>
-          <ul className="about__points">
-            <li><span><Icon name="shield" size={22} color="var(--green)" /></span>Quality first</li>
-            <li><span><Icon name="globe" size={22} color="var(--green)" /></span>Global reach</li>
-            <li><span><Icon name="clock" size={22} color="var(--green)" /></span>On-time delivery</li>
-          </ul>
-          <a href="#products" className="btn btn--outline-dark">Learn more <Icon name="arrow" size={16} /></a>
-        </Reveal>
+        </div>
       </div>
     </section>
   )
