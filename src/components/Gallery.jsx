@@ -3,12 +3,12 @@ import SectionHead from './SectionHead.jsx'
 import { PHOTOS } from '../data.js'
 
 const ITEMS = [
-  { src: PHOTOS.onions, alt: 'Onions', big: true },
-  { src: PHOTOS.green, alt: 'Green chilli' },
-  { src: PHOTOS.red, alt: 'Red chilli' },
-  { src: PHOTOS.rice, alt: 'Rice', big: true },
-  { src: PHOTOS.port, alt: 'Container port' },
-  { src: PHOTOS.hero, alt: 'Crop fields' },
+  { src: PHOTOS.onions, alt: 'Onions', tag: 'Nashik', c: '#9B2A8A', cls: 'g-hero' },
+  { src: PHOTOS.green, alt: 'Green chilli', tag: 'Guntur', c: '#2EAA55' },
+  { src: PHOTOS.red, alt: 'Red chilli', tag: 'Guntur', c: '#D8232A' },
+  { src: PHOTOS.rice, alt: 'Rice', tag: 'Telangana & AP', c: '#D9A02B', cls: 'g-wide' },
+  { src: PHOTOS.port, alt: 'Container port', tag: 'Shipping', c: '#E3B65C', cls: 'g-wide' },
+  { src: PHOTOS.hero, alt: 'Crop fields', tag: 'At source', c: '#E3B65C', cls: 'g-wide' },
 ]
 
 export default function Gallery() {
@@ -28,12 +28,16 @@ export default function Gallery() {
   return (
     <section id="gallery" className="section">
       <div className="container">
-        <SectionHead no="07" label="Gallery" title="From the field to the port." />
+        <SectionHead center no="07" label="Gallery" title={<>From the <span className="hl">field to the port</span>.</>}>
+          <p className="gallery__hint">Tap any photo to view it full screen.</p>
+        </SectionHead>
         <div className="gallery">
           {ITEMS.map((g, n) => (
-            <button type="button" key={g.alt} className={`gallery__item ${g.big ? 'is-big' : ''}`} onClick={() => setOpen(n)} aria-label={`Open photo: ${g.alt}`}>
+            <button type="button" key={g.alt} className={`gallery__item ${g.cls || ''}`} style={{ '--gc': g.c }} onClick={() => setOpen(n)} aria-label={`Open photo: ${g.alt}`}>
               <img src={g.src} alt={g.alt} loading="lazy" />
-              <span>{g.alt}</span>
+              <b className="gallery__no" aria-hidden="true">{String(n + 1).padStart(2, '0')}</b>
+              <span className="gallery__cap"><i aria-hidden="true" />{g.alt}<em>{g.tag}</em></span>
+              <u className="gallery__zoom" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7" /></svg></u>
             </button>
           ))}
         </div>
