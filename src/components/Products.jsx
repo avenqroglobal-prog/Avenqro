@@ -3,10 +3,10 @@ import { PRODUCTS, slug } from '../data.js'
 
 // each product carries its own colour: edge line, number, underline, tag dot and spec labels
 const TONES = {
-  onions: ['#8E3B7A', '#C46AA6'],
-  'green-chilli': ['#1F8A3B', '#5CC46F'],
-  'red-chilli': ['#C4161C', '#F0605F'],
-  rice: ['#B8872B', '#E6C46F'],
+  onions: ['#6B1E5C', '#A23F8C'],
+  'green-chilli': ['#11672A', '#2E9F48'],
+  'red-chilli': ['#A10C12', '#D83538'],
+  rice: ['#946410', '#CFA13F'],
 }
 
 export default function Products() {
