@@ -609,3 +609,22 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (min-width:901px){.dots{bottom:84px}}
 @media (max-width:900px){.dots{bottom:52px}}
 @media (prefers-reduced-motion:reduce){.fact,.fact + .fact{animation:none}.hero__facts::before{animation:none}.fact::after{display:none}}
+
+/* ---------- mobile: one compact glass panel, three rows ---------- */
+@media (max-width:900px){
+  .hero__facts{padding:1px 0 30px}
+  .facts{display:block;margin-top:-30px;padding:6px 20px;border:1px solid rgba(255,255,255,.18);border-radius:20px;
+    background:linear-gradient(135deg,rgba(255,255,255,.17),rgba(255,255,255,.05) 60%,rgba(255,255,255,.1));
+    -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 22px 44px -18px rgba(3,10,24,.75)}
+  .fact,.fact + .fact{padding:16px 0;gap:15px;border:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;overflow:visible;align-items:flex-start}
+  .fact + .fact{border-top:1px solid rgba(255,255,255,.14)}
+  .fact:hover{transform:none;box-shadow:none}
+  .fact::after{display:none}
+  .fact__icon{flex:0 0 42px;height:42px;border-radius:12px}
+  .fact__icon svg{width:21px;height:21px}
+  .fact__label{font-size:11px;letter-spacing:.17em}
+  .fact__value{font-size:15px;line-height:1.4}
+  .dots{bottom:58px}
+}
+@media (max-width:900px){.facts{width:auto;max-width:none;margin-left:16px;margin-right:16px}}
