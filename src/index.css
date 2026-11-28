@@ -241,7 +241,7 @@ img{max-width:100%;display:block}
 .textlink:hover{padding-right:8px}
 
 /* scroll reveal */
-.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .5s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
 .reveal.is-in{opacity:1;transform:none}
 .steps li.reveal{border-top-color:transparent}
 .steps li.is-in{border-top-color:var(--accent-l);transition:opacity .8s var(--d,0ms),transform .8s var(--d,0ms),border-color 1s var(--d,0ms)}
@@ -346,24 +346,24 @@ img{max-width:100%;display:block}
 
 /* ---------- hero slider ---------- */
 .stage{position:relative;height:min(100vh,860px);min-height:620px;overflow:hidden;background:var(--forest-d)}
-.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
-.slide.is-active{opacity:1;visibility:visible;transition:opacity .6s ease}
+.slide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+.slide.is-active{opacity:1;visibility:visible;transition:opacity .35s ease}
 .slide__bg{position:absolute;inset:0;background-size:cover;background-position:center;background-color:#16402F;transform:scale(1.14)}
-.slide.is-active .slide__bg{animation:zoomOut 5s ease-out forwards}
+.slide.is-active .slide__bg{animation:zoomOut 3.5s ease-out forwards}
 @keyframes zoomOut{from{transform:scale(1.14)}to{transform:scale(1)}}
 .slide__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,22,15,.55),rgba(6,22,15,.55))}
 .slide__content{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:22px;padding-top:80px}
 .slide__kicker{font-size:clamp(15px,1.6vw,20px);font-weight:500;letter-spacing:.28em;text-transform:uppercase;padding-bottom:12px;position:relative;opacity:0}
 .slide__kicker::after{content:'';position:absolute;left:0;right:0;bottom:0;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
-.slide.is-active .slide__kicker{animation:fadeIn .4s 0s both}
-.slide.is-active .slide__kicker::after{animation:grow .5s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.is-active .slide__kicker{animation:fadeIn .25s 0s both}
+.slide.is-active .slide__kicker::after{animation:grow .3s 0s cubic-bezier(.2,.7,.2,1) forwards}
 .slide__title{font-size:clamp(38px,6.2vw,88px);line-height:1.04;font-weight:700;letter-spacing:-.03em;max-width:1000px;animation:none}
 .slide .word>span{animation:none;transform:translateY(112%)}
-.slide.is-active .word>span{animation:wordUp .55s cubic-bezier(.2,.7,.2,1) forwards}
+.slide.is-active .word>span{animation:wordUp .35s cubic-bezier(.2,.7,.2,1) forwards}
 .slide__text{font-size:clamp(16px,1.5vw,20px);line-height:1.65;color:#E4EAE6;max-width:620px;opacity:0;animation:none}
-.slide.is-active .slide__text{animation:rise .5s .4s cubic-bezier(.2,.7,.2,1) both}
+.slide.is-active .slide__text{animation:rise .3s .2s cubic-bezier(.2,.7,.2,1) both}
 .slide .btn{opacity:0;margin-top:6px}
-.slide.is-active .btn{animation:rise .5s .55s cubic-bezier(.2,.7,.2,1) both}
+.slide.is-active .btn{animation:rise .3s .3s cubic-bezier(.2,.7,.2,1) both}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .btn--outline{border:2px solid #fff;color:#fff;border-radius:2px}
 .btn--outline:hover{background:#fff;color:var(--ink)}
@@ -545,15 +545,15 @@ img{max-width:100%;display:block}
 #services,#about{overflow:hidden}
 /* What we do: first card bounces in from the left, the rest zoom in from the right after 0.3s */
 .section--photo .service.reveal{opacity:0;transform:none;transition:none}
-.section--photo .service.reveal.is-in{opacity:1;animation:zoomInRight 1.25s .3s both}
-.section--photo .service.reveal.is-in:first-child{animation:bounceInLeft 1.25s both}
+.section--photo .service.reveal.is-in{opacity:1;animation:zoomInRight .7s .15s both}
+.section--photo .service.reveal.is-in:first-child{animation:bounceInLeft .7s both}
 .section--photo .service__icon{transition:transform .35s,background .3s,color .3s}
 .section--photo .service:hover .service__icon{transform:scale(1.06)}
 /* About: copy fades up, image zooms in */
 #about .head.reveal,.about__copy.reveal{opacity:0;transform:none;transition:none}
-#about .head.reveal.is-in,.about__copy.reveal.is-in{animation:fadeInUp 1.25s both}
+#about .head.reveal.is-in,.about__copy.reveal.is-in{animation:fadeInUp .6s both}
 .about__img.reveal{clip-path:none;opacity:0;transform:none;transition:none}
-.about__img.reveal.is-in{clip-path:none;animation:zoomIn 1.25s both}
+.about__img.reveal.is-in{clip-path:none;animation:zoomIn .6s both}
 @media (prefers-reduced-motion:reduce){
   .section--photo .service.reveal,#about .head.reveal,.about__copy.reveal,.about__img.reveal{opacity:1;animation:none!important}
 }
