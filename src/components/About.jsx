@@ -9,13 +9,13 @@ export default function About() {
         <div className="about">
           <img className="about__img" src={PHOTOS.port} alt="Cargo ship loaded with containers at a port" loading="lazy" />
           <div className="about__copy">
-            <p>
-              Avenqro Exim exports onions from Nashik, green and red chillies from Guntur, and rice from Telangana and Andhra Pradesh.
-              Our buyers are importers and wholesalers in the UAE, Qatar, the United Kingdom and Europe.
+            <p className="about__lead">
+              Avenqro Exim exports <mark>onions from Nashik</mark>, <mark>green and red chillies from Guntur</mark>, and <mark>rice from Telangana and Andhra Pradesh</mark>.
+              Our buyers are importers and wholesalers in <mark>the UAE, Qatar, the United Kingdom and Europe</mark>.
             </p>
             <p>
               We keep the process simple: agree the specification, inspect and pack the goods, prepare the documents and ship on schedule.
-              Buyers deal with one team from the first enquiry to delivery.
+              Buyers deal with <mark>one team</mark> from <mark>the first enquiry to delivery</mark>.
             </p>
             <dl className="about__list">
               <div><dt>Products</dt><dd>Onions, green chilli, red chilli, rice</dd></div>
