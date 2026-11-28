@@ -127,7 +127,7 @@ img{max-width:100%;display:block}
 /* team */
 .team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
 .person{display:flex;flex-direction:column;gap:6px}
-.person__photo{width:100%;aspect-ratio:4/5;object-fit:cover;background:#E5E8E2;margin-bottom:12px}
+.person__photo{width:100%;aspect-ratio:4/5;object-fit:cover;background:#E4E8EF;margin-bottom:12px}
 .person__photo--empty{display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:600;color:var(--forest);letter-spacing:.04em}
 .person h3{font-size:20px;font-weight:600}
 .person span{font-size:14.5px;color:var(--muted)}
@@ -145,7 +145,7 @@ img{max-width:100%;display:block}
 .form__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .field{display:flex;flex-direction:column;gap:7px}
 .field label{font-size:14px;font-weight:600}
-.field input,.field select,.field textarea{width:100%;border:1px solid #BFC5BC;border-radius:2px;padding:0 14px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff;height:50px}
+.field input,.field select,.field textarea{width:100%;border:1px solid #C3CAD6;border-radius:2px;padding:0 14px;font-size:15px;font-family:inherit;color:var(--ink);background:#fff;height:50px}
 .field textarea{height:auto;padding:12px 14px;resize:vertical}
 .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--forest);outline-offset:-1px;border-color:var(--forest)}
 .form__note{font-size:14px;color:var(--forest)}
@@ -248,7 +248,7 @@ img{max-width:100%;display:block}
 
 /* image + card hover */
 .product{overflow:hidden;transition:box-shadow .35s,border-color .35s}
-.product:hover{box-shadow:0 22px 50px rgba(19,41,75,.14);border-color:#C5CBC2}
+.product:hover{box-shadow:0 22px 50px rgba(19,41,75,.14);border-color:#C6CDD9}
 .product__img,.about__img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 .product{--clip:hidden}
 .product:hover .product__img{transform:scale(1.05)}
@@ -506,7 +506,7 @@ img{max-width:100%;display:block}
 .section--photo .services{gap:28px}
 .section--photo .service,.section--photo .service:hover{background:none;border:0;box-shadow:none;color:#fff;align-items:center;text-align:center;padding:10px 12px;gap:16px}
 .section--photo .service:hover{transform:none}
-.section--photo .service p,.section--photo .service:hover p{color:#D3DFD8;max-width:290px}
+.section--photo .service p,.section--photo .service:hover p{color:#D2DCEA;max-width:290px}
 .section--photo .service h3{font-size:23px;margin-top:10px}
 .section--photo .service__icon{position:relative;width:116px;height:116px;border-radius:50%;background:var(--forest);border:2px solid rgba(255,255,255,.18);color:var(--accent-l);transition:transform .8s cubic-bezier(.2,.7,.2,1),background .35s,color .35s,border-color .35s}
 .section--photo .service__icon svg{width:46px;height:46px}
