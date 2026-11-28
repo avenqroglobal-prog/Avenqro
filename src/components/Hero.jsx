@@ -12,14 +12,18 @@ const DELAY = 3000
 export default function Hero() {
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
+  const [intro, setIntro] = useState(true) // first-load entrance plays once, on the first slide
   const touchX = useRef(null)
   const go = useCallback((n) => setI((n + SLIDES.length) % SLIDES.length), [])
 
+  useEffect(() => { if (i !== 0) setIntro(false) }, [i])
+  const wait = intro && i === 0 ? 5200 : DELAY
+
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const t = setTimeout(() => go(i + 1), DELAY)
+    const t = setTimeout(() => go(i + 1), wait)
     return () => clearTimeout(t)
-  }, [i, paused, go])
+  }, [i, paused, go, wait])
 
   return (
     <section id="top" className="hero" aria-roledescription="carousel" aria-label="Featured products">
@@ -36,14 +40,14 @@ export default function Hero() {
         }}
       >
         {SLIDES.map((s, n) => (
-          <div className={`slide ${n === i ? 'is-active' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
+          <div className={`slide ${n === i ? 'is-active' : ''} ${intro && n === 0 ? 'is-intro' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
             <div className="slide__bg" style={{ backgroundImage: `url(${s.image})` }} />
             <div className="slide__shade" />
             <div className="container slide__content">
               <span className="slide__kicker">{s.kicker}</span>
               <h1 className="slide__title" aria-label={s.title}>
                 {s.title.split(' ').map((w, k) => (
-                  <span className="word" aria-hidden="true" key={k}><span style={{ animationDelay: `${0.02 + k * 0.02}s` }}>{w}</span></span>
+                  <span className="word" aria-hidden="true" key={k}><span style={{ '--k': k }}>{w}</span></span>
                 ))}
               </h1>
               <p className="slide__text">{s.text}</p>
@@ -56,7 +60,7 @@ export default function Hero() {
         <div className="dots" role="tablist" aria-label="Choose slide">
           {SLIDES.map((s, n) => (
             <button type="button" key={s.title} role="tab" aria-selected={n === i} aria-label={`Go to slide ${n + 1}`} className={`dot ${n === i ? 'is-active' : ''}`} onClick={() => go(n)}>
-              {n === i && !paused && <i style={{ animationDuration: `${DELAY}ms` }} key={i} />}
+              {n === i && !paused && <i style={{ animationDuration: `${wait}ms` }} key={i} />}
             </button>
           ))}
         </div>
