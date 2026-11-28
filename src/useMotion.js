@@ -12,7 +12,7 @@ export function useReveal() {
         if (e.isIntersecting) {
           e.target.classList.add('is-in'); io.unobserve(e.target)
           // the photo is clip-masked until revealed, so it can never report itself as visible: open it with its card
-          e.target.querySelectorAll(':scope > .product__img').forEach((img) => img.classList.add('is-in'))
+          e.target.querySelectorAll('.product__img').forEach((img) => img.classList.add('is-in'))
         }
       })
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })

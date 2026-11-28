@@ -18,17 +18,18 @@ export default function Products() {
         <div className="products">
           {PRODUCTS.map((p, i) => (
             <article className="product" id={`product-${slug(p.name)}`} key={p.name}>
-              <img className="product__img" src={p.image} alt={p.name} loading="lazy" />
+              <div className="product__media">
+                <img className="product__img" src={p.image} alt={p.name} loading="lazy" />
+                <span className="product__tag"><i aria-hidden="true" />{p.specs[0][1]}</span>
+              </div>
               <div className="product__info">
-                <span className="product__no">0{i + 1}</span>
+                <span className="product__no" aria-hidden="true">0{i + 1}</span>
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
-                <table className="specs">
-                  <tbody>
-                    {p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}
-                  </tbody>
-                </table>
-                <a href="#contact" className="textlink" onClick={() => window.dispatchEvent(new CustomEvent('avenqro:enquire', { detail: p.name }))}>Request a quote for {p.name.toLowerCase()} →</a>
+                <dl className="specs">
+                  {p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
+                </dl>
+                <a href="#contact" className="btn btn--solid product__cta" onClick={() => window.dispatchEvent(new CustomEvent('avenqro:enquire', { detail: p.name }))}>Request a quote<span aria-hidden="true">→</span></a>
               </div>
             </article>
           ))}
