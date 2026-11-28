@@ -579,3 +579,33 @@ html,body{max-width:100%;overflow-x:hidden}
 .hero{width:100%;max-width:100%;overflow:hidden;contain:paint}
 .stage{width:100%;max-width:100%;overflow:hidden;contain:paint;isolation:isolate}
 .slide{overflow:hidden}
+
+/* ---------- glass facts panel ---------- */
+@keyframes factIn{from{opacity:0;transform:translateY(34px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sheen{from{transform:translateX(-130%) skewX(-18deg)}to{transform:translateX(330%) skewX(-18deg)}}
+@keyframes glowDrift{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(40px,-16px,0)}}
+.hero__facts{position:relative;z-index:6;border:0;padding:1px 0 56px;
+  background:radial-gradient(900px 340px at 12% 0%,rgba(36,78,150,.55),transparent 60%),radial-gradient(700px 300px at 92% 100%,rgba(227,182,92,.20),transparent 60%),linear-gradient(180deg,#0B1B36,#08142A)}
+.hero__facts::before{content:'';position:absolute;left:8%;top:-60px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(70,120,220,.35),transparent 70%);filter:blur(10px);animation:glowDrift 12s ease-in-out infinite;pointer-events:none}
+.facts{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:-52px}
+.fact,.fact + .fact{position:relative;overflow:hidden;display:flex;flex-direction:row;align-items:center;gap:18px;padding:26px 28px;border:1px solid rgba(255,255,255,.16);border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,.09));
+  -webkit-backdrop-filter:blur(22px) saturate(1.5);backdrop-filter:blur(22px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.05),0 18px 40px -16px rgba(3,10,24,.7);
+  animation:factIn .8s calc(.9s + var(--n,0) * .14s) cubic-bezier(.16,1,.3,1) both;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s}
+.fact::after{content:'';position:absolute;top:0;bottom:0;left:0;width:36%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:translateX(-130%) skewX(-18deg);pointer-events:none}
+.fact:hover{transform:translateY(-6px);border-color:rgba(227,182,92,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 26px 50px -16px rgba(3,10,24,.8),0 0 0 1px rgba(227,182,92,.15)}
+.fact:hover::after{animation:sheen .9s ease}
+.fact__icon{flex:0 0 52px;height:52px;display:grid;place-items:center;border-radius:14px;color:var(--accent-l);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3);transition:transform .35s,background .35s}
+.fact:hover .fact__icon{transform:scale(1.08) rotate(-4deg);background:rgba(227,182,92,.16)}
+.fact__body{display:flex;flex-direction:column;gap:5px;min-width:0}
+.fact__label{font-size:11.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent-l)}
+.fact__value{font-size:15.5px;line-height:1.45;color:#fff}
+@media (max-width:900px){
+  .hero__facts{padding-bottom:36px}
+  .facts{grid-template-columns:1fr;gap:14px;margin-top:-30px}
+  .fact,.fact + .fact{padding:20px;border-left:1px solid rgba(255,255,255,.16);border-top:1px solid rgba(255,255,255,.16)}
+}
+@media (min-width:901px){.dots{bottom:84px}}
+@media (max-width:900px){.dots{bottom:52px}}
+@media (prefers-reduced-motion:reduce){.fact,.fact + .fact{animation:none}.hero__facts::before{animation:none}.fact::after{display:none}}

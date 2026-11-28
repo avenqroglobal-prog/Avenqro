@@ -8,6 +8,12 @@ const SLIDES = [
   { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
 ]
 const DELAY = 3000
+const ico = (d) => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
+const FACT_ICONS = [
+  ico(<><path d="M21 8 12 3 3 8v8l9 5 9-5V8z" /><path d="m3 8 9 5 9-5M12 13v8" /></>),
+  ico(<><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z" /><circle cx="12" cy="9.500" r="2.500" /></>),
+  ico(<><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.800 2.600 4 5.600 4 9s-1.200 6.400-4 9c-2.800-2.600-4-5.600-4-9s1.200-6.400 4-9z" /></>),
+]
 
 export default function Hero() {
   const [i, setI] = useState(0)
@@ -80,10 +86,13 @@ export default function Hero() {
       </div>
       <div className="hero__facts">
         <div className="container facts">
-          {KEY_FACTS.map((f) => (
-            <div className="fact" key={f.label}>
-              <span className="fact__label">{f.label}</span>
-              <span className="fact__value">{f.value}</span>
+          {KEY_FACTS.map((f, n) => (
+            <div className="fact" key={f.label} style={{ '--n': n }}>
+              <span className="fact__icon" aria-hidden="true">{FACT_ICONS[n]}</span>
+              <span className="fact__body">
+                <span className="fact__label">{f.label}</span>
+                <span className="fact__value">{f.value}</span>
+              </span>
             </div>
           ))}
         </div>
