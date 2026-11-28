@@ -1,10 +1,7 @@
+const SEAL = `${import.meta.env.BASE_URL}logo-seal.svg`
+
 export default function Logo({ light = false, center = false }) {
-  const mark = (
-    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true">
-      <rect width="40" height="40" className="logo__bg" />
-      <path d="M11 29 20 10l9 19M14.5 22.5h11" className="logo__mark" fill="none" strokeWidth="2.6" strokeLinecap="square" />
-    </svg>
-  )
+  const mark = <img className="logo__seal" src={SEAL} width="52" height="52" alt="" aria-hidden="true" />
   const label = 'Avenqro Global Exports and Imports, home'
   if (center) {
     return (
