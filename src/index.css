@@ -561,7 +561,7 @@ img{max-width:100%;display:block}
 /* ---------- first-load intro: unhurried, staged entrance ---------- */
 @keyframes kickerIn{from{opacity:0;letter-spacing:.6em}to{opacity:1;letter-spacing:.28em}}
 @keyframes fadeDown{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
-.header{animation:fadeDown .8s .1s cubic-bezier(.16,1,.3,1) both}
+.header{animation:fadeDown .8s .1s cubic-bezier(.16,1,.3,1) backwards}
 .stage{animation:fadeIn .8s both}
 .slide.is-intro.is-active .slide__kicker{animation:kickerIn .8s .3s cubic-bezier(.16,1,.3,1) both}
 .slide.is-intro.is-active .slide__kicker::after{animation:grow .9s .7s cubic-bezier(.16,1,.3,1) forwards}
