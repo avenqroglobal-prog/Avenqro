@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react'
 import SectionHead from './SectionHead.jsx'
 import { BRAND, CONTACT, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
 
+const Ic = (d) => (
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
+)
+const ICONS = {
+  mail: Ic(<><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></>),
+  phone: Ic(<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />),
+  pin: Ic(<><path d="M12 21s7-6.100 7-11a7 7 0 0 0-14 0c0 4.900 7 11 7 11z" /><circle cx="12" cy="10" r="2.500" /></>),
+  insta: Ic(<><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.500" cy="6.500" r=".6" fill="currentColor" /></>),
+}
+
 const EMPTY = { name: '', company: '', email: '', phone: '', product: FORM_PRODUCTS[0], country: '', quantity: '', shipping: FORM_SHIPPING[0], message: '' }
 
 export default function Contact() {
@@ -43,18 +53,20 @@ export default function Contact() {
   return (
     <section id="contact" className="section section--alt">
       <div className="container">
-        <SectionHead no="09" label="Contact" title="Request a quote." />
+        <SectionHead center no="09" label="Contact" title={<>Request <span className="hl">a quote</span>.</>} />
         <div className="contact">
           <div className="contact__info">
+            <h3>Let's talk about your order</h3>
             <p>Tell us the product, quantity and destination country. We will reply with pricing and timelines.</p>
             <dl>
-              <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
-              <div><dt>Phone / WhatsApp</dt><dd><a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a></dd></div>
-              <div><dt>Office</dt><dd>{CONTACT.address}{CONTACT.mapUrl && <> · <a href={CONTACT.mapUrl} target="_blank" rel="noreferrer">Get directions</a></>}</dd></div>
-              <div><dt>Instagram</dt><dd><a href={BRAND.instagramUrl} target="_blank" rel="noreferrer">@{BRAND.instagram}</a></dd></div>
+              <div><span className="ci" aria-hidden="true">{ICONS.mail}</span><span className="cb"><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></span></div>
+              <div><span className="ci" aria-hidden="true">{ICONS.phone}</span><span className="cb"><dt>Phone / WhatsApp</dt><dd><a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a></dd></span></div>
+              <div><span className="ci" aria-hidden="true">{ICONS.pin}</span><span className="cb"><dt>Office</dt><dd>{CONTACT.address}{CONTACT.mapUrl && <> · <a href={CONTACT.mapUrl} target="_blank" rel="noreferrer">Get directions</a></>}</dd></span></div>
+              <div><span className="ci" aria-hidden="true">{ICONS.insta}</span><span className="cb"><dt>Instagram</dt><dd><a href={BRAND.instagramUrl} target="_blank" rel="noreferrer">@{BRAND.instagram}</a></dd></span></div>
             </dl>
           </div>
           <form className="form" onSubmit={onSubmit}>
+            <h3 className="form__title">Quote request <span>Fields marked * are required</span></h3>
             <div className="form__row">{input('name', 'Full name', 'text', true)}{input('company', 'Company')}</div>
             <div className="form__row">{input('email', 'Email', 'email', true)}{input('phone', 'Phone / WhatsApp', 'tel')}</div>
             <div className="form__row">{select('product', 'Product', FORM_PRODUCTS)}{input('country', 'Destination country', 'text', true)}</div>
@@ -63,7 +75,7 @@ export default function Contact() {
               <label htmlFor="message">Message</label>
               <textarea id="message" rows="4" value={form.message} onChange={set('message')} />
             </div>
-            <button type="submit" className="btn btn--solid btn--block">Send enquiry</button>
+            <button type="submit" className="btn btn--solid btn--block">Send enquiry <i aria-hidden="true">→</i></button>
             {sent && <p className="form__note" role="status">Your email app should have opened with the enquiry ready to send.</p>}
           </form>
         </div>

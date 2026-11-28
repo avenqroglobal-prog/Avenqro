@@ -1028,3 +1028,36 @@ html,body{max-width:100%;overflow-x:hidden}
 .cta__link:hover{color:var(--accent-l);border-color:var(--accent-l)}
 @media (max-width:600px){.cta-sec{padding:56px 0}.cta-sec .cta__panel{padding:40px 22px 34px;border-radius:20px;gap:16px}.cta-sec p{font-size:16px}.cta-sec .cta__btn{width:100%;padding:17px 22px}.cta__chips li{font-size:13px;padding:7px 13px}}
 @media (prefers-reduced-motion:reduce){.cta-sec::before,.cta-sec::after,.cta__eyebrow i,.cta-sec .cta__btn::after{animation:none}}
+
+/* ---------- Contact redesign ---------- */
+#contact{background:linear-gradient(180deg,#fff,var(--alt));overflow:hidden}
+#contact .contact{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:28px;margin-top:48px;align-items:stretch}
+#contact .contact__info{position:relative;overflow:hidden;isolation:isolate;gap:22px;padding:40px 34px;border-radius:24px;color:#fff;background:linear-gradient(160deg,#17315C,#0B1B36);box-shadow:0 30px 60px -30px rgba(11,27,54,.8)}
+#contact .contact__info::before,#contact .contact__info::after{content:'';position:absolute;z-index:-1;border-radius:50%;animation:glowDrift 12s ease-in-out infinite alternate}
+#contact .contact__info::before{width:320px;height:320px;right:-120px;top:-120px;background:radial-gradient(circle,rgba(227,182,92,.32),transparent 68%)}
+#contact .contact__info::after{width:300px;height:300px;left:-120px;bottom:-130px;background:radial-gradient(circle,rgba(70,120,210,.45),transparent 68%);animation-delay:-5s}
+#contact .contact__info h3{font-size:26px;font-weight:600;letter-spacing:-.015em;line-height:1.2;color:#fff}
+#contact .contact__info>p{font-size:16px;line-height:1.7;color:#C3CEDD}
+#contact .contact__info dl{border:0;display:flex;flex-direction:column;gap:12px}
+#contact .contact__info dl>div{flex-direction:row;align-items:center;gap:16px;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:14px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04));-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);transition:border-color .3s,transform .3s,background .3s}
+#contact .contact__info dl>div:hover{border-color:rgba(227,182,92,.55);transform:translateX(5px)}
+.ci{flex:0 0 46px;height:46px;border-radius:12px;display:grid;place-items:center;color:#0B1B36;background:linear-gradient(135deg,#F7E3B0,var(--accent-l));box-shadow:0 8px 18px -8px rgba(227,182,92,.7)}
+.cb{display:flex;flex-direction:column;gap:2px;min-width:0}
+#contact .contact__info dt{font-size:11.5px;letter-spacing:.14em;color:#9FB0C8}
+#contact .contact__info dd{font-size:16px;font-weight:500;color:#fff;overflow-wrap:anywhere}
+#contact .contact__info dd a{color:#fff;border-bottom:1px solid rgba(227,182,92,.5)}
+#contact .contact__info dd a:hover{color:var(--accent-l)}
+#contact .form{position:relative;min-width:0;padding:40px 38px 38px;border:1px solid var(--line);border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -34px rgba(11,27,54,.45)}
+#contact .form::before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--accent),var(--accent-l),var(--accent))}
+.form__title{display:flex;flex-direction:column;gap:4px;font-size:22px;font-weight:600;letter-spacing:-.01em}
+.form__title span{font-size:13.5px;font-weight:400;color:var(--muted);letter-spacing:0}
+#contact .field label{font-size:13px;letter-spacing:.04em;color:#33415A}
+#contact .field input,#contact .field select,#contact .field textarea{border:1.5px solid #D5DBE5;border-radius:12px;background:#F7F9FC;transition:border-color .25s,box-shadow .25s,background .25s}
+#contact .field input:hover,#contact .field select:hover,#contact .field textarea:hover{border-color:#B6C0D0}
+#contact .field input:focus,#contact .field select:focus,#contact .field textarea:focus{outline:0;background:#fff;border-color:var(--accent);box-shadow:0 0 0 4px rgba(227,182,92,.28)}
+#contact .form .btn--solid{padding:17px 28px;border-radius:12px;font-size:16px;font-weight:700;color:#0B1B36;background:linear-gradient(135deg,#F7E3B0,var(--accent-l) 55%,#D9A53E);box-shadow:0 14px 30px -12px rgba(227,182,92,.8),inset 0 1px 0 rgba(255,255,255,.7)}
+#contact .form .btn--solid:hover{background:linear-gradient(135deg,#F7E3B0,var(--accent-l) 55%,#D9A53E);box-shadow:0 20px 38px -12px rgba(227,182,92,.9)}
+#contact .form .btn--solid i{display:inline-block;font-style:normal;margin-left:6px;transition:transform .3s}
+#contact .form .btn--solid:hover i{transform:translateX(5px)}
+@media (max-width:1000px){#contact .contact{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){#contact .contact{gap:18px;margin-top:34px}#contact .contact__info{padding:28px 18px;border-radius:18px}#contact .contact__info h3{font-size:22px}#contact .form{padding:30px 18px 24px;border-radius:18px}.ci{flex-basis:40px;height:40px}#contact .contact__info dl>div{padding:12px}}
