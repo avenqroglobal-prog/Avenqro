@@ -5,7 +5,16 @@ export default function Products() {
   return (
     <section id="products" className="section section--alt">
       <div className="container">
-        <SectionHead no="03" label="Products" title="Four products, each sourced from its home region." />
+        <SectionHead center no="03" label="Products" title={<><span className="hl">Four products</span>, each sourced from its home region.</>} />
+        <nav className="pchips" aria-label="Jump to a product">
+          {PRODUCTS.map((p, i) => (
+            <a className="pchip" href={`#product-${slug(p.name)}`} key={p.name} style={{ '--i': i }}>
+              <b>{String(i + 1).padStart(2, '0')}</b>
+              <span>{p.name}</span>
+              <i aria-hidden="true">↓</i>
+            </a>
+          ))}
+        </nav>
         <div className="products">
           {PRODUCTS.map((p, i) => (
             <article className="product" id={`product-${slug(p.name)}`} key={p.name}>
