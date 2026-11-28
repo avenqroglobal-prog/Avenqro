@@ -570,3 +570,10 @@ img{max-width:100%;display:block}
 .slide.is-intro.is-active .btn{animation:rise .9s 1.75s cubic-bezier(.16,1,.3,1) both}
 .slide.is-intro.is-active .slide__bg{animation:zoomOut 6s cubic-bezier(.16,1,.3,1) forwards}
 @media (prefers-reduced-motion:reduce){.header,.stage{animation:none}}
+
+/* ---------- sliding track (swipe / tap to move) ---------- */
+.stage{touch-action:pan-y}
+.track{position:absolute;inset:0;display:flex;transition:transform .5s cubic-bezier(.22,.8,.2,1);will-change:transform}
+.track.is-dragging{transition:none}
+.track .slide{position:relative;inset:auto;flex:0 0 100%;opacity:1;visibility:visible;transition:none}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}

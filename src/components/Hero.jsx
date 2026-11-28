@@ -13,7 +13,9 @@ export default function Hero() {
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
   const [intro, setIntro] = useState(true) // first-load entrance plays once, on the first slide
-  const touchX = useRef(null)
+  const touch = useRef(null)
+  const [drag, setDrag] = useState(0) // live finger offset in px
+  const [dragging, setDragging] = useState(false)
   const go = useCallback((n) => setI((n + SLIDES.length) % SLIDES.length), [])
 
   useEffect(() => { if (i !== 0) setIntro(false) }, [i])
@@ -31,14 +33,28 @@ export default function Hero() {
         className="stage"
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
-        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
-        onTouchEnd={(e) => {
-          if (touchX.current == null) return
-          const dx = e.changedTouches[0].clientX - touchX.current
-          if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1))
-          touchX.current = null
+        onTouchStart={(e) => { const t = e.touches[0]; touch.current = { x: t.clientX, y: t.clientY, moved: false, lock: null }; setPaused(true) }}
+        onTouchMove={(e) => {
+          const st = touch.current; if (!st) return
+          const t = e.touches[0], dx = t.clientX - st.x, dy = t.clientY - st.y
+          if (st.lock == null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) st.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'
+          if (st.lock !== 'x') return
+          st.moved = true; setDragging(true); setDrag(dx)
         }}
+        onTouchEnd={(e) => {
+          const st = touch.current; touch.current = null
+          setPaused(false); setDragging(false); setDrag(0)
+          if (!st) return
+          const t = e.changedTouches[0], dx = t.clientX - st.x
+          if (st.moved && Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1))
+          else if (!st.moved && st.lock == null && !e.target.closest('a,button')) {
+            const r = e.currentTarget.getBoundingClientRect()
+            go(i + (t.clientX - r.left < r.width / 2 ? -1 : 1))
+          }
+        }}
+        onTouchCancel={() => { touch.current = null; setPaused(false); setDragging(false); setDrag(0) }}
       >
+        <div className={`track ${dragging ? 'is-dragging' : ''}`} style={{ transform: `translateX(calc(${-i * 100}% + ${drag}px))` }}>
         {SLIDES.map((s, n) => (
           <div className={`slide ${n === i ? 'is-active' : ''} ${intro && n === 0 ? 'is-intro' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
             <div className="slide__bg" style={{ backgroundImage: `url(${s.image})` }} />
@@ -55,6 +71,7 @@ export default function Hero() {
             </div>
           </div>
         ))}
+        </div>
         <button type="button" className="arrow arrow--prev" aria-label="Previous slide" onClick={() => go(i - 1)}>‹</button>
         <button type="button" className="arrow arrow--next" aria-label="Next slide" onClick={() => go(i + 1)}>›</button>
         <div className="dots" role="tablist" aria-label="Choose slide">
