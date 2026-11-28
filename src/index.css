@@ -266,3 +266,55 @@ img{max-width:100%;display:block}
   .hero__bg,.hero__eyebrow,.hero h1,.hero p,.hero__actions,.hero__facts,.hero__scroll,.hero__scroll span,.hero__eyebrow::before{animation:none}
   .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* ---------- richer motion ---------- */
+/* hero headline: words rise from a mask */
+.hero h1{animation:none}
+.word{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-right:.26em}
+.word>span{display:inline-block;transform:translateY(110%);animation:wordUp .9s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes wordUp{to{transform:none}}
+/* hero photo: zoom-out + parallax */
+.hero__bg{animation:none;transform:translateY(var(--py,0px)) scale(1);transition:none}
+.hero__bg{animation:kb2 22s ease-out both}
+@keyframes kb2{from{scale:1.14}to{scale:1}}
+/* button shine */
+.btn--solid,.btn--line{position:relative;overflow:hidden}
+.btn--solid::after{content:'';position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .7s}
+.btn--solid:hover::after{left:130%}
+/* ticker */
+.ticker{background:var(--accent-l,#F0B461);color:#0C2A20;overflow:hidden;white-space:nowrap;border-bottom:1px solid rgba(0,0,0,.1)}
+.ticker__track{display:inline-flex;animation:tick 40s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker__set{display:flex}
+.ticker__set span{font-size:14px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;padding:15px 0}
+.ticker__set span::after{content:'';display:inline-block;width:6px;height:6px;background:#0C2A20;margin:0 30px;vertical-align:middle;transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* section heading rule draws itself */
+.head{position:relative;border-bottom-color:transparent}
+.head::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--line);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+.section--dark .head::after{background:rgba(255,255,255,.25)}
+.head.is-in::after{transform:scaleX(1)}
+/* images wipe open */
+.product__img.reveal,.about__img.reveal{opacity:1;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1) var(--d,0ms)}
+.product__img.reveal.is-in,.about__img.reveal.is-in{clip-path:inset(0 0 0 0)}
+.product:nth-child(even) .product__img.reveal{clip-path:inset(0 0 0 100%)}
+.product:nth-child(even) .product__img.reveal.is-in{clip-path:inset(0 0 0 0)}
+.product.reveal{opacity:1;transform:none}
+.product__info{transition:transform .8s cubic-bezier(.2,.7,.2,1),opacity .8s}
+/* markets rows slide in */
+.markets li.reveal{transform:translateX(-40px)}
+.markets li.reveal.is-in{transform:none}
+/* process cards */
+.steps li{transition:transform .35s,background .3s}
+.steps li:hover{transform:translateY(-4px)}
+/* team initials pop */
+.person.reveal{transform:translateY(34px) scale(.96)}
+.person.reveal.is-in{transform:none}
+.person__photo--empty{transition:background .3s,color .3s,transform .5s}
+.person:hover .person__photo--empty{transform:scale(1.03)}
+@media (prefers-reduced-motion:reduce){
+  .word>span{transform:none;animation:none}
+  .ticker__track{animation:none}
+  .product__img.reveal,.about__img.reveal{clip-path:none;transition:none}
+  .head::after{transform:scaleX(1);transition:none}
+}

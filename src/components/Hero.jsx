@@ -1,5 +1,7 @@
 import { PHOTOS, KEY_FACTS } from '../data.js'
 
+const HEADLINE = 'Onions, chillies and rice from India to the Gulf, the UK and Europe.'.split(' ')
+
 export default function Hero() {
   return (
     <section id="top" className="hero">
@@ -7,7 +9,11 @@ export default function Hero() {
       <div className="hero__shade" aria-hidden="true" />
       <div className="container hero__inner">
         <span className="hero__eyebrow">Avenqro Imports &amp; Exports</span>
-        <h1>Onions, chillies and rice from India to the Gulf, the UK and Europe.</h1>
+        <h1 aria-label={HEADLINE.join(' ')}>
+          {HEADLINE.map((w, i) => (
+            <span className="word" aria-hidden="true" key={i}><span style={{ animationDelay: `${0.35 + i * 0.07}s` }}>{w}</span></span>
+          ))}
+        </h1>
         <p>
           Avenqro sources directly from growers and millers in Nashik, Guntur, Telangana and Andhra Pradesh, and exports to importers
           with the grading, packing and paperwork they need.

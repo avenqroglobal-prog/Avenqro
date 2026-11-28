@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const SELECTOR = '.head, .about__img, .about__copy, .product, .markets li, .steps li, .docs, .person, .contact__info, .form'
+const SELECTOR = '.head, .about__img, .about__copy, .product, .product__img, .markets li, .steps li, .docs, .person, .contact__info, .form'
 
 // Scroll-reveal: fades elements up as they enter the viewport. Skipped for reduced-motion users.
 export function useReveal() {
@@ -34,5 +34,24 @@ export function useScrollProgress() {
     on()
     window.addEventListener('scroll', on, { passive: true })
     return () => window.removeEventListener('scroll', on)
+  }, [])
+}
+
+// Slow parallax on the hero photo while it is on screen.
+export function useParallax() {
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const bg = document.querySelector('.hero__bg')
+    if (!bg) return
+    let raf = 0
+    const on = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const y = window.scrollY
+        if (y < 1400) bg.style.setProperty('--py', `${y * 0.25}px`)
+      })
+    }
+    window.addEventListener('scroll', on, { passive: true })
+    return () => { window.removeEventListener('scroll', on); cancelAnimationFrame(raf) }
   }, [])
 }

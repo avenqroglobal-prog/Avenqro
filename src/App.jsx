@@ -6,18 +6,21 @@ import Markets from './components/Markets.jsx'
 import Process from './components/Process.jsx'
 import Team from './components/Team.jsx'
 import Contact from './components/Contact.jsx'
+import Ticker from './components/Ticker.jsx'
 import Footer from './components/Footer.jsx'
-import { useReveal, useScrollProgress } from './useMotion.js'
+import { useReveal, useScrollProgress, useParallax } from './useMotion.js'
 
 export default function App() {
   useReveal()
   useScrollProgress()
+  useParallax()
   return (
     <>
       <div id="progress" className="progress" aria-hidden="true" />
       <Header />
       <main>
         <Hero />
+        <Ticker />
         <About />
         <Products />
         <Markets />
