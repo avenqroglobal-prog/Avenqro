@@ -26,6 +26,7 @@ export default function Products() {
         <div className="products">
           {PRODUCTS.map((p, i) => (
             <article className="product" id={`product-${slug(p.name)}`} key={p.name} style={{ '--pc': (TONES[slug(p.name)] || TONES.rice)[0], '--pc-l': (TONES[slug(p.name)] || TONES.rice)[1] }}>
+              <span className="product__glow" aria-hidden="true" />
               <div className="product__media">
                 <img className="product__img" src={p.image} alt={p.name} loading="lazy" />
                 <span className="product__tag"><i aria-hidden="true" />{p.specs[0][1]}</span>
