@@ -13,7 +13,7 @@ export const PHOTOS = {
 
 export const BRAND = {
   name: 'Avenqro',
-  full: 'Avenqro Global Exports & Imports',
+  full: 'Avenqro Imports & Exports (Global)',
   instagram: 'Avenqro_Exim',
   instagramUrl: 'https://instagram.com/Avenqro_Exim',
 }
