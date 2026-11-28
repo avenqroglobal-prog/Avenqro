@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import SectionHead from './SectionHead.jsx'
-import { BRAND, CONTACT, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
+import { BRAND, CONTACT, TEAM, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
 
 const Ic = (d) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
@@ -60,7 +60,7 @@ export default function Contact() {
             <p>Tell us the product, quantity and destination country. We will reply with pricing and timelines.</p>
             <dl>
               <div><span className="ci" aria-hidden="true">{ICONS.mail}</span><span className="cb"><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></span></div>
-              <div><span className="ci" aria-hidden="true">{ICONS.phone}</span><span className="cb"><dt>Phone / WhatsApp</dt><dd><a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a></dd></span></div>
+              <div className="contact__phones"><span className="ci" aria-hidden="true">{ICONS.phone}</span><span className="cb"><dt>Call / WhatsApp</dt>{TEAM.map((t) => <dd key={t.name}><a href={`tel:${t.phone.replace(/[^+\d]/g, '')}`}>{t.phone}</a><em>{t.name} · {t.role}</em></dd>)}</span></div>
               <div><span className="ci" aria-hidden="true">{ICONS.pin}</span><span className="cb"><dt>Office</dt><dd>{CONTACT.address}{CONTACT.mapUrl && <> · <a href={CONTACT.mapUrl} target="_blank" rel="noreferrer">Get directions</a></>}</dd></span></div>
               <div><span className="ci" aria-hidden="true">{ICONS.insta}</span><span className="cb"><dt>Instagram</dt><dd><a href={BRAND.instagramUrl} target="_blank" rel="noreferrer">@{BRAND.instagram}</a></dd></span></div>
             </dl>

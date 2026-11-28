@@ -16,6 +16,7 @@ export default function Team() {
               </div>
               <h3>{p.name}</h3>
               <span className="person__role">{p.role}</span>
+              {p.phone && <a className="person__call" href={`tel:${p.phone.replace(/[^+\d]/g, '')}`}>{p.phone}</a>}
             </article>
           ))}
         </div>

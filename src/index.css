@@ -1061,3 +1061,13 @@ html,body{max-width:100%;overflow-x:hidden}
 #contact .form .btn--solid:hover i{transform:translateX(5px)}
 @media (max-width:1000px){#contact .contact{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:600px){#contact .contact{gap:18px;margin-top:34px}#contact .contact__info{padding:28px 18px;border-radius:18px}#contact .contact__info h3{font-size:22px}#contact .form{padding:30px 18px 24px;border-radius:18px}.ci{flex-basis:40px;height:40px}#contact .contact__info dl>div{padding:12px}}
+#contact .contact__phones{align-items:flex-start}
+#contact .contact__phones .cb{gap:10px}
+#contact .contact__phones dd{display:flex;flex-direction:column;gap:0}
+#contact .contact__phones dd a{align-self:flex-start;font-weight:600}
+#contact .contact__phones dd em{font-style:normal;font-size:13px;color:#9FB0C8}
+#contact .contact__phones .ci{margin-top:4px}
+#team .person .person__call{position:relative;z-index:1;margin-top:4px;font-size:15px;font-weight:600;color:var(--forest);border-bottom:1px solid rgba(168,116,26,.5);transition:color .3s}
+#team .person .person__call:hover{color:var(--accent)}
+#team .person--lead .person__call{color:#fff}
+@media (max-width:600px){#team .person .person__call{font-size:12.5px}}

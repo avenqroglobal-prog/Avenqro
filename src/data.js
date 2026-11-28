@@ -20,9 +20,9 @@ export const BRAND = {
 
 export const CONTACT = {
   email: '[YOUR EMAIL]', // set a real email so the enquiry form opens a prefilled mail
-  phone: '[YOUR PHONE / WHATSAPP]',
+  phone: '+91 79957 60241', // primary number (shown in header and footer)
   address: '[YOUR OFFICE ADDRESS], India',
-  whatsapp: '', // digits with country code, e.g. 919876543210. A floating WhatsApp button appears when set.
+  whatsapp: '917995760241', // digits with country code, e.g. 919876543210. A floating WhatsApp button appears when set.
   mapUrl: '', // a Google Maps link to the office. A Get directions link appears when set.
 }
 
@@ -98,10 +98,10 @@ export const DOCUMENTS = [
 ]
 
 export const TEAM = [
-  { name: 'Saii Seshuu', role: 'Managing Director', initials: 'SS', image: null },
-  { name: 'Shiva Ram', role: 'Founder', initials: 'SR', image: null },
-  { name: 'Showry', role: 'Founder', initials: 'SH', image: null },
-  { name: 'Arslan', role: 'Founder', initials: 'AR', image: null },
+  { name: 'Saii Seshuu', role: 'Managing Director', initials: 'SS', phone: '+91 79957 60241', image: null },
+  { name: 'Shivaram', role: 'Founder', initials: 'SR', phone: '+91 75697 10799', image: null },
+  { name: 'Showry', role: 'Founder', initials: 'SH', phone: '+91 99085 90305', image: null },
+  { name: 'Arslan Hussain', role: 'Founder', initials: 'AH', phone: '+91 74165 09394', image: null },
 ]
 
 export const FORM_PRODUCTS = ['Onions', 'Green chilli', 'Red chilli', 'Rice', 'Multiple products']
