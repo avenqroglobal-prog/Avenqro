@@ -1,11 +1,8 @@
-export default function SectionHead({ no, label, title, children }) {
+export default function SectionHead({ label, title, light = false }) {
   return (
-    <div className="head">
-      <div className="head__main">
-        <span className="head__label"><b>{no}</b> {label}</span>
-        <h2>{title}</h2>
-      </div>
-      {children}
+    <div className={`head ${light ? 'head--light' : ''}`}>
+      <span className="eyebrow">{label}</span>
+      <h2>{title}</h2>
     </div>
   )
 }

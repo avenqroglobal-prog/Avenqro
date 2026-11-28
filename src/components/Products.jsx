@@ -3,23 +3,18 @@ import { PRODUCTS } from '../data.js'
 
 export default function Products() {
   return (
-    <section id="products" className="section section--alt">
+    <section id="products" className="section section--sand">
       <div className="container">
-        <SectionHead no="02" label="Products" title="Four products, each sourced from its home region." />
+        <SectionHead label="Our products" title="Four products, each from its home region." />
         <div className="products">
-          {PRODUCTS.map((p, i) => (
-            <article className="product" key={p.name}>
-              <img className="product__img" src={p.image} alt={p.name} loading="lazy" />
-              <div className="product__info">
-                <span className="product__no">0{i + 1}</span>
+          {PRODUCTS.map((p) => (
+            <article className="card" key={p.name}>
+              <div className="card__img"><img src={p.image} alt={p.name} loading="lazy" /></div>
+              <div className="card__body">
+                <span className="card__origin">{p.origin}</span>
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
-                <table className="specs">
-                  <tbody>
-                    {p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}
-                  </tbody>
-                </table>
-                <a href="#contact" className="textlink">Request a quote for {p.name.toLowerCase()} →</a>
+                <a href="#contact" className="textlink">Request a quote →</a>
               </div>
             </article>
           ))}
