@@ -20,6 +20,15 @@ export default function Hero() {
   const [paused, setPaused] = useState(false)
   const [intro, setIntro] = useState(true) // first-load entrance plays once, on the first slide
   const touch = useRef(null)
+  const factsRef = useRef(null)
+  const [seen, setSeen] = useState(false) // facts panel animates in when scrolled into view
+  useEffect(() => {
+    const el = factsRef.current
+    if (!el || !('IntersectionObserver' in window)) { setSeen(true); return }
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.25 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
   const go = useCallback((n) => setI((n + SLIDES.length) % SLIDES.length), [])
 
   useEffect(() => { if (i !== 0) setIntro(false) }, [i])
@@ -85,7 +94,7 @@ export default function Hero() {
         </div>
       </div>
       <div className="hero__facts">
-        <div className="container facts">
+        <div className={`container facts ${seen ? 'is-seen' : ''}`} ref={factsRef}>
           {KEY_FACTS.map((f, n) => (
             <div className="fact" key={f.label} style={{ '--n': n }}>
               <span className="fact__icon" aria-hidden="true">{FACT_ICONS[n]}</span>

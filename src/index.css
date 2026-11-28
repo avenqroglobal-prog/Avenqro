@@ -628,3 +628,28 @@ html,body{max-width:100%;overflow-x:hidden}
   .dots{bottom:58px}
 }
 @media (max-width:900px){.facts{width:auto;max-width:none;margin-left:16px;margin-right:16px}}
+
+/* ---------- facts: sit lower, animate in on scroll ---------- */
+@keyframes factRise{from{opacity:0;transform:translateY(46px) scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes iconPop{0%{opacity:0;transform:scale(.4) rotate(-20deg)}70%{transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes rowIn{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+@keyframes lineGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.hero__facts{padding-top:34px}
+.facts{margin-top:0}
+.fact,.fact + .fact{animation:none;opacity:0}
+.fact__icon{opacity:0}
+.facts.is-seen .fact{animation:factRise .9s calc(.1s + var(--n,0) * .16s) cubic-bezier(.16,1,.3,1) both}
+.facts.is-seen .fact__icon{animation:iconPop .7s calc(.45s + var(--n,0) * .16s) cubic-bezier(.34,1.4,.5,1) both}
+@media (max-width:900px){
+  .hero__facts{padding-top:28px}
+  .facts{margin-top:0;opacity:0;transform:translateY(40px)}
+  .facts.is-seen{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+  .fact,.fact + .fact{opacity:0}
+  .facts.is-seen .fact{animation:rowIn .75s calc(.25s + var(--n,0) * .16s) cubic-bezier(.16,1,.3,1) both}
+  .fact + .fact{position:relative;border-top:0}
+  .fact + .fact::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:rgba(255,255,255,.16);transform-origin:left;transform:scaleX(0)}
+  .facts.is-seen .fact + .fact::before{animation:lineGrow .8s calc(.45s + var(--n,0) * .16s) cubic-bezier(.16,1,.3,1) forwards}
+  .dots{bottom:26px}
+}
+@media (min-width:901px){.dots{bottom:34px}}
+@media (prefers-reduced-motion:reduce){.fact,.fact + .fact,.fact__icon,.facts{opacity:1!important;transform:none!important;animation:none!important}.fact + .fact::before{transform:none;animation:none!important}}
