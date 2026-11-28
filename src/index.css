@@ -668,3 +668,20 @@ html,body{max-width:100%;overflow-x:hidden}
 .ticker__set span{font-size:13px;letter-spacing:.2em;font-weight:600;padding:16px 0;text-shadow:0 1px 10px rgba(227,182,92,.35)}
 .ticker__set span::after{width:5px;height:5px;margin:0 32px;background:linear-gradient(135deg,#F7E3B0,#E3B65C);box-shadow:0 0 10px rgba(227,182,92,.8)}
 @media (prefers-reduced-motion:reduce){.ticker::before{animation:none}}
+
+/* ---------- centred section heading: flanked label + short gold underline ---------- */
+@keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.head--center{flex-direction:column;align-items:center;justify-content:center;text-align:center;border-bottom:0;padding-bottom:0;gap:0;margin-bottom:56px}
+.head--center .head__main{align-items:center;gap:18px;max-width:860px}
+.head--center::after{display:none}
+.head--center .head__label{display:inline-flex;align-items:center;gap:14px;font-size:12.5px;letter-spacing:.24em}
+.head--center .head__label::before,.head--center .head__label::after{content:'';width:34px;height:1px;background:currentColor;opacity:.35;transform:scaleX(0);transition:transform .9s cubic-bezier(.16,1,.3,1) .25s}
+.head--center .head__label::before{transform-origin:right}
+.head--center .head__label::after{transform-origin:left}
+.head--center.is-in .head__label::before,.head--center.is-in .head__label::after{transform:scaleX(1)}
+.head--center .head__label b{margin:0 2px 0 0;letter-spacing:.1em}
+.head--center h2{position:relative;padding-bottom:26px;max-width:860px}
+.head--center h2::after{content:'';position:absolute;left:50%;bottom:0;width:64px;height:3px;margin-left:-32px;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent-l));transform:scaleX(0);transform-origin:center;transition:transform .9s cubic-bezier(.16,1,.3,1) .5s}
+.head--center.is-in h2::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.head--center .head__label::before,.head--center .head__label::after,.head--center h2::after{transform:none;transition:none}}
+@media (max-width:640px){.head--center{margin-bottom:40px}.head--center .head__label::before,.head--center .head__label::after{width:20px}}

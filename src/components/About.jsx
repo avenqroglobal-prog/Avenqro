@@ -5,7 +5,7 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <SectionHead no="01" label="About" title="An India-based export company working directly with growers and millers." />
+        <SectionHead center no="01" label="About" title="An India-based export company working directly with growers and millers." />
         <div className="about">
           <img className="about__img" src={PHOTOS.port} alt="Cargo ship loaded with containers at a port" loading="lazy" />
           <div className="about__copy">
