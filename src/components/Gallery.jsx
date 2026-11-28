@@ -5,7 +5,7 @@ import { PHOTOS } from '../data.js'
 const ITEMS = [
   { src: PHOTOS.onions, alt: 'Onions', tag: 'Nashik', c: '#9B2A8A', cls: 'g-hero' },
   { src: PHOTOS.green, alt: 'Green chilli', tag: 'Guntur', c: '#2EAA55' },
-  { src: PHOTOS.red, alt: 'Red chilli', tag: 'Khammam', c: '#D8232A' },
+  { src: PHOTOS.red, alt: 'Red chilli', tag: 'Guntur & Khammam', c: '#D8232A' },
   { src: PHOTOS.rice, alt: 'Rice', tag: 'Telangana & AP', c: '#D9A02B', cls: 'g-wide' },
   { src: PHOTOS.port, alt: 'Container port', tag: 'Shipping', c: '#E3B65C', cls: 'g-wide' },
   { src: PHOTOS.hero, alt: 'Crop fields', tag: 'At source', c: '#E3B65C', cls: 'g-wide' },

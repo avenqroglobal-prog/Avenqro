@@ -60,10 +60,10 @@ export const PRODUCTS = [
   },
   {
     name: 'Red chilli',
-    origin: 'Khammam, Telangana',
+    origin: 'Guntur (Andhra Pradesh) and Khammam (Telangana)',
     image: PHOTOS.red,
     text: 'Dried red chillies with consistent colour and heat, cleaned and packed dry.',
-    specs: [['Origin', 'Khammam, Telangana'], ['Grading', 'By colour, heat and stem'], ['Packing', 'Bags, per buyer specification'], ['Shipping', 'Sea freight, containerised']],
+    specs: [['Origin', 'Guntur (Andhra Pradesh) and Khammam (Telangana)'], ['Grading', 'By colour, heat and stem'], ['Packing', 'Bags, per buyer specification'], ['Shipping', 'Sea freight, containerised']],
   },
   {
     name: 'Rice',
