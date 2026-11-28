@@ -5,7 +5,7 @@ export default function Products() {
   return (
     <section id="products" className="section section--alt">
       <div className="container">
-        <SectionHead no="02" label="Products" title="Four products, each sourced from its home region." />
+        <SectionHead no="03" label="Products" title="Four products, each sourced from its home region." />
         <div className="products">
           {PRODUCTS.map((p, i) => (
             <article className="product" key={p.name}>

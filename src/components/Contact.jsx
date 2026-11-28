@@ -37,7 +37,7 @@ export default function Contact() {
   return (
     <section id="contact" className="section section--alt">
       <div className="container">
-        <SectionHead no="07" label="Contact" title="Request a quote." />
+        <SectionHead no="09" label="Contact" title="Request a quote." />
         <div className="contact">
           <div className="contact__info">
             <p>Tell us the product, quantity and destination country. We will reply with pricing and timelines.</p>

@@ -9,6 +9,8 @@ import Contact from './components/Contact.jsx'
 import Ticker from './components/Ticker.jsx'
 import Why from './components/Why.jsx'
 import Cta from './components/Cta.jsx'
+import Services from './components/Services.jsx'
+import Gallery from './components/Gallery.jsx'
 import Footer from './components/Footer.jsx'
 import { useReveal, useScrollProgress, useParallax } from './useMotion.js'
 
@@ -24,10 +26,12 @@ export default function App() {
         <Hero />
         <Ticker />
         <About />
+        <Services />
         <Products />
         <Why />
         <Markets />
         <Process />
+        <Gallery />
         <Team />
         <Cta />
         <Contact />

@@ -26,9 +26,11 @@ export const CONTACT = {
 
 export const NAV = [
   { href: '#about', label: 'About' },
+  { href: '#services', label: 'What we do' },
   { href: '#products', label: 'Products' },
   { href: '#markets', label: 'Markets' },
   { href: '#process', label: 'Process' },
+  { href: '#gallery', label: 'Gallery' },
   { href: '#team', label: 'Team' },
   { href: '#contact', label: 'Contact' },
 ]

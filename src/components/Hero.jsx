@@ -1,26 +1,64 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { PHOTOS, KEY_FACTS } from '../data.js'
 
-const HEADLINE = 'Onions, chillies and rice from India to the Gulf, the UK and Europe.'.split(' ')
+const SLIDES = [
+  { kicker: 'Welcome to', title: 'Avenqro Imports & Exports', text: 'Onions, chillies and rice from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'] },
+  { kicker: 'Direct from Nashik', title: 'Onions', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
+  { kicker: 'Direct from Guntur', title: 'Green & red chilli', text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
+  { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
+]
+const DELAY = 6500
 
 export default function Hero() {
+  const [i, setI] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const touchX = useRef(null)
+  const go = useCallback((n) => setI((n + SLIDES.length) % SLIDES.length), [])
+
+  useEffect(() => {
+    if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setTimeout(() => go(i + 1), DELAY)
+    return () => clearTimeout(t)
+  }, [i, paused, go])
+
   return (
-    <section id="top" className="hero">
-      <div className="hero__bg" style={{ backgroundImage: `url(${PHOTOS.hero})` }} role="img" aria-label="Green crop fields in India" />
-      <div className="hero__shade" aria-hidden="true" />
-      <div className="container hero__inner">
-        <span className="hero__eyebrow">Avenqro Imports &amp; Exports</span>
-        <h1 aria-label={HEADLINE.join(' ')}>
-          {HEADLINE.map((w, i) => (
-            <span className="word" aria-hidden="true" key={i}><span style={{ animationDelay: `${0.35 + i * 0.07}s` }}>{w}</span></span>
+    <section id="top" className="hero" aria-roledescription="carousel" aria-label="Featured products">
+      <div
+        className="stage"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={(e) => {
+          if (touchX.current == null) return
+          const dx = e.changedTouches[0].clientX - touchX.current
+          if (Math.abs(dx) > 50) go(i + (dx < 0 ? 1 : -1))
+          touchX.current = null
+        }}
+      >
+        {SLIDES.map((s, n) => (
+          <div className={`slide ${n === i ? 'is-active' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
+            <div className="slide__bg" style={{ backgroundImage: `url(${s.image})` }} />
+            <div className="slide__shade" />
+            <div className="container slide__content">
+              <span className="slide__kicker">{s.kicker}</span>
+              <h1 className="slide__title" aria-label={s.title}>
+                {s.title.split(' ').map((w, k) => (
+                  <span className="word" aria-hidden="true" key={k}><span style={{ animationDelay: `${0.45 + k * 0.09}s` }}>{w}</span></span>
+                ))}
+              </h1>
+              <p className="slide__text">{s.text}</p>
+              <a href={s.cta[1]} className="btn btn--outline btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta[0]}</a>
+            </div>
+          </div>
+        ))}
+        <button type="button" className="arrow arrow--prev" aria-label="Previous slide" onClick={() => go(i - 1)}>‹</button>
+        <button type="button" className="arrow arrow--next" aria-label="Next slide" onClick={() => go(i + 1)}>›</button>
+        <div className="dots" role="tablist" aria-label="Choose slide">
+          {SLIDES.map((s, n) => (
+            <button type="button" key={s.title} role="tab" aria-selected={n === i} aria-label={`Go to slide ${n + 1}`} className={`dot ${n === i ? 'is-active' : ''}`} onClick={() => go(n)}>
+              {n === i && !paused && <i style={{ animationDuration: `${DELAY}ms` }} key={i} />}
+            </button>
           ))}
-        </h1>
-        <p>
-          Avenqro sources directly from growers and millers in Nashik, Guntur, Telangana and Andhra Pradesh, and exports to importers
-          with the grading, packing and paperwork they need.
-        </p>
-        <div className="hero__actions">
-          <a href="#contact" className="btn btn--solid btn--lg">Request a quote <i aria-hidden="true">→</i></a>
-          <a href="#products" className="btn btn--line btn--lg">View products</a>
         </div>
       </div>
       <div className="hero__facts">
@@ -33,7 +71,6 @@ export default function Hero() {
           ))}
         </div>
       </div>
-    <a href="#about" className="hero__scroll" aria-label="Scroll down"><span /></a>
     </section>
   )
 }

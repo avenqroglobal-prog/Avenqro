@@ -5,7 +5,7 @@ export default function Team() {
   return (
     <section id="team" className="section">
       <div className="container">
-        <SectionHead no="06" label="Team" title="The people behind Avenqro." />
+        <SectionHead no="08" label="Team" title="The people behind Avenqro." />
         <div className="team">
           {TEAM.map((p) => (
             <article className="person" key={p.name}>
