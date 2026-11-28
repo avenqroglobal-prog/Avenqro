@@ -57,7 +57,7 @@ export default function Header() {
       </div>
       <div className="navbar">
         <div className="container navbar__inner">
-          <Logo light={!scrolled && !open} />
+          <Logo center light={!scrolled && !open} />
           <nav id="site-nav" className="navbar__links" aria-label="Main">
             <div className="drawer__head"><Logo /><button type="button" className="drawer__close" aria-label="Close menu" onClick={close}>×</button></div>
             {MENU.map((n) => n.children ? (
