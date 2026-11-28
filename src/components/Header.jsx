@@ -47,11 +47,11 @@ export default function Header() {
       <a href="#main" className="skip">Skip to content</a>
       <div className="topbar">
         <div className="container topbar__inner">
-          <span>Exporters of onions, chillies and rice from India</span>
+          <a href={BRAND.instagramUrl} target="_blank" rel="noreferrer" className="topbar__social" aria-label={`Instagram @${BRAND.instagram}`}><InstagramIcon size={16} /> @{BRAND.instagram}</a>
+          <span className="topbar__tag">Exporters of onions, chillies and rice from India</span>
           <span className="topbar__links">
-            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <a href={`mailto:${CONTACT.email}`} className="topbar__mail">{CONTACT.email}</a>
             <a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a>
-            <a href={BRAND.instagramUrl} target="_blank" rel="noreferrer" className="topbar__social" aria-label={`Instagram @${BRAND.instagram}`}><InstagramIcon size={16} /> @{BRAND.instagram}</a>
           </span>
         </div>
       </div>

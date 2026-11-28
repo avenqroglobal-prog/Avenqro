@@ -1071,3 +1071,16 @@ html,body{max-width:100%;overflow-x:hidden}
 #team .person .person__call:hover{color:var(--accent)}
 #team .person--lead .person__call{color:#fff}
 @media (max-width:600px){#team .person .person__call{font-size:12.5px}}
+
+/* top bar: Instagram id at the top-left corner */
+.topbar__inner{align-items:center;flex-wrap:nowrap;justify-content:flex-start;gap:6px 28px}
+.topbar__inner .topbar__social{order:0;flex:0 0 auto;font-weight:600;letter-spacing:.01em;color:#fff}
+.topbar__inner .topbar__social svg{color:var(--accent-l)}
+.topbar__tag{flex:1;opacity:.85}
+.topbar__links{margin-left:auto;flex-wrap:nowrap}
+@media (max-width:1080px){.topbar__tag{display:none}.topbar__links{margin-left:auto}}
+@media (max-width:600px){
+  .topbar__links>:not(:first-child){display:inline}
+  .topbar__links .topbar__mail{display:none}
+  .topbar__inner{justify-content:space-between;font-size:12.5px}
+}
