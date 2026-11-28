@@ -845,3 +845,29 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (prefers-reduced-motion:reduce){.why-sec::before{animation:none}}
 .why-sec .why li .why__no{font-size:76px;font-weight:700;letter-spacing:-.04em;color:transparent}
 @media (max-width:640px){.why-sec .why li .why__no{font-size:60px}}
+
+/* ---------- Export markets: flag cards with a route line ---------- */
+@keyframes planeFly{0%{left:0}100%{left:calc(100% - 18px)}}
+.markets-sec .markets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;border:0}
+.markets-sec .markets li,.markets-sec .markets li:hover{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:30px 26px 28px;border:1px solid rgba(19,41,75,.1);border-radius:14px;background:linear-gradient(160deg,#fff,#F6F8FB);box-shadow:0 22px 44px -28px rgba(19,41,75,.45);transition:transform .4s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s}
+.markets-sec .markets li::before{content:'';position:absolute;left:0;top:0;right:0;height:5px;background:var(--mc);transition:height .35s}
+.markets-sec .markets li::after{display:none}
+.markets-sec .markets li:hover{transform:translateY(-8px);border-color:color-mix(in srgb,var(--mc) 55%,transparent);box-shadow:0 34px 56px -26px color-mix(in srgb,var(--mc) 60%,transparent)}
+.markets-sec .markets li:hover::before{height:8px}
+.markets__flag{display:block;width:72px;height:48px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1px rgba(19,41,75,.14),0 10px 20px -8px rgba(19,41,75,.45)}
+.markets__flag svg{display:block;width:100%;height:100%}
+.markets__route{position:relative;width:100%;display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.markets__route b{font-weight:700}
+.markets__route i{flex:1;height:0;border-top:2px dashed color-mix(in srgb,var(--mc) 55%,transparent)}
+.markets__route em{font-style:normal;font-size:16px;line-height:1;color:var(--mc);transform:rotate(0deg);transition:transform .5s}
+.markets-sec .markets li:hover .markets__route em{transform:translateX(6px)}
+.markets-sec .markets__name{font-size:23px;font-weight:600;line-height:1.25;letter-spacing:-.01em;color:var(--ink)}
+.markets-sec .markets__note{font-size:15px;line-height:1.6;color:var(--muted)}
+.markets-sec .markets__no{position:absolute;right:18px;top:18px;font-size:54px;font-weight:700;line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--mc) 30%,transparent);pointer-events:none}
+@media (max-width:1000px){.markets-sec .markets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+  .markets-sec .markets{grid-template-columns:1fr;gap:14px}
+  .markets-sec .markets li,.markets-sec .markets li:hover{padding:24px 22px}
+  .markets-sec .markets__name{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){.markets-sec .markets li,.markets-sec .markets li:hover{transform:none}}
