@@ -5,7 +5,7 @@ export default function Markets() {
   return (
     <section id="markets" className="section">
       <div className="container">
-        <SectionHead no="03" label="Export markets" title="Shipping from India to four destinations." />
+        <SectionHead no="04" label="Export markets" title="Shipping from India to four destinations." />
         <ul className="markets">
           {MARKETS.map((m, i) => (
             <li key={m.name}>
