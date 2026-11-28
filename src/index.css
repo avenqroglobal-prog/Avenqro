@@ -704,3 +704,30 @@ html,body{max-width:100%;overflow-x:hidden}
   .about__list div{padding:14px 16px 14px 18px}
 }
 @media (prefers-reduced-motion:reduce){.about mark{background-size:100% 3px;transition:none}}
+
+/* ---------- What we do: step badges + linked flow ---------- */
+@keyframes flow{to{background-position:-24px 0}}
+@keyframes flowY{to{background-position:0 -24px}}
+@keyframes lineDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes lineDrawY{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.section--photo .service__icon svg{width:60px;height:60px}
+.section--photo .service__icon{box-shadow:0 0 0 8px rgba(255,255,255,.05),0 18px 36px -12px rgba(0,0,0,.6)}
+.service__no{position:absolute;top:-4px;right:-4px;min-width:34px;height:34px;padding:0 6px;border-radius:17px;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.06em;color:#0B1B36;background:linear-gradient(135deg,#F7E3B0,var(--accent-l));box-shadow:0 6px 16px -4px rgba(0,0,0,.55)}
+.service{position:relative}
+.service:not(:last-child)::after,.service:not(:last-child)::before{content:'';position:absolute;display:none;pointer-events:none}
+@media (min-width:1081px){
+  .service:not(:last-child)::after{display:block;top:68px;left:calc(50% + 74px);width:calc(100% + 28px - 148px);height:2px;
+    background:repeating-linear-gradient(90deg,var(--accent-l) 0 10px,transparent 10px 24px);background-size:24px 2px;
+    transform:scaleX(0);transform-origin:left;animation:none}
+  .service:not(:last-child)::before{display:block;top:62px;left:calc(100% + 28px - 80px);width:12px;height:12px;border-top:2px solid var(--accent-l);border-right:2px solid var(--accent-l);transform:rotate(45deg) scale(0);opacity:0}
+  .service.is-in:not(:last-child)::after{animation:lineDraw .7s calc(.5s + var(--i) * .3s) cubic-bezier(.16,1,.3,1) forwards,flow 1.2s linear infinite}
+  .service.is-in:not(:last-child)::before{transform:rotate(45deg) scale(1);opacity:1;transition:transform .4s calc(1s + var(--i) * .3s),opacity .4s calc(1s + var(--i) * .3s)}
+}
+@media (max-width:640px){
+  .section--photo .services{gap:56px}
+  .service:not(:last-child)::after{display:block;top:calc(100% + 6px);left:50%;width:2px;height:44px;margin-left:-1px;
+    background:repeating-linear-gradient(180deg,var(--accent-l) 0 8px,transparent 8px 16px);background-size:2px 16px;
+    transform:scaleY(0);transform-origin:top}
+  .service.is-in:not(:last-child)::after{animation:lineDrawY .6s .6s cubic-bezier(.16,1,.3,1) forwards,flowY 1s linear infinite}
+}
+@media (prefers-reduced-motion:reduce){.service:not(:last-child)::after{animation:none!important;transform:none}.service:not(:last-child)::before{transform:rotate(45deg) scale(1);opacity:1;transition:none}}
