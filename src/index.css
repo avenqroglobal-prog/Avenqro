@@ -1084,3 +1084,5 @@ html,body{max-width:100%;overflow-x:hidden}
   .topbar__links .topbar__mail{display:none}
   .topbar__inner{justify-content:space-between;font-size:12.5px}
 }
+.logo__sub{letter-spacing:.14em;font-size:10px;white-space:nowrap}
+@media (max-width:380px){.logo__sub{letter-spacing:.08em;font-size:9px}.logo__name{letter-spacing:.2em}}
