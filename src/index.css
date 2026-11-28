@@ -653,3 +653,18 @@ html,body{max-width:100%;overflow-x:hidden}
 }
 @media (min-width:901px){.dots{bottom:34px}}
 @media (prefers-reduced-motion:reduce){.fact,.fact + .fact,.fact__icon,.facts{opacity:1!important;transform:none!important;animation:none!important}.fact + .fact::before{transform:none;animation:none!important}}
+
+/* ---------- ticker: frosted-glass band ---------- */
+@keyframes tickGlow{from{opacity:.55;transform:translateX(-4%)}to{opacity:1;transform:translateX(4%)}}
+.ticker{position:relative;isolation:isolate;color:#F3DDA6;border:0;
+  background:linear-gradient(180deg,#0A1830,#0B1B36)}
+.ticker::before{content:'';position:absolute;inset:0 -8%;z-index:-2;
+  background:radial-gradient(ellipse 38% 90% at 24% 50%,rgba(227,182,92,.5),transparent),radial-gradient(ellipse 40% 100% at 78% 50%,rgba(70,120,220,.55),transparent);
+  animation:tickGlow 7s ease-in-out infinite alternate}
+.ticker::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.1));
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.12)}
+.ticker__set span{font-size:13px;letter-spacing:.2em;font-weight:600;padding:16px 0;text-shadow:0 1px 10px rgba(227,182,92,.35)}
+.ticker__set span::after{width:5px;height:5px;margin:0 32px;background:linear-gradient(135deg,#F7E3B0,#E3B65C);box-shadow:0 0 10px rgba(227,182,92,.8)}
+@media (prefers-reduced-motion:reduce){.ticker::before{animation:none}}
