@@ -260,13 +260,21 @@ img{max-width:100%;display:block}
   .form{padding:26px}
 }
 @media (max-width:640px){
-  .container{padding:0 20px}
+  .container{padding-left:20px;padding-right:20px}
+  .sourcing__map{overflow-x:auto}
+  .map{min-width:640px}
+  .map text{font-size:21px}
+  .facts{margin-top:28px}
+  .hero__inner{padding-bottom:64px}
+  .section-head{margin-bottom:36px}
+  .hero p{font-size:17px}
+  .btn--lg{width:100%}
+  .hero__actions{flex-direction:column}
   .grid--4,.team,.timeline,.why-grid{grid-template-columns:1fr}
   .hero__art{height:480px}
   .arch--a{height:410px;top:30px}
   .arch--b,.arch--c{height:210px}
-  .float--1{left:0;bottom:10px}
-  .float--2{display:none}
+  .float{display:none}
   .topbar__links>:not(:first-child){display:none}
   .mosaic{grid-template-rows:200px 200px}
   .fact{padding:24px 18px}
