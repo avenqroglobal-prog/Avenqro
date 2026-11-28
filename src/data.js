@@ -39,7 +39,7 @@ export const NAV = [
 
 export const KEY_FACTS = [
   { label: 'Products', value: 'Onions, green chilli, red chilli, rice' },
-  { label: 'Sourced from', value: 'Nashik, Guntur, Telangana, Andhra Pradesh' },
+  { label: 'Sourced from', value: 'Nashik, Guntur, Khammam, Telangana, Andhra Pradesh' },
   { label: 'Exported to', value: 'UAE, Qatar, United Kingdom, Europe' },
 ]
 
@@ -60,10 +60,10 @@ export const PRODUCTS = [
   },
   {
     name: 'Red chilli',
-    origin: 'Guntur, Andhra Pradesh',
+    origin: 'Khammam, Telangana',
     image: PHOTOS.red,
     text: 'Dried red chillies with consistent colour and heat, cleaned and packed dry.',
-    specs: [['Origin', 'Guntur, Andhra Pradesh'], ['Grading', 'By colour, heat and stem'], ['Packing', 'Bags, per buyer specification'], ['Shipping', 'Sea freight, containerised']],
+    specs: [['Origin', 'Khammam, Telangana'], ['Grading', 'By colour, heat and stem'], ['Packing', 'Bags, per buyer specification'], ['Shipping', 'Sea freight, containerised']],
   },
   {
     name: 'Rice',

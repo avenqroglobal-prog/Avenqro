@@ -1,4 +1,4 @@
-const ITEMS = ['Onions · Nashik', 'Green chilli · Guntur', 'Red chilli · Guntur', 'Rice · Telangana & Andhra Pradesh', 'UAE', 'Qatar', 'United Kingdom', 'Europe']
+const ITEMS = ['Onions · Nashik', 'Green chilli · Guntur', 'Red chilli · Khammam', 'Rice · Telangana & Andhra Pradesh', 'UAE', 'Qatar', 'United Kingdom', 'Europe']
 
 export default function Ticker() {
   return (

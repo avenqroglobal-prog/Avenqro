@@ -4,7 +4,7 @@ import { PHOTOS, KEY_FACTS } from '../data.js'
 const SLIDES = [
   { kicker: 'Welcome to', title: 'Avenqro Imports & Exports', text: 'Onions, chillies and rice from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'] },
   { kicker: 'Direct from Nashik', title: 'Onions', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
-  { kicker: 'Direct from Guntur', title: 'Green & red chilli', text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
+  { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
   { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
 ]
 const DELAY = 3000
