@@ -8,7 +8,7 @@ export default function Team() {
         <SectionHead center no="08" label="Team" title={<>The people behind <span className="hl">Avenqro</span>.</>} />
         <div className="team">
           {TEAM.map((p, n) => (
-            <article className={`person ${n === 0 ? 'person--lead' : ''}`} key={p.name}>
+            <article className={`person ${/director/i.test(p.role) ? 'person--lead' : ''}`} key={p.name}>
               <div className="person__ring">
                 {p.image
                   ? <img className="person__photo" src={p.image} alt={p.name} loading="lazy" />

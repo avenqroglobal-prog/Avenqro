@@ -98,10 +98,10 @@ export const DOCUMENTS = [
 ]
 
 export const TEAM = [
-  { name: 'Saii Seshuu', role: 'Managing Director', initials: 'SS', phone: '+91 79957 60241', image: null },
   { name: 'Shivaram', role: 'Founder', initials: 'SR', phone: '+91 75697 10799', image: null },
   { name: 'Showry', role: 'Founder', initials: 'SH', phone: '+91 99085 90305', image: null },
   { name: 'Arslan Hussain', role: 'Founder', initials: 'AH', phone: '+91 74165 09394', image: null },
+  { name: 'Saii Seshuu', role: 'Managing Director', initials: 'SS', phone: '+91 79957 60241', image: null },
 ]
 
 export const FORM_PRODUCTS = ['Onions', 'Green chilli', 'Red chilli', 'Rice', 'Multiple products']
