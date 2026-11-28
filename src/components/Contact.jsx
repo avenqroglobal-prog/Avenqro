@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import SectionHead from './SectionHead.jsx'
 import { BRAND, CONTACT, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
 
@@ -8,6 +8,12 @@ export default function Contact() {
   const [form, setForm] = useState(EMPTY)
   const [sent, setSent] = useState(false)
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
+  // Product cards pre-select their product when "Request a quote" is clicked.
+  useEffect(() => {
+    const on = (e) => { if (FORM_PRODUCTS.includes(e.detail)) setForm((f) => ({ ...f, product: e.detail })) }
+    window.addEventListener('avenqro:enquire', on)
+    return () => window.removeEventListener('avenqro:enquire', on)
+  }, [])
 
   // Opens the visitor's email app with the enquiry prefilled (works without a backend).
   const onSubmit = (e) => {
@@ -42,9 +48,9 @@ export default function Contact() {
           <div className="contact__info">
             <p>Tell us the product, quantity and destination country. We will reply with pricing and timelines.</p>
             <dl>
-              <div><dt>Email</dt><dd>{CONTACT.email}</dd></div>
-              <div><dt>Phone / WhatsApp</dt><dd>{CONTACT.phone}</dd></div>
-              <div><dt>Office</dt><dd>{CONTACT.address}</dd></div>
+              <div><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></div>
+              <div><dt>Phone / WhatsApp</dt><dd><a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a></dd></div>
+              <div><dt>Office</dt><dd>{CONTACT.address}{CONTACT.mapUrl && <> · <a href={CONTACT.mapUrl} target="_blank" rel="noreferrer">Get directions</a></>}</dd></div>
               <div><dt>Instagram</dt><dd><a href={BRAND.instagramUrl} target="_blank" rel="noreferrer">@{BRAND.instagram}</a></dd></div>
             </dl>
           </div>

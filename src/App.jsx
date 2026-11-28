@@ -11,6 +11,9 @@ import Why from './components/Why.jsx'
 import Cta from './components/Cta.jsx'
 import Services from './components/Services.jsx'
 import Gallery from './components/Gallery.jsx'
+import Testimonials from './components/Testimonials.jsx'
+import Certifications from './components/Certifications.jsx'
+import FloatingActions from './components/FloatingActions.jsx'
 import Footer from './components/Footer.jsx'
 import { useReveal, useScrollProgress, useParallax } from './useMotion.js'
 
@@ -22,7 +25,7 @@ export default function App() {
     <>
       <div id="progress" className="progress" aria-hidden="true" />
       <Header />
-      <main>
+      <main id="main">
         <Hero />
         <Ticker />
         <About />
@@ -33,10 +36,13 @@ export default function App() {
         <Process />
         <Gallery />
         <Team />
+        <Testimonials />
+        <Certifications />
         <Cta />
         <Contact />
       </main>
       <Footer />
+      <FloatingActions />
     </>
   )
 }

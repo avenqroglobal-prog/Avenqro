@@ -22,6 +22,8 @@ export const CONTACT = {
   email: '[YOUR EMAIL]', // set a real email so the enquiry form opens a prefilled mail
   phone: '[YOUR PHONE / WHATSAPP]',
   address: '[YOUR OFFICE ADDRESS], India',
+  whatsapp: '', // digits with country code, e.g. 919876543210. A floating WhatsApp button appears when set.
+  mapUrl: '', // a Google Maps link to the office. A Get directions link appears when set.
 }
 
 export const NAV = [
@@ -104,3 +106,24 @@ export const TEAM = [
 
 export const FORM_PRODUCTS = ['Onions', 'Green chilli', 'Red chilli', 'Rice', 'Multiple products']
 export const FORM_SHIPPING = ['Sea freight', 'Air freight', 'Not sure yet']
+
+export const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+
+// Header menu. Items with `children` become dropdowns.
+export const MENU = [
+  { href: '#about', label: 'About', children: [{ href: '#about', label: 'Company' }, { href: '#why', label: 'Why Avenqro' }, { href: '#team', label: 'Team' }] },
+  { href: '#services', label: 'What we do' },
+  { href: '#products', label: 'Products', children: PRODUCTS.map((p) => ({ href: `#product-${slug(p.name)}`, label: p.name })) },
+  { href: '#markets', label: 'Markets' },
+  { href: '#process', label: 'Process' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#contact', label: 'Contact' },
+]
+
+// Add real client reviews here and a Testimonials section appears automatically.
+// Example: { name: 'Buyer name', country: 'UAE', text: 'Their review.' }
+export const TESTIMONIALS = []
+
+// Add real memberships/certificates here and a Certifications section appears automatically.
+// Example: { name: 'FSSAI' }  (add `image: '/images/fssai.png'` to show a logo)
+export const CERTIFICATIONS = []

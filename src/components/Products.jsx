@@ -1,5 +1,5 @@
 import SectionHead from './SectionHead.jsx'
-import { PRODUCTS } from '../data.js'
+import { PRODUCTS, slug } from '../data.js'
 
 export default function Products() {
   return (
@@ -8,7 +8,7 @@ export default function Products() {
         <SectionHead no="03" label="Products" title="Four products, each sourced from its home region." />
         <div className="products">
           {PRODUCTS.map((p, i) => (
-            <article className="product" key={p.name}>
+            <article className="product" id={`product-${slug(p.name)}`} key={p.name}>
               <img className="product__img" src={p.image} alt={p.name} loading="lazy" />
               <div className="product__info">
                 <span className="product__no">0{i + 1}</span>
@@ -19,7 +19,7 @@ export default function Products() {
                     {p.specs.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}
                   </tbody>
                 </table>
-                <a href="#contact" className="textlink">Request a quote for {p.name.toLowerCase()} →</a>
+                <a href="#contact" className="textlink" onClick={() => window.dispatchEvent(new CustomEvent('avenqro:enquire', { detail: p.name }))}>Request a quote for {p.name.toLowerCase()} →</a>
               </div>
             </article>
           ))}
