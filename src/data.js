@@ -19,7 +19,7 @@ export const BRAND = {
 }
 
 export const CONTACT = {
-  email: '[YOUR EMAIL]', // set a real email so the enquiry form opens a prefilled mail
+  email: 'Avenqro.global@gmail.com', // enquiry form opens a prefilled mail to this address
   phone: '+91 79957 60241', // primary number (shown in header and footer)
   address: '[YOUR OFFICE ADDRESS], India',
   whatsapp: '917995760241', // digits with country code, e.g. 919876543210. A floating WhatsApp button appears when set.
