@@ -603,3 +603,12 @@ img{max-width:100%;display:block}
   .navbar__cta:hover::after{width:22px}
   .navbar__cta{transform:none!important;box-shadow:none!important}
 }
+
+/* ---------- one full-bleed slide at a time; never let a neighbour show ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+.hero{width:100%;max-width:100%;overflow:hidden;contain:paint}
+.stage{width:100%;max-width:100%;overflow:hidden;contain:paint;isolation:isolate}
+.track{width:100%;overflow:hidden}
+.track .slide{min-width:100%;max-width:100%;width:100%;overflow:hidden}
+.track .slide__bg{inset:0;width:100%;height:100%}
