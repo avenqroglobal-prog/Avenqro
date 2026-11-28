@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-const SELECTOR = '.head, .about__title, .about__copy, .about__img, .card, .market, .steps li, .person, .contact__info, .form'
+const SELECTOR = '.head, .about__img, .about__copy, .product, .markets li, .steps li, .docs, .person, .contact__info, .form'
 
 // Scroll-reveal: fades elements up as they enter the viewport. Skipped for reduced-motion users.
 export function useReveal() {

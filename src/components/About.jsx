@@ -1,20 +1,31 @@
+import SectionHead from './SectionHead.jsx'
 import { PHOTOS } from '../data.js'
 
 export default function About() {
   return (
     <section id="about" className="section">
-      <div className="container about">
-        <div className="about__title">
-          <span className="eyebrow">About Avenqro</span>
-          <h2>One team, from the farm gate to your port.</h2>
-        </div>
-        <div className="about__copy">
-          <p>Avenqro Exim exports onions from Nashik, green and red chillies from Guntur, and rice from Telangana and Andhra Pradesh.</p>
-          <p>We agree the specification, inspect and pack the goods, prepare the export documents and ship on schedule, so buyers deal with one team from enquiry to delivery.</p>
-          <a href="#products" className="textlink">See what we export →</a>
+      <div className="container">
+        <SectionHead no="01" label="About" title="An India-based export company working directly with growers and millers." />
+        <div className="about">
+          <img className="about__img" src={PHOTOS.port} alt="Cargo ship loaded with containers at a port" loading="lazy" />
+          <div className="about__copy">
+            <p>
+              Avenqro Exim exports onions from Nashik, green and red chillies from Guntur, and rice from Telangana and Andhra Pradesh.
+              Our buyers are importers and wholesalers in the UAE, Qatar, the United Kingdom and Europe.
+            </p>
+            <p>
+              We keep the process simple: agree the specification, inspect and pack the goods, prepare the documents and ship on schedule.
+              Buyers deal with one team from the first enquiry to delivery.
+            </p>
+            <dl className="about__list">
+              <div><dt>Products</dt><dd>Onions, green chilli, red chilli, rice</dd></div>
+              <div><dt>Sourcing</dt><dd>Direct from growers and millers</dd></div>
+              <div><dt>Markets</dt><dd>UAE, Qatar, United Kingdom, Europe</dd></div>
+            </dl>
+            <a href="#products" className="textlink">View our products →</a>
+          </div>
         </div>
       </div>
-      <div className="container"><img className="about__img" src={PHOTOS.port} alt="Cargo ship loaded with containers at a port" loading="lazy" /></div>
     </section>
   )
 }

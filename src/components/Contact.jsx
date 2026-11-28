@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import SectionHead from './SectionHead.jsx'
 import { BRAND, CONTACT, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
 
 const EMPTY = { name: '', company: '', email: '', phone: '', product: FORM_PRODUCTS[0], country: '', quantity: '', shipping: FORM_SHIPPING[0], message: '' }
@@ -34,30 +35,32 @@ export default function Contact() {
   )
 
   return (
-    <section id="contact" className="contact">
-      <div className="container contact__grid">
-        <div className="contact__info">
-          <h2>Ready to import from India?</h2>
-          <p>Tell us the product, quantity and destination country. We will reply with pricing and timelines.</p>
-          <dl>
-            <div><dt>Email</dt><dd>{CONTACT.email}</dd></div>
-            <div><dt>Phone / WhatsApp</dt><dd>{CONTACT.phone}</dd></div>
-            <div><dt>Office</dt><dd>{CONTACT.address}</dd></div>
-            <div><dt>Instagram</dt><dd><a href={BRAND.instagramUrl} target="_blank" rel="noreferrer">@{BRAND.instagram}</a></dd></div>
-          </dl>
-        </div>
-        <form className="form" onSubmit={onSubmit}>
-          <div className="form__row">{input('name', 'Full name', 'text', true)}{input('company', 'Company')}</div>
-          <div className="form__row">{input('email', 'Email', 'email', true)}{input('phone', 'Phone / WhatsApp', 'tel')}</div>
-          <div className="form__row">{select('product', 'Product', FORM_PRODUCTS)}{input('country', 'Destination country', 'text', true)}</div>
-          <div className="form__row">{input('quantity', 'Quantity (metric tonnes)')}{select('shipping', 'Preferred shipping', FORM_SHIPPING)}</div>
-          <div className="field">
-            <label htmlFor="message">Message</label>
-            <textarea id="message" rows="4" value={form.message} onChange={set('message')} />
+    <section id="contact" className="section section--alt">
+      <div className="container">
+        <SectionHead no="06" label="Contact" title="Request a quote." />
+        <div className="contact">
+          <div className="contact__info">
+            <p>Tell us the product, quantity and destination country. We will reply with pricing and timelines.</p>
+            <dl>
+              <div><dt>Email</dt><dd>{CONTACT.email}</dd></div>
+              <div><dt>Phone / WhatsApp</dt><dd>{CONTACT.phone}</dd></div>
+              <div><dt>Office</dt><dd>{CONTACT.address}</dd></div>
+              <div><dt>Instagram</dt><dd><a href={BRAND.instagramUrl} target="_blank" rel="noreferrer">@{BRAND.instagram}</a></dd></div>
+            </dl>
           </div>
-          <button type="submit" className="btn btn--dark btn--block">Send enquiry</button>
-          {sent && <p className="form__note" role="status">Your email app should have opened with the enquiry ready to send.</p>}
-        </form>
+          <form className="form" onSubmit={onSubmit}>
+            <div className="form__row">{input('name', 'Full name', 'text', true)}{input('company', 'Company')}</div>
+            <div className="form__row">{input('email', 'Email', 'email', true)}{input('phone', 'Phone / WhatsApp', 'tel')}</div>
+            <div className="form__row">{select('product', 'Product', FORM_PRODUCTS)}{input('country', 'Destination country', 'text', true)}</div>
+            <div className="form__row">{input('quantity', 'Quantity (metric tonnes)')}{select('shipping', 'Preferred shipping', FORM_SHIPPING)}</div>
+            <div className="field">
+              <label htmlFor="message">Message</label>
+              <textarea id="message" rows="4" value={form.message} onChange={set('message')} />
+            </div>
+            <button type="submit" className="btn btn--solid btn--block">Send enquiry</button>
+            {sent && <p className="form__note" role="status">Your email app should have opened with the enquiry ready to send.</p>}
+          </form>
+        </div>
       </div>
     </section>
   )
