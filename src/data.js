@@ -42,7 +42,7 @@ export const NAV = [
 
 export const KEY_FACTS = [
   { label: 'Products', value: 'Onions, chillies, rice, turmeric, tender coconut, bananas' },
-  { label: 'Sourced from', value: 'Nashik, Guntur, Khammam, Nizamabad, Andhra Pradesh, Kerala, Tamil Nadu, Karnataka' },
+  { label: 'Sourced from', value: 'Maharashtra, Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Kerala' },
   { label: 'Exported to', value: 'UAE, Qatar, United Kingdom, Europe, Australia, USA, Sri Lanka, Africa' },
 ]
 
