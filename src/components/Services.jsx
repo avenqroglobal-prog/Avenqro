@@ -5,7 +5,7 @@ const I = (d) => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 )
 const SERVICES = [
-  { title: 'Export', text: 'We export onions, chillies, rice, turmeric, tender coconuts and bananas to importers in the UAE, Qatar, UK, Europe, Australia, the USA, Sri Lanka and Africa.',
+  { title: 'Export', text: 'We export onions, chillies, rice, turmeric, tender coconuts and bananas to importers in the UAE, Qatar, UK, Europe, Australia, USA, Sri Lanka and Africa.',
     // container ship carrying stacked containers
     icon: I(<><path d="M4 30h40l-5 9H9z" fill="currentColor" fillOpacity=".18" /><path d="M10 30V24h8v6M18 24v-6h9v6M27 24h7v6" /><rect x="19.500" y="18" width="7" height="0.1" /><path d="M31 18V12h5v6M36 12v-2" /><path d="M2 43c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" /></>) },
   { title: 'Sourcing', text: 'We buy directly from growers and millers across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Kerala and Tamil Nadu.',
