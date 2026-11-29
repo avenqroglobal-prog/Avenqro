@@ -11,7 +11,7 @@ export default function About() {
           <div className="about__copy">
             <p className="about__lead">
               Avenqro Global exports <mark>onions from Nashik</mark>, <mark>green chillies from Guntur</mark>, <mark>red chillies from Guntur and Khammam</mark>, <mark>rice from Telangana and Andhra Pradesh</mark>, <mark>turmeric from Nizamabad, Maharashtra and Karnataka</mark>, and <mark>tender coconuts and bananas from Andhra Pradesh, Kerala and Tamil Nadu</mark>.
-              Our buyers are importers and wholesalers in <mark>the UAE, Qatar, the UK, Europe, Australia, the USA, Sri Lanka and Africa</mark>.
+              Our buyers are importers and wholesalers in <mark>the UAE, Qatar, UK, Europe, Australia, the USA, Sri Lanka and Africa</mark>.
             </p>
             <p>
               We keep the process simple: agree the specification, inspect and pack the goods, prepare the documents and ship on schedule.

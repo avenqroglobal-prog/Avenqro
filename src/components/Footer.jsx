@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container footer__top">
         <div className="footer__brand">
           <Logo light />
-          <p>Exporters of fresh produce and spices from India to the UAE, Qatar, the UK, Europe, Australia, the USA, Sri Lanka and Africa.</p>
+          <p>Exporters of fresh produce and spices from India to the UAE, Qatar, UK, Europe, Australia, the USA, Sri Lanka and Africa.</p>
         </div>
         <div className="footer__col">
           <h4>Pages</h4>
