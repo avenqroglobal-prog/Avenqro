@@ -3,9 +3,9 @@ import { PHOTOS, KEY_FACTS } from '../data.js'
 
 const SLIDES = [
   { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Onions, chillies and rice from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'] },
-  { kicker: 'Direct from Nashik', title: 'Onions', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
-  { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
-  { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
+  { kicker: 'Direct from Nashik', title: 'Onions', tone: '#E07AD0', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
+  { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', tone: '#FF5A4F', words: ['#3FE077', '#fff', '#FF4B45', '#FF4B45'], text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
+  { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', tone: '#F4C453', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
 ]
 const DELAY = 3000
 const ico = (d) => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
@@ -71,11 +71,11 @@ export default function Hero() {
           <div className={`slide ${n === i ? 'is-active' : ''} ${intro && n === 0 ? 'is-intro' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
             <div className="slide__bg" style={{ backgroundImage: `url(${s.image})` }} />
             <div className="slide__shade" />
-            <div className="container slide__content">
+            <div className="container slide__content" style={s.tone ? { '--tone': s.tone } : undefined}>
               <span className="slide__kicker">{s.kicker}</span>
               <h1 className="slide__title" aria-label={s.title}>
                 {s.title.split(' ').map((w, k) => (
-                  <span className="word" aria-hidden="true" key={k}><span style={{ '--k': k }}>{w}</span></span>
+                  <span className="word" aria-hidden="true" key={k}><span style={{ '--k': k, ...(s.words ? { color: s.words[k] } : {}) }}>{w}</span></span>
                 ))}
               </h1>
               <p className="slide__text">{s.text}</p>

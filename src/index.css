@@ -1121,3 +1121,12 @@ html,body{max-width:100%;overflow-x:hidden}
 .logo__seal{display:block;flex:0 0 auto;width:52px;height:52px;border-radius:50%;filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
 .logo--center .logo__row .logo__seal{width:46px;height:46px}
 @media (max-width:420px){.logo--center .logo__row .logo__seal{width:40px;height:40px}}
+
+/* product-coloured hero text */
+.slide__content[style*="--tone"] .slide__kicker{color:var(--tone);text-shadow:0 2px 14px rgba(0,0,0,.55)}
+.slide__content[style*="--tone"] .slide__kicker::after{background:var(--tone)}
+.slide__content[style*="--tone"] .slide__title{color:var(--tone);text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.slide__content[style*="--tone"] .btn--outline{border-color:var(--tone);color:#fff}
+.slide__content[style*="--tone"] .btn--outline:hover{background:var(--tone);color:#0B1B36}
+.product h3{color:var(--pc,var(--ink))}
+.product .product__tag{color:#fff}
