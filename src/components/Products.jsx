@@ -17,7 +17,7 @@ export default function Products() {
         <nav className="pchips" aria-label="Jump to a product">
           {PRODUCTS.map((p, i) => (
             <a className="pchip" href={`#product-${slug(p.name)}`} key={p.name} style={{ '--i': i }}>
-              <b>{String(i + 1).padStart(2, '0')}</b>
+              <b aria-hidden="true" style={{ background: (TONES[slug(p.name)] || TONES.rice)[1] }} />
               <span>{p.name}</span>
               <i aria-hidden="true">↓</i>
             </a>
@@ -32,7 +32,6 @@ export default function Products() {
                 <span className="product__tag"><i aria-hidden="true" />{p.specs[0][1]}</span>
               </div>
               <div className="product__info">
-                <span className="product__no" aria-hidden="true">0{i + 1}</span>
                 <h3>{p.name}</h3>
                 <p>{p.text}</p>
                 <dl className="specs">
