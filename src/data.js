@@ -8,6 +8,9 @@ export const PHOTOS = {
   green: photo('1504394448285-7adeab975d7d'),
   red: photo('1752007085497-e835495e2e25'),
   rice: photo('1561504935-4e7d4516a2d1'),
+  turmeric: photo('1741513599050-487ccfb86275'),
+  coconut: photo('1537191072641-5e19cc173c6a'),
+  banana: photo('1603833665858-e61d17a86224'),
   port: photo('1769144256181-698b8f807066', 2000),
 }
 
@@ -38,8 +41,8 @@ export const NAV = [
 ]
 
 export const KEY_FACTS = [
-  { label: 'Products', value: 'Onions, green chilli, red chilli, rice' },
-  { label: 'Sourced from', value: 'Nashik, Guntur, Khammam, Telangana, Andhra Pradesh' },
+  { label: 'Products', value: 'Onions, chillies, rice, turmeric, tender coconut, bananas' },
+  { label: 'Sourced from', value: 'Nashik, Guntur, Khammam, Nizamabad, Andhra Pradesh, Kerala, Tamil Nadu, Karnataka' },
   { label: 'Exported to', value: 'UAE, Qatar, United Kingdom, Europe' },
 ]
 
@@ -71,6 +74,27 @@ export const PRODUCTS = [
     image: PHOTOS.rice,
     text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.',
     specs: [['Origin', 'Telangana and Andhra Pradesh'], ['Grading', 'Milled and sorted to specification'], ['Packing', 'Retail packs or bulk bags'], ['Shipping', 'Sea freight, containerised']],
+  },
+  {
+    name: 'Turmeric',
+    origin: 'Nizamabad (Telangana), Maharashtra and Karnataka',
+    image: PHOTOS.turmeric,
+    text: 'Turmeric with rich colour and aroma, cleaned, sorted and packed dry for export.',
+    specs: [['Origin', 'Nizamabad district (Telangana), and the states of Maharashtra and Karnataka'], ['Grading', 'By size and curcumin colour, on request'], ['Packing', 'Bags, per buyer specification'], ['Shipping', 'Sea freight, containerised']],
+  },
+  {
+    name: 'Tender coconut',
+    origin: 'Andhra Pradesh, Kerala and Tamil Nadu',
+    image: PHOTOS.coconut,
+    text: 'Fresh tender coconuts, harvested young and packed to arrive full of water.',
+    specs: [['Origin', 'The states of Andhra Pradesh, Kerala and Tamil Nadu'], ['Grading', 'By size and freshness'], ['Packing', 'Trimmed and cartoned, per buyer specification'], ['Shipping', 'Sea freight in temperature-controlled containers']],
+  },
+  {
+    name: 'Bananas',
+    origin: 'Andhra Pradesh and Kerala',
+    image: PHOTOS.banana,
+    text: 'Fresh bananas, harvested at the right stage and packed to ripen on arrival.',
+    specs: [['Origin', 'The states of Andhra Pradesh and Kerala'], ['Grading', 'By size and ripeness stage'], ['Packing', 'Cartons, per buyer specification'], ['Shipping', 'Sea freight in temperature-controlled containers']],
   },
 ]
 
@@ -104,7 +128,7 @@ export const TEAM = [
   { name: 'Saii Seshuu', role: 'Managing Director', initials: 'SS', phone: '+91 79957 60241', image: null },
 ]
 
-export const FORM_PRODUCTS = ['Onions', 'Green chilli', 'Red chilli', 'Rice', 'Multiple products']
+export const FORM_PRODUCTS = ['Onions', 'Green chilli', 'Red chilli', 'Rice', 'Turmeric', 'Tender coconut', 'Bananas', 'Multiple products']
 export const FORM_SHIPPING = ['Sea freight', 'Air freight', 'Not sure yet']
 
 export const slug = (name) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')

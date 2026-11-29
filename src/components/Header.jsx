@@ -48,7 +48,7 @@ export default function Header() {
       <div className="topbar">
         <div className="container topbar__inner">
           <a href={BRAND.instagramUrl} target="_blank" rel="noreferrer" className="topbar__social" aria-label={`Instagram @${BRAND.instagram}`}><InstagramIcon size={16} /> @{BRAND.instagram}</a>
-          <span className="topbar__tag">Exporters of onions, chillies and rice from India</span>
+          <span className="topbar__tag">Exporters of fresh produce and spices from India</span>
           <span className="topbar__links">
             <a href={`mailto:${CONTACT.email}`} className="topbar__mail">{CONTACT.email}</a>
             <a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a>

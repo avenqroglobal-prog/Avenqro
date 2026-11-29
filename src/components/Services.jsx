@@ -5,10 +5,10 @@ const I = (d) => (
   <svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
 )
 const SERVICES = [
-  { title: 'Export', text: 'We export onions, green and red chillies and rice to importers in the UAE, Qatar, the UK and Europe.',
+  { title: 'Export', text: 'We export onions, chillies, rice, turmeric, tender coconuts and bananas to importers in the UAE, Qatar, the UK and Europe.',
     // container ship carrying stacked containers
     icon: I(<><path d="M4 30h40l-5 9H9z" fill="currentColor" fillOpacity=".18" /><path d="M10 30V24h8v6M18 24v-6h9v6M27 24h7v6" /><rect x="19.500" y="18" width="7" height="0.1" /><path d="M31 18V12h5v6M36 12v-2" /><path d="M2 43c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2" /></>) },
-  { title: 'Sourcing', text: 'We buy directly from growers and millers in Nashik, Guntur, Khammam, Telangana and Andhra Pradesh.',
+  { title: 'Sourcing', text: 'We buy directly from growers and millers across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Kerala and Tamil Nadu.',
     // ear of rice/wheat on a stalk
     icon: I(<><path d="M24 43V20" /><path d="M24 14c-3-2-4-5-3.500-8 3 1 4.500 4 3.500 8zM24 14c3-2 4-5 3.500-8-3 1-4.500 4-3.500 8z" fill="currentColor" fillOpacity=".18" /><path d="M24 24c-3-1.500-5.500-4-6-7 3 .500 5.500 3 6 7zM24 24c3-1.500 5.500-4 6-7-3 .500-5.500 3-6 7z" fill="currentColor" fillOpacity=".18" /><path d="M24 33c-3-1.500-5.500-4-6-7 3 .500 5.500 3 6 7zM24 33c3-1.500 5.500-4 6-7-3 .500-5.500 3-6 7z" fill="currentColor" fillOpacity=".18" /><path d="M14 43c3-3 7-3 10 0 3-3 7-3 10 0" /></>) },
   { title: 'Quality and packing', text: 'Every lot is graded, inspected and packed to the buyer\'s specification before it ships.',

@@ -11,6 +11,9 @@ export default function Cta() {
             <li style={{ '--c': '#2EAA55' }}>Green chilli</li>
             <li style={{ '--c': '#D8232A' }}>Red chilli</li>
             <li style={{ '--c': '#D9A02B' }}>Rice</li>
+            <li style={{ '--c': '#F5A524' }}>Turmeric</li>
+            <li style={{ '--c': '#14907F' }}>Tender coconut</li>
+            <li style={{ '--c': '#E8C21A' }}>Bananas</li>
           </ul>
           <div className="cta__actions">
             <a href="#contact" className="btn btn--lg cta__btn">Request a free quote <i aria-hidden="true">→</i></a>

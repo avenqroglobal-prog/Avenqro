@@ -7,6 +7,9 @@ const TONES = {
   'green-chilli': ['#07471B', '#0E7A30'],
   'red-chilli': ['#7A0509', '#B30F14'],
   rice: ['#6E4606', '#A87414'],
+  turmeric: ['#7A3E05', '#C26A0A'],
+  'tender-coconut': ['#0B5E55', '#14907F'],
+  bananas: ['#7F6400', '#B89200'],
 }
 
 export default function Products() {

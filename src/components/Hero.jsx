@@ -2,10 +2,13 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { PHOTOS, KEY_FACTS } from '../data.js'
 
 const SLIDES = [
-  { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Onions, chillies and rice from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'], cta2: ['Our products', '#products'], chips: ['Onions', 'Chillies', 'Rice'], reach: 'UAE · Qatar · UK · Europe', brand: true },
+  { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Fresh produce and spices from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'], cta2: ['Our products', '#products'], chips: ['Onions', 'Chillies', 'Rice', 'Turmeric', 'Coconut', 'Bananas'], reach: 'UAE · Qatar · UK · Europe', brand: true },
   { kicker: 'Direct from Nashik', title: 'Onions', tone: '#E07AD0', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
   { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', tone: '#FF5A4F', words: ['#3FE077', '#fff', '#FF5A4F', '#FF5A4F'], text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
   { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', tone: '#F4C453', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
+  { kicker: 'Nizamabad, Maharashtra & Karnataka', title: 'Turmeric', tone: '#F5A524', text: 'Turmeric with rich colour and aroma, cleaned, sorted and packed dry.', image: PHOTOS.turmeric, cta: ['View turmeric', '#products'] },
+  { kicker: 'Andhra Pradesh, Kerala & Tamil Nadu', title: 'Tender coconut', tone: '#5FD8C4', text: 'Fresh tender coconuts, harvested young and packed to arrive full of water.', image: PHOTOS.coconut, cta: ['View coconuts', '#products'] },
+  { kicker: 'Andhra Pradesh & Kerala', title: 'Bananas', tone: '#F7D84A', text: 'Fresh bananas, harvested at the right stage and packed to ripen on arrival.', image: PHOTOS.banana, cta: ['View bananas', '#products'] },
 ]
 const DELAY = 3000
 const ico = (d) => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>

@@ -1158,3 +1158,11 @@ html,body{max-width:100%;overflow-x:hidden}
 .pchip{gap:10px;padding:12px 18px 12px 14px}
 .product__no{display:none}
 @media (max-width:640px){.pchip b{width:10px;height:10px;font-size:0}}
+/* seven hero slides: narrower progress dashes so they fit small screens */
+.dots{gap:8px}
+.dot{width:38px}
+@media (max-width:600px){.dots{gap:6px}.dot{width:30px}}
+.gallery__no{display:none}
+/* gallery captions: single line; small tiles show the name only */
+#gallery .gallery__item .gallery__cap{white-space:nowrap;max-width:calc(100% - 28px)}
+#gallery .gallery__item:not(.g-wide):not(.g-hero) .gallery__cap em{display:none}

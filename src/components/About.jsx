@@ -10,7 +10,7 @@ export default function About() {
           <img className="about__img" src={PHOTOS.port} alt="Cargo ship loaded with containers at a port" loading="lazy" />
           <div className="about__copy">
             <p className="about__lead">
-              Avenqro Global exports <mark>onions from Nashik</mark>, <mark>green chillies from Guntur</mark>, <mark>red chillies from Guntur and Khammam</mark>, and <mark>rice from Telangana and Andhra Pradesh</mark>.
+              Avenqro Global exports <mark>onions from Nashik</mark>, <mark>green chillies from Guntur</mark>, <mark>red chillies from Guntur and Khammam</mark>, <mark>rice from Telangana and Andhra Pradesh</mark>, <mark>turmeric from Nizamabad, Maharashtra and Karnataka</mark>, and <mark>tender coconuts and bananas from Andhra Pradesh, Kerala and Tamil Nadu</mark>.
               Our buyers are importers and wholesalers in <mark>the UAE, Qatar, the United Kingdom and Europe</mark>.
             </p>
             <p>
@@ -18,7 +18,7 @@ export default function About() {
               Buyers deal with <mark>one team</mark> from <mark>the first enquiry to delivery</mark>.
             </p>
             <dl className="about__list">
-              <div><dt>Products</dt><dd>Onions, green chilli, red chilli, rice</dd></div>
+              <div><dt>Products</dt><dd>Onions, chillies, rice, turmeric, tender coconut, bananas</dd></div>
               <div><dt>Sourcing</dt><dd>Direct from growers and millers</dd></div>
               <div><dt>Markets</dt><dd>UAE, Qatar, United Kingdom, Europe</dd></div>
             </dl>
