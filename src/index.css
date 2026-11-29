@@ -1125,3 +1125,5 @@ html,body{max-width:100%;overflow-x:hidden}
 /* product-coloured hero button text only */
 .slide__content[style*="--tone"] .btn--outline{color:var(--tone);font-weight:700;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 .product .product__tag{color:#fff}
+/* product names coloured per product */
+.product h3{color:var(--pc-l)}
