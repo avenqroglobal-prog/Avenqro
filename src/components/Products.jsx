@@ -13,7 +13,7 @@ export default function Products() {
   return (
     <section id="products" className="section section--alt">
       <div className="container">
-        <SectionHead center no="03" label="Products" title={<><span className="hl">Four products</span>, each sourced from its home region.</>} />
+        <SectionHead center no="03" label="Our range" title={<><span className="hl">Our products</span>, sourced fresh from their home regions.</>} />
         <nav className="pchips" aria-label="Jump to a product">
           {PRODUCTS.map((p, i) => (
             <a className="pchip" href={`#product-${slug(p.name)}`} key={p.name} style={{ '--i': i }}>
