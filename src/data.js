@@ -49,17 +49,17 @@ export const KEY_FACTS = [
 export const PRODUCTS = [
   {
     name: 'Onions',
-    origin: 'Nashik, Maharashtra',
+    origin: 'Nashik (Maharashtra)',
     image: PHOTOS.onions,
     text: 'Firm, well-cured onions, graded by size and packed for long sea voyages.',
-    specs: [['Origin', 'Nashik, Maharashtra'], ['Grading', 'By size, on request'], ['Packing', 'Mesh bags or cartons, per buyer specification'], ['Shipping', 'Sea freight, containerised']],
+    specs: [['Origin', 'Nashik (Maharashtra)'], ['Grading', 'By size, on request'], ['Packing', 'Mesh bags or cartons, per buyer specification'], ['Shipping', 'Sea freight, containerised']],
   },
   {
     name: 'Green chilli',
-    origin: 'Guntur, Andhra Pradesh',
+    origin: 'Guntur (Andhra Pradesh)',
     image: PHOTOS.green,
     text: 'Fresh green chillies, picked and packed to hold quality in transit.',
-    specs: [['Origin', 'Guntur, Andhra Pradesh'], ['Grading', 'By size and condition'], ['Packing', 'Cartons, per buyer specification'], ['Shipping', 'Air or sea freight']],
+    specs: [['Origin', 'Guntur (Andhra Pradesh)'], ['Grading', 'By size and condition'], ['Packing', 'Cartons, per buyer specification'], ['Shipping', 'Air or sea freight']],
   },
   {
     name: 'Red chilli',
