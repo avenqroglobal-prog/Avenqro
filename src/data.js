@@ -43,7 +43,7 @@ export const NAV = [
 export const KEY_FACTS = [
   { label: 'Products', value: 'Onions, chillies, rice, turmeric, tender coconut, bananas' },
   { label: 'Sourced from', value: 'Nashik, Guntur, Khammam, Nizamabad, Andhra Pradesh, Kerala, Tamil Nadu, Karnataka' },
-  { label: 'Exported to', value: 'UAE, Qatar, United Kingdom, Europe' },
+  { label: 'Exported to', value: 'UAE, Qatar, United Kingdom, Europe, Australia, USA, Sri Lanka, Africa' },
 ]
 
 export const PRODUCTS = [
@@ -103,6 +103,10 @@ export const MARKETS = [
   { name: 'Qatar', note: 'Food importers and distributors' },
   { name: 'United Kingdom', note: 'Wholesale buyers' },
   { name: 'Europe', note: 'Importers and wholesale buyers' },
+  { name: 'Australia', note: 'Importers and wholesale buyers' },
+  { name: 'USA', note: 'Importers, wholesalers and distributors' },
+  { name: 'Sri Lanka', note: 'Food importers and wholesalers' },
+  { name: 'Africa', note: 'Importers and wholesale buyers' },
 ]
 
 export const STEPS = [

@@ -2,7 +2,7 @@ import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { PHOTOS, KEY_FACTS } from '../data.js'
 
 const SLIDES = [
-  { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Fresh produce and spices from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'], cta2: ['Our products', '#products'], chips: ['Onions', 'Chillies', 'Rice', 'Turmeric', 'Coconut', 'Bananas'], reach: 'UAE · Qatar · UK · Europe', brand: true },
+  { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Fresh produce and spices from India to the Gulf, Europe, the USA, Australia, Sri Lanka and Africa.', image: PHOTOS.hero, cta: ['Contact us', '#contact'], cta2: ['Our products', '#products'], chips: ['Onions', 'Chillies', 'Rice', 'Turmeric', 'Coconut', 'Bananas'], reach: 'UAE · Qatar · UK · Europe · USA · Australia · Sri Lanka · Africa', brand: true },
   { kicker: 'Direct from Nashik', title: 'Onions', tone: '#E07AD0', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
   { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', tone: '#FF5A4F', words: ['#3FE077', '#fff', '#FF5A4F', '#FF5A4F'], text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
   { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', tone: '#F4C453', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
