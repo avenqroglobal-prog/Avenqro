@@ -1080,8 +1080,8 @@ html,body{max-width:100%;overflow-x:hidden}
 .topbar__links{margin-left:auto;flex-wrap:nowrap}
 @media (max-width:1080px){.topbar__tag{display:none}.topbar__links{margin-left:auto}}
 @media (max-width:600px){
-  .topbar__links>:not(:first-child){display:inline}
-  .topbar__links .topbar__mail{display:none}
+  .topbar__links>:not(.topbar__mail){display:none}
+  .topbar__links .topbar__mail{display:inline}
   .topbar__inner{justify-content:space-between;font-size:12.5px}
 }
 .logo__sub{letter-spacing:.14em;font-size:10px;white-space:nowrap}
@@ -1151,3 +1151,4 @@ html,body{max-width:100%;overflow-x:hidden}
 @media (max-width:600px){.slide__actions{flex-direction:column;align-self:stretch;align-items:stretch;padding:0 14px}.slide__actions .btn{width:100%}}
 @media (max-width:600px){.slide__trust span{font-size:11px;letter-spacing:.12em}.slide__trust{margin-top:8px;padding-top:14px}.slide--brand .slide__content{padding-bottom:30px}}
 @media (max-width:600px){.slide__trust li{padding:6px 13px;font-size:12px}.slide__trust ul{gap:8px;padding-right:44px}.slide__trust span{padding-right:44px}}
+@media (max-width:380px){.topbar__inner{font-size:11.5px;gap:6px 10px}.topbar__social{gap:6px}}
