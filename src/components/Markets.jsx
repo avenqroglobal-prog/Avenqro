@@ -15,6 +15,7 @@ const FLAGS = {
   'Sri Lanka': F(<><rect width="60" height="40" fill="#FFBE29" /><rect x="1.500" y="1.500" width="57" height="37" fill="#8D153A" /><rect x="3" y="3" width="10" height="34" fill="#00534E" /><rect x="14" y="3" width="10" height="34" fill="#EB7400" /><rect x="26" y="3" width="31" height="34" fill="#8D153A" /><circle cx="42" cy="20" r="8" fill="#FFBE29" /></>),
   Africa: F(<><rect width="60" height="40" fill="#0F5C3A" /><circle cx="30" cy="20" r="14" fill="none" stroke="#F2C14E" strokeWidth="2" /><ellipse cx="30" cy="20" rx="6" ry="14" fill="none" stroke="#F2C14E" strokeWidth="1.600" /><path d="M16 20h28M18.500 12.500h23M18.500 27.500h23" stroke="#F2C14E" strokeWidth="1.600" fill="none" /></>),
 }
+const GLOBE = F(<><rect width="60" height="40" fill="#13294B" /><circle cx="30" cy="20" r="14" fill="none" stroke="#E3B65C" strokeWidth="2" /><ellipse cx="30" cy="20" rx="6" ry="14" fill="none" stroke="#E3B65C" strokeWidth="1.600" /><path d="M16 20h28M18.500 12.500h23M18.500 27.500h23" stroke="#E3B65C" strokeWidth="1.600" fill="none" /></>)
 const TONE = { 'United Arab Emirates': '#00732F', Qatar: '#8A1538', 'United Kingdom': '#012169', Europe: '#003399', Australia: '#012169', USA: '#B22234', 'Sri Lanka': '#8D153A', Africa: '#1B8A3E' }
 
 export default function Markets() {
@@ -25,7 +26,7 @@ export default function Markets() {
         <ul className="markets">
           {MARKETS.map((m, i) => (
             <li key={m.name} style={{ '--mc': TONE[m.name] || '#13294B', '--i': i }}>
-              <span className="markets__flag">{FLAGS[m.name]}</span>
+              <span className="markets__flag">{FLAGS[m.name] || GLOBE}</span>
               <span className="markets__route" aria-hidden="true"><b>India</b><i /><em>✈</em></span>
               <span className="markets__name">{m.name}</span>
               <span className="markets__note">{m.note}</span>

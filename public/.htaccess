@@ -1,0 +1,5 @@
+# Let the admin address open the app (the site is a single-page app).
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^admin/?$ /index.html [L]
+</IfModule>

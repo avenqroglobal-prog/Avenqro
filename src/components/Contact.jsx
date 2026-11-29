@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import SectionHead from './SectionHead.jsx'
 import { BRAND, CONTACT, TEAM, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
+import { API } from '../remote.js'
 
 const Ic = (d) => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>
@@ -16,7 +17,7 @@ const EMPTY = { name: '', company: '', email: '', phone: '', product: FORM_PRODU
 
 export default function Contact() {
   const [form, setForm] = useState(EMPTY)
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('')
   const set = (key) => (e) => setForm({ ...form, [key]: e.target.value })
   // Product cards pre-select their product when "Request a quote" is clicked.
   useEffect(() => {
@@ -25,16 +26,22 @@ export default function Contact() {
     return () => window.removeEventListener('avenqro:enquire', on)
   }, [])
 
-  // Opens the visitor's email app with the enquiry prefilled (works without a backend).
-  const onSubmit = (e) => {
+  // Saves the enquiry through the API; if that is unavailable, falls back to opening the visitor's email app.
+  const onSubmit = async (e) => {
     e.preventDefault()
+    setStatus('sending')
+    try {
+      const res = await fetch(`${API}/enquiry.php`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(form) })
+      if (res.ok) { setStatus('done'); setForm(EMPTY); return }
+      if (res.status === 400 || res.status === 429) { setStatus((await res.json().catch(() => ({}))).error || 'error'); return }
+    } catch { /* fall through to email */ }
     const body = [
       `Name: ${form.name}`, `Company: ${form.company}`, `Email: ${form.email}`, `Phone: ${form.phone}`,
       `Product: ${form.product}`, `Destination country: ${form.country}`, `Quantity (MT): ${form.quantity}`,
       `Shipping: ${form.shipping}`, '', form.message,
     ].join('\n')
     window.location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent('Quote request: ' + form.product)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setStatus('mailto')
   }
 
   const input = (id, label, type = 'text', required = false) => (
@@ -75,8 +82,11 @@ export default function Contact() {
               <label htmlFor="message">Message</label>
               <textarea id="message" rows="4" value={form.message} onChange={set('message')} />
             </div>
-            <button type="submit" className="btn btn--solid btn--block">Send enquiry <i aria-hidden="true">→</i></button>
-            {sent && <p className="form__note" role="status">Your email app should have opened with the enquiry ready to send.</p>}
+            <input type="text" name="website" value={form.website || ''} onChange={set('website')} tabIndex="-1" autoComplete="off" aria-hidden="true" style={{ position: 'absolute', left: '-9999px', width: 1, height: 1, opacity: 0 }} />
+            <button type="submit" className="btn btn--solid btn--block" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : <>Send enquiry <i aria-hidden="true">→</i></>}</button>
+            {status === 'done' && <p className="form__note" role="status">Thank you. Your enquiry has been received and we will reply soon.</p>}
+            {status === 'mailto' && <p className="form__note" role="status">Your email app should have opened with the enquiry ready to send.</p>}
+            {status && !['sending', 'done', 'mailto'].includes(status) && <p className="form__note" role="alert">{status === 'error' ? 'Something went wrong. Please try again.' : status}</p>}
           </form>
         </div>
       </div>

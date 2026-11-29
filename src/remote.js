@@ -1,0 +1,56 @@
+// Loads content edited in the admin panel and applies it on top of the defaults in data.js.
+// If the API is unreachable or empty, the site simply keeps showing the defaults.
+import { PRODUCTS, MARKETS, TEAM, CONTACT, BRAND, MENU, FORM_PRODUCTS, slug } from './data.js'
+
+export const API = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')
+
+// Pristine copy of the built-in content, taken before anything is overridden (the admin starts from this).
+export const DEFAULTS = JSON.parse(JSON.stringify({
+  products: PRODUCTS, markets: MARKETS, team: TEAM,
+  contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram },
+}))
+
+export const initialsOf = (name = '') => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase()
+const str = (v) => (typeof v === 'string' ? v : '')
+
+function replace(target, list) { target.splice(0, target.length, ...list) }
+
+export function applyContent(data) {
+  if (!data || typeof data !== 'object') return
+  if (Array.isArray(data.products) && data.products.length) {
+    replace(PRODUCTS, data.products.filter((p) => p && str(p.name)).map((p) => ({
+      name: str(p.name), origin: str(p.origin), image: str(p.image), text: str(p.text),
+      specs: Array.isArray(p.specs) ? p.specs.filter((s) => Array.isArray(s) && s.length >= 2).map((s) => [str(s[0]), str(s[1])]) : [],
+    })).map((p) => ({ ...p, specs: p.specs.length ? p.specs : [['Origin', p.origin]] })))
+    const menu = MENU.find((m) => m.label === 'Products')
+    if (menu) menu.children = PRODUCTS.map((p) => ({ href: `#product-${slug(p.name)}`, label: p.name }))
+    replace(FORM_PRODUCTS, [...PRODUCTS.map((p) => p.name), 'Multiple products'])
+  }
+  if (Array.isArray(data.markets) && data.markets.length) {
+    replace(MARKETS, data.markets.filter((m) => m && str(m.name)).map((m) => ({ name: str(m.name), note: str(m.note) })))
+  }
+  if (Array.isArray(data.team) && data.team.length) {
+    replace(TEAM, data.team.filter((p) => p && str(p.name)).map((p) => ({
+      name: str(p.name), role: str(p.role), phone: str(p.phone), image: str(p.image) || null, initials: initialsOf(p.name),
+    })))
+  }
+  const c = data.contact
+  if (c && typeof c === 'object') {
+    ;['phone', 'whatsapp', 'email', 'address', 'mapUrl'].forEach((k) => { if (typeof c[k] === 'string') CONTACT[k] = c[k].trim() })
+    if (str(c.instagram).trim()) {
+      BRAND.instagram = c.instagram.trim().replace(/^@/, '')
+      BRAND.instagramUrl = `https://instagram.com/${BRAND.instagram}`
+    }
+  }
+}
+
+export async function loadRemoteContent(timeoutMs = 1500) {
+  try {
+    const ctl = new AbortController()
+    const t = setTimeout(() => ctl.abort(), timeoutMs)
+    const res = await fetch(`${API}/content.php`, { signal: ctl.signal, headers: { Accept: 'application/json' } })
+    clearTimeout(t)
+    if (!res.ok) return
+    applyContent(await res.json())
+  } catch { /* keep defaults */ }
+}

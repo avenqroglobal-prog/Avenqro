@@ -1,0 +1,5 @@
+# Block direct browsing of helper files; keep the API files reachable.
+<Files "_lib.php">
+  Require all denied
+</Files>
+Options -Indexes

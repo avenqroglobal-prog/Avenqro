@@ -1,0 +1,317 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth'
+import { auth, provider, firebaseReady } from '../firebase.js'
+import { API, DEFAULTS, initialsOf } from '../remote.js'
+
+const SPEC_LABELS = ['Origin', 'Grading', 'Packing', 'Shipping']
+const TABS = [['products', 'Products'], ['markets', 'Countries'], ['team', 'Team'], ['contact', 'Contact info'], ['enquiries', 'Enquiries']]
+
+async function call(path, { method = 'GET', body, form } = {}) {
+  const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null
+  const headers = {}
+  if (token) headers.Authorization = `Bearer ${token}`
+  let payload
+  if (form) payload = form
+  else if (body !== undefined) { headers['Content-Type'] = 'application/json'; payload = JSON.stringify(body) }
+  const res = await fetch(`${API}/${path}`, { method, headers, body: payload })
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`)
+  return data
+}
+
+const move = (list, i, d) => { const j = i + d; if (j < 0 || j >= list.length) return list; const c = [...list]; [c[i], c[j]] = [c[j], c[i]]; return c }
+
+/* ---------- small building blocks ---------- */
+function Field({ label, children, hint }) {
+  return <label className="af"><span>{label}</span>{children}{hint && <small>{hint}</small>}</label>
+}
+function PhotoField({ value, onChange, label = 'Photo' }) {
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const ref = useRef(null)
+  const pick = async (e) => {
+    const file = e.target.files?.[0]; e.target.value = ''
+    if (!file) return
+    setBusy(true); setErr('')
+    try {
+      const blob = await shrink(file)
+      const fd = new FormData(); fd.append('file', blob, 'photo.jpg')
+      const r = await call('upload.php', { method: 'POST', form: fd })
+      onChange(r.url)
+    } catch (x) { setErr(x.message) } finally { setBusy(false) }
+  }
+  return (
+    <div className="af photo">
+      <span>{label}</span>
+      <div className="photo__row">
+        <div className="photo__thumb">{value ? <img src={value} alt="" /> : <em>No photo</em>}</div>
+        <div className="photo__ctl">
+          <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={pick} />
+          <button type="button" className="ab ab--gold" disabled={busy} onClick={() => ref.current.click()}>{busy ? 'Uploading…' : value ? 'Replace photo' : 'Upload photo'}</button>
+          {value && <button type="button" className="ab ab--ghost" onClick={() => onChange('')}>Remove</button>}
+          <input className="photo__url" placeholder="or paste an image link" value={value || ''} onChange={(e) => onChange(e.target.value)} />
+          {err && <small className="err">{err}</small>}
+        </div>
+      </div>
+    </div>
+  )
+}
+// Phone photos are big; shrink to max 1600px wide JPEG before uploading.
+function shrink(file, max = 1600) {
+  return new Promise((resolve, reject) => {
+    const img = new Image()
+    img.onload = () => {
+      const r = Math.min(1, max / img.width)
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r)
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+      c.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not read that image.'))), 'image/jpeg', 0.85)
+      URL.revokeObjectURL(img.src)
+    }
+    img.onerror = () => reject(new Error('Could not read that image.'))
+    img.src = URL.createObjectURL(file)
+  })
+}
+function RowTools({ i, n, onMove, onDelete }) {
+  return (
+    <div className="tools">
+      <button type="button" className="ab ab--ghost" disabled={i === 0} onClick={() => onMove(-1)} aria-label="Move up">↑</button>
+      <button type="button" className="ab ab--ghost" disabled={i === n - 1} onClick={() => onMove(1)} aria-label="Move down">↓</button>
+      <button type="button" className="ab ab--danger" onClick={onDelete}>Delete</button>
+    </div>
+  )
+}
+function SaveBar({ dirty, saving, msg, onSave }) {
+  return (
+    <div className="savebar">
+      <span className={msg?.startsWith('Saved') ? 'ok' : msg ? 'err' : ''}>{msg || (dirty ? 'You have unsaved changes' : 'All changes saved')}</span>
+      <button type="button" className="ab ab--solid" disabled={!dirty || saving} onClick={onSave}>{saving ? 'Saving…' : 'Save changes'}</button>
+    </div>
+  )
+}
+
+/* ---------- editors ---------- */
+function useBlock(key, remote, fallback) {
+  const [items, setItems] = useState(() => (remote ?? fallback))
+  const [orig, setOrig] = useState(() => JSON.stringify(remote ?? fallback))
+  const [saving, setSaving] = useState(false)
+  const [msg, setMsg] = useState('')
+  const dirty = JSON.stringify(items) !== orig
+  const save = async (value = items) => {
+    setSaving(true); setMsg('')
+    try { await call('content.php', { method: 'POST', body: { key, value } }); setOrig(JSON.stringify(items)); setMsg('Saved. The website now shows this.') }
+    catch (e) { setMsg(e.message) } finally { setSaving(false) }
+  }
+  useEffect(() => { if (msg.startsWith('Saved') && dirty) setMsg('') }, [dirty, msg])
+  return { items, setItems, dirty, saving, msg, save }
+}
+
+const toForm = (p) => ({
+  name: p.name || '', text: p.text || '', image: p.image || '',
+  specs: SPEC_LABELS.map((l, i) => (p.specs?.[i]?.[1] ?? (i === 0 ? p.origin : '')) || ''),
+})
+const fromForm = (f) => ({ name: f.name.trim(), origin: f.specs[0].trim(), image: f.image.trim(), text: f.text.trim(), specs: SPEC_LABELS.map((l, i) => [l, f.specs[i].trim()]) })
+
+function Products({ remote }) {
+  const b = useBlock('products', remote?.map(toForm), DEFAULTS.products.map(toForm))
+  const set = (i, patch) => b.setItems(b.items.map((p, k) => (k === i ? { ...p, ...patch } : p)))
+  const valid = b.items.every((p) => p.name.trim())
+  return (
+    <section>
+      <p className="lead">Add, edit, reorder or remove products. Each product also gets a quote button and appears in the footer and the quote form.</p>
+      {b.items.map((p, i) => (
+        <article className="card" key={i}>
+          <header><strong>{p.name || 'New product'}</strong><RowTools i={i} n={b.items.length} onMove={(d) => b.setItems(move(b.items, i, d))} onDelete={() => window.confirm(`Delete "${p.name || 'this product'}"?`) && b.setItems(b.items.filter((_, k) => k !== i))} /></header>
+          <div className="grid2">
+            <Field label="Product name"><input value={p.name} onChange={(e) => set(i, { name: e.target.value })} /></Field>
+            <Field label="Origin (e.g. Guntur (Andhra Pradesh))"><input value={p.specs[0]} onChange={(e) => set(i, { specs: p.specs.map((s, k) => (k === 0 ? e.target.value : s)) })} /></Field>
+          </div>
+          <Field label="Short description"><textarea rows="2" value={p.text} onChange={(e) => set(i, { text: e.target.value })} /></Field>
+          <div className="grid3">
+            {SPEC_LABELS.slice(1).map((l, k) => (
+              <Field key={l} label={l}><input value={p.specs[k + 1]} onChange={(e) => set(i, { specs: p.specs.map((s, q) => (q === k + 1 ? e.target.value : s)) })} /></Field>
+            ))}
+          </div>
+          <PhotoField value={p.image} onChange={(v) => set(i, { image: v })} label="Product photo" />
+        </article>
+      ))}
+      <button type="button" className="ab ab--gold add" onClick={() => b.setItems([...b.items, { name: '', text: '', image: '', specs: ['', '', '', ''] }])}>+ Add product</button>
+      <SaveBar dirty={b.dirty && valid} saving={b.saving} msg={!valid ? 'Every product needs a name' : b.msg} onSave={() => b.save(b.items.map(fromForm))} />
+    </section>
+  )
+}
+
+function Markets({ remote }) {
+  const b = useBlock('markets', remote, DEFAULTS.markets)
+  const set = (i, patch) => b.setItems(b.items.map((m, k) => (k === i ? { ...m, ...patch } : m)))
+  const valid = b.items.every((m) => m.name.trim())
+  return (
+    <section>
+      <p className="lead">Countries and regions you export to. Flags show for known countries; new ones get a globe.</p>
+      {b.items.map((m, i) => (
+        <article className="card card--row" key={i}>
+          <div className="grid2">
+            <Field label="Country / region"><input value={m.name} onChange={(e) => set(i, { name: e.target.value })} /></Field>
+            <Field label="Note (who buys)"><input value={m.note} onChange={(e) => set(i, { note: e.target.value })} /></Field>
+          </div>
+          <RowTools i={i} n={b.items.length} onMove={(d) => b.setItems(move(b.items, i, d))} onDelete={() => b.setItems(b.items.filter((_, k) => k !== i))} />
+        </article>
+      ))}
+      <button type="button" className="ab ab--gold add" onClick={() => b.setItems([...b.items, { name: '', note: 'Importers and wholesale buyers' }])}>+ Add country</button>
+      <SaveBar dirty={b.dirty && valid} saving={b.saving} msg={!valid ? 'Every row needs a country name' : b.msg} onSave={() => b.save(b.items.map((m) => ({ name: m.name.trim(), note: m.note.trim() })))} />
+    </section>
+  )
+}
+
+function Team({ remote }) {
+  const b = useBlock('team', remote?.map((p) => ({ name: p.name, role: p.role, phone: p.phone || '', image: p.image || '' })), DEFAULTS.team.map((p) => ({ name: p.name, role: p.role, phone: p.phone || '', image: p.image || '' })))
+  const set = (i, patch) => b.setItems(b.items.map((p, k) => (k === i ? { ...p, ...patch } : p)))
+  const valid = b.items.every((p) => p.name.trim())
+  return (
+    <section>
+      <p className="lead">People shown in the Team section, in this order.</p>
+      {b.items.map((p, i) => (
+        <article className="card" key={i}>
+          <header><strong>{p.name || 'New person'}</strong><RowTools i={i} n={b.items.length} onMove={(d) => b.setItems(move(b.items, i, d))} onDelete={() => window.confirm(`Remove ${p.name || 'this person'}?`) && b.setItems(b.items.filter((_, k) => k !== i))} /></header>
+          <div className="grid3">
+            <Field label="Name"><input value={p.name} onChange={(e) => set(i, { name: e.target.value })} /></Field>
+            <Field label="Role (e.g. Founder)"><input value={p.role} onChange={(e) => set(i, { role: e.target.value })} /></Field>
+            <Field label="Phone"><input value={p.phone} onChange={(e) => set(i, { phone: e.target.value })} placeholder="+91 …" /></Field>
+          </div>
+          <PhotoField value={p.image} onChange={(v) => set(i, { image: v })} label={`Photo (initials ${initialsOf(p.name) || '–'} show if empty)`} />
+        </article>
+      ))}
+      <button type="button" className="ab ab--gold add" onClick={() => b.setItems([...b.items, { name: '', role: '', phone: '', image: '' }])}>+ Add person</button>
+      <SaveBar dirty={b.dirty && valid} saving={b.saving} msg={!valid ? 'Every person needs a name' : b.msg} onSave={() => b.save(b.items.map((p) => ({ name: p.name.trim(), role: p.role.trim(), phone: p.phone.trim(), image: p.image.trim() })))} />
+    </section>
+  )
+}
+
+function Contact({ remote }) {
+  const b = useBlock('contact', remote, DEFAULTS.contact)
+  const set = (k) => (e) => b.setItems({ ...b.items, [k]: e.target.value })
+  const c = b.items
+  return (
+    <section>
+      <p className="lead">Contact details shown across the site (header, footer, contact section, call and WhatsApp buttons).</p>
+      <article className="card">
+        <div className="grid2">
+          <Field label="Direct phone (calls)"><input value={c.phone} onChange={set('phone')} /></Field>
+          <Field label="WhatsApp number" hint="Digits with country code, e.g. 919908590305"><input value={c.whatsapp} onChange={set('whatsapp')} /></Field>
+          <Field label="Email"><input type="email" value={c.email} onChange={set('email')} /></Field>
+          <Field label="Instagram username" hint="without the @"><input value={c.instagram} onChange={set('instagram')} /></Field>
+        </div>
+        <Field label="Office address"><textarea rows="2" value={c.address} onChange={set('address')} /></Field>
+        <Field label="Google Maps link (optional)" hint="Adds a “Get directions” link"><input value={c.mapUrl} onChange={set('mapUrl')} /></Field>
+      </article>
+      <SaveBar dirty={b.dirty} saving={b.saving} msg={b.msg} onSave={() => b.save({ ...c, phone: c.phone.trim(), whatsapp: c.whatsapp.replace(/\D/g, ''), email: c.email.trim(), address: c.address.trim(), mapUrl: c.mapUrl.trim(), instagram: c.instagram.trim().replace(/^@/, '') })} />
+    </section>
+  )
+}
+
+function Enquiries() {
+  const [rows, setRows] = useState(null)
+  const [err, setErr] = useState('')
+  const load = useCallback(() => call('enquiry.php').then((r) => { setRows(r.items); setErr('') }).catch((e) => setErr(e.message)), [])
+  useEffect(() => { load() }, [load])
+  const status = async (id, s) => { setRows(rows.map((r) => (r.id === id ? { ...r, status: s } : r))); try { await call('enquiry.php', { method: 'POST', body: { action: 'status', id, status: s } }) } catch (e) { setErr(e.message); load() } }
+  const del = async (id) => { if (!window.confirm('Delete this enquiry permanently?')) return; try { await call('enquiry.php', { method: 'POST', body: { action: 'delete', id } }); setRows(rows.filter((r) => r.id !== id)) } catch (e) { setErr(e.message) } }
+  const csv = () => {
+    const cols = ['created_at', 'status', 'name', 'company', 'email', 'phone', 'product', 'country', 'quantity', 'shipping', 'message']
+    const esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`
+    const text = [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n')
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv' })); a.download = 'avenqro-enquiries.csv'; a.click()
+  }
+  if (err && !rows) return <p className="err">{err}</p>
+  if (!rows) return <p className="lead">Loading…</p>
+  return (
+    <section>
+      <div className="enq__top"><p className="lead">{rows.length} enquir{rows.length === 1 ? 'y' : 'ies'}. Newest first.</p><div><button type="button" className="ab ab--ghost" onClick={load}>Refresh</button> <button type="button" className="ab ab--gold" disabled={!rows.length} onClick={csv}>Download Excel (CSV)</button></div></div>
+      {err && <p className="err">{err}</p>}
+      {!rows.length && <p className="empty">No enquiries yet. They appear here when someone sends the quote form on the website.</p>}
+      {rows.map((r) => {
+        const digits = (r.phone || '').replace(/\D/g, '')
+        return (
+          <article className={`card enq enq--${r.status}`} key={r.id}>
+            <header>
+              <strong>{r.name}{r.company ? ` · ${r.company}` : ''}</strong>
+              <span className="when">{new Date(r.created_at).toLocaleString()}</span>
+            </header>
+            <p className="enq__meta"><b>{r.product}</b>{r.country && ` → ${r.country}`}{r.quantity && ` · ${r.quantity} MT`}{r.shipping && ` · ${r.shipping}`}</p>
+            {r.message && <p className="enq__msg">{r.message}</p>}
+            <div className="enq__act">
+              <a className="ab ab--ghost" href={`mailto:${r.email}?subject=${encodeURIComponent('Re: your quote request')}`}>Email</a>
+              {digits && <a className="ab ab--ghost" href={`https://wa.me/${digits}`} target="_blank" rel="noreferrer">WhatsApp</a>}
+              {digits && <a className="ab ab--ghost" href={`tel:${r.phone}`}>Call</a>}
+              <select value={r.status} onChange={(e) => status(r.id, e.target.value)} aria-label="Status"><option>New</option><option>Replied</option><option>Closed</option></select>
+              <button type="button" className="ab ab--danger" onClick={() => del(r.id)}>Delete</button>
+            </div>
+          </article>
+        )
+      })}
+    </section>
+  )
+}
+
+/* ---------- shell ---------- */
+export default function Admin() {
+  const [user, setUser] = useState(undefined) // undefined = checking, null = signed out
+  const [state, setState] = useState('checking') // checking | denied | ready
+  const [remote, setRemote] = useState(null)
+  const [tab, setTab] = useState('products')
+  const [msg, setMsg] = useState('')
+
+  useEffect(() => {
+    if (!auth) { setUser(null); return }
+    return onAuthStateChanged(auth, (u) => setUser(u))
+  }, [])
+
+  useEffect(() => {
+    if (!user) { setState('checking'); return }
+    let live = true
+    setState('checking')
+    call('me.php').then(() => fetch(`${API}/content.php`).then((r) => r.json())).then((d) => { if (live) { setRemote(d); setState('ready') } })
+      .catch((e) => { if (live) { setMsg(e.message); setState('denied') } })
+    return () => { live = false }
+  }, [user])
+
+  const login = async () => {
+    setMsg('')
+    try { await signInWithPopup(auth, provider) }
+    catch (e) {
+      if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') signInWithRedirect(auth, provider)
+      else if (e.code !== 'auth/popup-closed-by-user' && e.code !== 'auth/cancelled-popup-request') setMsg(e.code === 'auth/unauthorized-domain' ? 'This website address is not authorised in Firebase yet (Authentication → Settings → Authorised domains).' : e.message)
+    }
+  }
+
+  if (!firebaseReady) return <Gate title="Admin not configured" text="The Firebase settings (VITE_FIREBASE_…) are missing from this build. Add them in Hostinger and redeploy." />
+  if (user === undefined) return <Gate title="Loading…" />
+  if (!user) return <Gate title="Avenqro admin" text="Sign in with the company Google account to manage the website." msg={msg}><button className="ab ab--solid big" onClick={login}><GoogleG /> Sign in with Google</button></Gate>
+  if (state === 'checking') return <Gate title="Checking access…" />
+  if (state === 'denied') return <Gate title="No access" text={msg || 'This account is not allowed to manage the site.'}><button className="ab ab--ghost big" onClick={() => signOut(auth)}>Sign out and use another account</button></Gate>
+
+  return (
+    <div className="admin">
+      <header className="admin__bar">
+        <div className="admin__brand"><img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" width="38" height="38" /><div><strong>Avenqro admin</strong><small>{user.email}</small></div></div>
+        <div><a className="ab ab--ghost" href="/" target="_blank" rel="noreferrer">View website ↗</a> <button className="ab ab--ghost" onClick={() => signOut(auth)}>Sign out</button></div>
+      </header>
+      <nav className="admin__tabs" aria-label="Sections">{TABS.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</nav>
+      <main className="admin__main" key={tab}>
+        {tab === 'products' && <Products remote={remote.products} />}
+        {tab === 'markets' && <Markets remote={remote.markets} />}
+        {tab === 'team' && <Team remote={remote.team} />}
+        {tab === 'contact' && <Contact remote={remote.contact} />}
+        {tab === 'enquiries' && <Enquiries />}
+      </main>
+    </div>
+  )
+}
+function Gate({ title, text, msg, children }) {
+  return (
+    <div className="gate"><div className="gate__box">
+      <img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" width="72" height="72" />
+      <h1>{title}</h1>{text && <p>{text}</p>}{msg && <p className="err">{msg}</p>}{children}
+    </div></div>
+  )
+}
+const GoogleG = () => <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.7 2.4 30.2 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.8 6.1C12.3 13.6 17.7 9.5 24 9.5z" /><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.5 5.8c4.4-4.1 7.1-10.1 7.1-17.5z" /><path fill="#FBBC05" d="M10.4 28.7A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.2.9-4.7l-7.8-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.6 10.8l7.8-6.1z" /><path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.6l-7.5-5.8c-2.1 1.4-4.7 2.3-7.7 2.3-6.3 0-11.7-4.1-13.6-9.8l-7.8 6.1C6.5 42.6 14.6 48 24 48z" /></svg>
