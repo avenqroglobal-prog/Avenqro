@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
 import { PHOTOS, KEY_FACTS } from '../data.js'
 
 const SLIDES = [
-  { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Onions, chillies and rice from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'] },
+  { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Onions, chillies and rice from India to the Gulf, the UK and Europe.', image: PHOTOS.hero, cta: ['Contact us', '#contact'], cta2: ['Our products', '#products'], chips: ['Onions', 'Chillies', 'Rice'], reach: 'UAE · Qatar · UK · Europe', brand: true },
   { kicker: 'Direct from Nashik', title: 'Onions', tone: '#E07AD0', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
   { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', tone: '#FF5A4F', words: ['#3FE077', '#fff', '#FF5A4F', '#FF5A4F'], text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
   { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', tone: '#F4C453', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
@@ -68,18 +68,29 @@ export default function Hero() {
         onTouchCancel={() => { touch.current = null; setPaused(false) }}
       >
         {SLIDES.map((s, n) => (
-          <div className={`slide ${n === i ? 'is-active' : ''} ${intro && n === 0 ? 'is-intro' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
+          <div className={`slide ${s.brand ? 'slide--brand' : ''} ${n === i ? 'is-active' : ''} ${intro && n === 0 ? 'is-intro' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
             <div className="slide__bg" style={{ backgroundImage: `url(${s.image})` }} />
             <div className="slide__shade" />
             <div className="container slide__content" style={s.tone ? { '--tone': s.tone } : undefined}>
               <span className="slide__kicker">{s.kicker}</span>
               <h1 className="slide__title" aria-label={s.title}>
                 {s.title.split(' ').map((w, k) => (
-                  <span className="word" aria-hidden="true" key={k}><span style={{ '--k': k, color: s.words ? s.words[k] : s.tone }}>{w}</span></span>
+                  <Fragment key={k}>{s.brand && k === 2 && <br aria-hidden="true" />}<span className="word" aria-hidden="true"><span className={s.brand && k >= 2 ? 'gold' : undefined} style={{ '--k': k, color: s.words ? s.words[k] : s.tone }}>{w}</span></span></Fragment>
                 ))}
               </h1>
               <p className="slide__text">{s.text}</p>
-              <a href={s.cta[1]} className="btn btn--outline btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta[0]}</a>
+              <div className="slide__actions">
+                {s.brand
+                  ? <a href={s.cta[1]} className="btn btn--gold btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta[0]}</a>
+                  : <a href={s.cta[1]} className="btn btn--outline btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta[0]}</a>}
+                {s.cta2 && <a href={s.cta2[1]} className="btn btn--outline btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta2[0]}</a>}
+              </div>
+              {s.chips && (
+                <div className="slide__trust">
+                  <ul>{s.chips.map((c) => <li key={c}>{c}</li>)}</ul>
+                  <span>Shipping to {s.reach}</span>
+                </div>
+              )}
             </div>
           </div>
         ))}
