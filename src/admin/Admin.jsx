@@ -255,6 +255,7 @@ function Brand({ remote, onLogo }) {
   const [err, setErr] = useState('')
   const ref = useRef(null)
   const x = b.items
+  const shown = x.logo || `${import.meta.env.BASE_URL}logo-seal.svg`
   const send = async (file) => {
     if (!file) return
     if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') { setErr('Please use a PNG, JPG or WebP image (SVG is not supported).'); return }
@@ -267,13 +268,15 @@ function Brand({ remote, onLogo }) {
       <p className="lead">Upload the company logo. It replaces the round seal in the website header and footer, the browser tab icon, and this admin. A PNG with a transparent background looks best.</p>
       <article className="card">
         <div className={`logo-drop dz ${dz.over ? 'dz--over' : ''}`} {...dz.props}>
-          <div className="logo-prev logo-prev--light">{x.logo ? <img src={x.logo} alt="" /> : <img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" />}</div>
-          <div className="logo-prev logo-prev--dark">{x.logo ? <img src={x.logo} alt="" /> : <img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" />}</div>
-          <div className="photo__ctl">
+          <figure className="logo-fig"><div className="logo-prev logo-prev--light"><img src={shown} alt="" /></div><figcaption>On light background</figcaption></figure>
+          <figure className="logo-fig"><div className="logo-prev logo-prev--dark"><img src={shown} alt="" /></div><figcaption>On dark background</figcaption></figure>
+          <div className="logo-ctl">
             <input ref={ref} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; send(f) }} />
-            <button type="button" className="ab ab--gold" disabled={busy} onClick={() => ref.current.click()}>{busy ? 'Uploading…' : x.logo ? 'Replace logo' : 'Upload logo'}</button>
-            {x.logo && <button type="button" className="ab ab--ghost" onClick={() => b.setItems({ ...x, logo: '' })}>Use the default seal</button>}
-            <small className="dz__hint">or drag the logo file onto this box. {x.logo ? 'Shown on a light and a dark background (left and middle).' : 'Currently showing the built-in seal.'}</small>
+            <div className="logo-ctl__btns">
+              <button type="button" className="ab ab--gold" disabled={busy} onClick={() => ref.current.click()}>{busy ? 'Uploading…' : x.logo ? 'Replace logo' : 'Upload logo'}</button>
+              {x.logo && <button type="button" className="ab ab--ghost" onClick={() => b.setItems({ ...x, logo: '' })}>Use the default seal</button>}
+            </div>
+            <small className="dz__hint">{x.logo ? 'Your logo is shown above.' : 'Showing the built-in seal.'} You can also drag a logo file onto this box.</small>
             {err && <small className="err">{err}</small>}
           </div>
         </div>
