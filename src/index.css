@@ -1216,3 +1216,9 @@ html,body{max-width:100%;overflow-x:hidden}
 .certs li em{font-style:normal;font-weight:600;color:var(--accent);font-size:14px}
 .certs li>a:hover{background:rgba(227,182,92,.08)}
 .cert__pdf{display:grid;place-items:center;width:56px;height:64px;border-radius:6px;background:#C62828;color:#fff;font-weight:800;letter-spacing:.06em;font-size:15px}
+
+/* Wide wordmark logo (symbol + AVENQRO GLOBAL text in one image) */
+.logo__seal.logo__seal--wide{height:46px;width:auto;max-width:230px}
+.logo--center .logo__row .logo__seal.logo__seal--wide{height:50px}
+.logo--light .logo__seal--wide{filter:brightness(0) invert(1)}
+@media (max-width:600px){.logo__seal.logo__seal--wide,.logo--center .logo__row .logo__seal.logo__seal--wide{height:38px;max-width:190px}}

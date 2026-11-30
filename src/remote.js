@@ -63,9 +63,12 @@ export function applyContent(data) {
   if (data.site && typeof data.site === 'object') mergeSite(SITE, data.site)
   const br = data.brand
   if (br && typeof br === 'object') {
-    BRAND.logo = str(br.logo).trim()
-    BRAND.logoShowText = br.logoShowText !== false
-    if (BRAND.logo && typeof document !== 'undefined') {
+    if (str(br.logo).trim()) {
+      BRAND.logo = str(br.logo).trim()
+      BRAND.logoShowText = br.logoShowText !== false
+      BRAND.logoWide = false
+    }
+    if (!BRAND.logoWide && BRAND.logo && typeof document !== 'undefined') {
       let l = document.querySelector('link[rel="icon"]')
       if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.appendChild(l) }
       l.removeAttribute('type'); l.href = BRAND.logo

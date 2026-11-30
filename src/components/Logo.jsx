@@ -6,7 +6,7 @@ export default function Logo({ light = false, center = false }) {
   const custom = !!BRAND.logo
   const text = !custom || BRAND.logoShowText !== false
   const mark = custom
-    ? <img className="logo__seal logo__seal--custom" src={BRAND.logo} alt="" aria-hidden="true" />
+    ? <img className={`logo__seal logo__seal--custom ${BRAND.logoWide ? 'logo__seal--wide' : ''}`} src={BRAND.logo} alt="" aria-hidden="true" />
     : <img className="logo__seal" src={SEAL} width="52" height="52" alt="" aria-hidden="true" />
   const label = 'Avenqro Global Exports and Imports, home'
   if (center) {

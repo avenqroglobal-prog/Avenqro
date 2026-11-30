@@ -16,6 +16,9 @@ export const PHOTOS = {
 
 export const BRAND = {
   name: 'Avenqro',
+  logo: `${import.meta.env.BASE_URL}logo-avenqro.png`,
+  logoShowText: false,
+  logoWide: true,
   full: 'Avenqro Global Exports & Imports',
   instagram: 'Avenqro_Exim',
   instagramUrl: 'https://instagram.com/Avenqro_Exim',
