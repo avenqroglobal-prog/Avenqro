@@ -116,3 +116,25 @@ function json_body(int $maxBytes = 1000000): array {
     if (!is_array($j)) respond(400, ['error' => 'Invalid JSON.']);
     return $j;
 }
+
+
+// ---- Uploaded files -------------------------------------------------------
+// Files are stored OUTSIDE public_html so a redeploy of the site can never delete them,
+// and are served through /api/media.php (reached as /uploads/<name> by the rewrite in .htaccess).
+function media_primary_dir(): string {
+    $docroot = realpath(dirname(__DIR__)) ?: dirname(__DIR__);
+    $cfgDir = cfg()['UPLOAD_DIR'] ?? '';
+    if ($cfgDir !== '') {
+        $real = realpath($cfgDir) ?: rtrim($cfgDir, '/');
+        $inside = strpos($real . '/', $docroot . '/') === 0;   // inside public_html would be wiped by deploys
+        if (!$inside) return rtrim($cfgDir, '/');
+    }
+    return dirname($docroot) . '/avenqro-uploads';
+}
+function media_dirs(): array {
+    $docroot = dirname(__DIR__);
+    $dirs = [media_primary_dir(), $docroot . '/uploads'];   // second = older uploads, if any survive
+    $cfgDir = cfg()['UPLOAD_DIR'] ?? '';
+    if ($cfgDir !== '') $dirs[] = rtrim($cfgDir, '/');
+    return array_values(array_unique($dirs));
+}

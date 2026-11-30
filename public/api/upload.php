@@ -19,11 +19,8 @@ if ($video) {
   $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
   if (!$ext || @getimagesize($f['tmp_name']) === false) respond(415, ['error' => 'Only JPG, PNG, WebP images or MP4/WebM videos are allowed.']);
 }
-$dir = $c['UPLOAD_DIR'] ?? (dirname(__DIR__) . '/uploads');
+$dir = media_primary_dir();
 if (!is_dir($dir) && !@mkdir($dir, 0755, true)) respond(500, ['error' => 'Cannot create the uploads folder.']);
-// Never allow scripts to run from the uploads folder.
-$ht = $dir . '/.htaccess';
-if (!is_file($ht)) @file_put_contents($ht, "Options -Indexes -ExecCGI\nRemoveHandler .php .phtml .phar\n<FilesMatch \"\\.(php|phtml|phar|pl|cgi)$\">\n  Require all denied\n</FilesMatch>\n");
 $name = bin2hex(random_bytes(10)) . '.' . $ext;
 if (!move_uploaded_file($f['tmp_name'], $dir . '/' . $name) && !@rename($f['tmp_name'], $dir . '/' . $name)) respond(500, ['error' => 'Could not save the file.']);
 $base = rtrim($c['UPLOAD_URL'] ?? ((isset($_SERVER['HTTPS']) ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST'] . '/uploads'), '/');

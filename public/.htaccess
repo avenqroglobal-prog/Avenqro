@@ -2,4 +2,6 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^admin/?$ /index.html [L]
+  # Uploaded photos and videos are served by PHP from a folder that survives redeploys.
+  RewriteRule ^uploads/([a-f0-9]{20}\.(jpg|png|webp|mp4|webm))$ /api/media.php?f=$1 [L,QSA]
 </IfModule>
