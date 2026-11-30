@@ -20,7 +20,8 @@ export function applyContent(data) {
   if (!data || typeof data !== 'object') return
   if (Array.isArray(data.products) && data.products.length) {
     replace(PRODUCTS, data.products.filter((p) => p && str(p.name)).map((p) => ({
-      name: str(p.name), origin: str(p.origin), image: str(p.image), text: str(p.text),
+      name: str(p.name), origin: str(p.origin), text: str(p.text),
+      ...(() => { const imgs = (Array.isArray(p.images) ? p.images : []).map(str).filter(Boolean); if (!imgs.length && str(p.image)) imgs.push(str(p.image)); return { images: imgs, image: imgs[0] || '' } })(),
       specs: Array.isArray(p.specs) ? p.specs.filter((s) => Array.isArray(s) && s.length >= 2).map((s) => [str(s[0]), str(s[1])]) : [],
     })).map((p) => ({ ...p, specs: p.specs.length ? p.specs : [['Origin', p.origin]] })))
     const menu = MENU.find((m) => m.label === 'Products')

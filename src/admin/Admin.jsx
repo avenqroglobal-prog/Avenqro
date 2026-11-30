@@ -88,6 +88,48 @@ function shrink(file, max = 1600, type = 'image/jpeg') {
     img.src = URL.createObjectURL(file)
   })
 }
+
+function PhotosField({ value, onChange, label = 'Photos' }) {
+  const [busy, setBusy] = useState(0)
+  const [err, setErr] = useState('')
+  const ref = useRef(null)
+  const imgs = value || []
+  const addFiles = async (files) => {
+    const pics = files.filter((f) => f.type.startsWith('image/'))
+    if (!pics.length) { setErr('Please use JPG, PNG or WebP photos.'); return }
+    setErr(''); setBusy((v) => v + pics.length)
+    const urls = []
+    for (const f of pics) {
+      try { urls.push((await uploadFile(f)).url) } catch (x) { setErr(`${f.name}: ${x.message}`) } finally { setBusy((v) => v - 1) }
+    }
+    if (urls.length) onChange((cur) => [...(Array.isArray(cur) ? cur : []), ...urls])
+  }
+  const dz = useDropZone(addFiles)
+  const mv = (i, d) => onChange(move(imgs, i, d))
+  return (
+    <div className="af photo">
+      <span>{label} <small className="inl">The first photo is the main one. Visitors can swipe through the rest.</small></span>
+      <div className={`photos dz ${dz.over ? 'dz--over' : ''}`} {...dz.props}>
+        {imgs.map((u, i) => (
+          <div className="pthumb" key={u + i}>
+            <img src={u} alt="" />
+            {i === 0 && <b>Main</b>}
+            <div className="pthumb__bar">
+              <button type="button" disabled={i === 0} onClick={() => mv(i, -1)} aria-label="Move earlier">←</button>
+              <button type="button" disabled={i === imgs.length - 1} onClick={() => mv(i, 1)} aria-label="Move later">→</button>
+              <button type="button" onClick={() => onChange(imgs.filter((_, k) => k !== i))} aria-label="Remove photo">×</button>
+            </div>
+          </div>
+        ))}
+        {Array.from({ length: busy }).map((_, k) => <div className="pthumb pthumb--busy" key={`b${k}`}>Uploading…</div>)}
+        <input ref={ref} type="file" multiple accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { const f = [...(e.target.files || [])]; e.target.value = ''; addFiles(f) }} />
+        <button type="button" className="padd" onClick={() => ref.current.click()}><span>+</span>Add photos<small>or drag them here</small></button>
+      </div>
+      {err && <small className="err">{err}</small>}
+    </div>
+  )
+}
+
 function RowTools({ i, n, onMove, onDelete }) {
   return (
     <div className="tools">
@@ -123,14 +165,14 @@ function useBlock(key, remote, fallback) {
 }
 
 const toForm = (p) => ({
-  name: p.name || '', text: p.text || '', image: p.image || '',
+  name: p.name || '', text: p.text || '', images: p.images?.length ? p.images : (p.image ? [p.image] : []),
   specs: SPEC_LABELS.map((l, i) => (p.specs?.[i]?.[1] ?? (i === 0 ? p.origin : '')) || ''),
 })
-const fromForm = (f) => ({ name: f.name.trim(), origin: f.specs[0].trim(), image: f.image.trim(), text: f.text.trim(), specs: SPEC_LABELS.map((l, i) => [l, f.specs[i].trim()]) })
+const fromForm = (f) => ({ name: f.name.trim(), origin: f.specs[0].trim(), images: f.images.filter(Boolean), image: f.images.filter(Boolean)[0] || '', text: f.text.trim(), specs: SPEC_LABELS.map((l, i) => [l, f.specs[i].trim()]) })
 
 function Products({ remote }) {
   const b = useBlock('products', remote?.map(toForm), DEFAULTS.products.map(toForm))
-  const set = (i, patch) => b.setItems(b.items.map((p, k) => (k === i ? { ...p, ...patch } : p)))
+  const set = (i, patch) => b.setItems((cur) => cur.map((p, k) => (k === i ? { ...p, ...(typeof patch === 'function' ? patch(p) : patch) } : p)))
   const valid = b.items.every((p) => p.name.trim())
   return (
     <section>
@@ -148,10 +190,10 @@ function Products({ remote }) {
               <Field key={l} label={l}><input value={p.specs[k + 1]} onChange={(e) => set(i, { specs: p.specs.map((s, q) => (q === k + 1 ? e.target.value : s)) })} /></Field>
             ))}
           </div>
-          <PhotoField value={p.image} onChange={(v) => set(i, { image: v })} label="Product photo" />
+          <PhotosField value={p.images} onChange={(v) => set(i, (cur) => ({ images: typeof v === 'function' ? v(cur.images) : v }))} label="Product photos" />
         </article>
       ))}
-      <button type="button" className="ab ab--gold add" onClick={() => b.setItems([...b.items, { name: '', text: '', image: '', specs: ['', '', '', ''] }])}>+ Add product</button>
+      <button type="button" className="ab ab--gold add" onClick={() => b.setItems([...b.items, { name: '', text: '', images: [], specs: ['', '', '', ''] }])}>+ Add product</button>
       <SaveBar dirty={b.dirty && valid} saving={b.saving} msg={!valid ? 'Every product needs a name' : b.msg} onSave={() => b.save(b.items.map(fromForm))} />
     </section>
   )

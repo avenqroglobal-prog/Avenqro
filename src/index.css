@@ -1187,3 +1187,15 @@ html,body{max-width:100%;overflow-x:hidden}
 .topbar__icon{display:inline-grid;place-items:center;color:#fff;opacity:.9;transition:color .2s,opacity .2s}
 .topbar__icon:hover{color:var(--accent-l,#E3B65C);opacity:1}
 .contact__follow{display:flex;gap:16px;flex-wrap:wrap}
+
+/* product photo slider */
+.product__media .product__img{animation:pfade .5s ease}
+@keyframes pfade{from{opacity:.0}to{opacity:1}}
+.pslide{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;font-size:26px;line-height:1;display:grid;place-items:center;color:#0B1B36;background:rgba(255,255,255,.88);box-shadow:0 6px 18px rgba(0,0,0,.3);transition:background .2s,transform .2s}
+.pslide:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
+.pslide--prev{left:12px}.pslide--next{right:12px}
+.pdots{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.pdots button{pointer-events:auto;width:9px;height:9px;padding:0;border-radius:50%;border:0;cursor:pointer;background:rgba(255,255,255,.55);transition:width .25s,background .25s}
+.pdots button.on{width:26px;border-radius:6px;background:#fff}
+.product__media .product__tag{z-index:2}
+@media (prefers-reduced-motion:reduce){.product__media .product__img{animation:none}}
