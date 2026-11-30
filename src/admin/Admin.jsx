@@ -371,10 +371,14 @@ function Contact({ remote }) {
           <Field label="Facebook page link" hint="Full link, starting with https://. Leave empty to hide."><input value={c.facebook || ''} onChange={set('facebook')} placeholder="https://www.facebook.com/…" /></Field>
           <Field label="LinkedIn page link" hint="Full link, starting with https://. Leave empty to hide."><input value={c.linkedin || ''} onChange={set('linkedin')} placeholder="https://www.linkedin.com/…" /></Field>
         </div>
+        <div className="grid2">
+          <Field label="Facebook page name" hint="Shown next to the Facebook icon"><input value={c.facebookName || ''} onChange={set('facebookName')} /></Field>
+          <Field label="LinkedIn page name" hint="Shown next to the LinkedIn icon"><input value={c.linkedinName || ''} onChange={set('linkedinName')} /></Field>
+        </div>
         <Field label="Office address"><textarea rows="2" value={c.address} onChange={set('address')} /></Field>
         <Field label="Google Maps link (optional)" hint="Adds a “Get directions” link"><input value={c.mapUrl} onChange={set('mapUrl')} /></Field>
       </article>
-      <SaveBar dirty={b.dirty} saving={b.saving} msg={b.msg} onSave={() => b.save({ ...c, phone: c.phone.trim(), whatsapp: c.whatsapp.replace(/\D/g, ''), email: c.email.trim(), address: c.address.trim(), mapUrl: c.mapUrl.trim(), instagram: c.instagram.trim().replace(/^@/, ''), facebook: (c.facebook || '').trim(), linkedin: (c.linkedin || '').trim() })} />
+      <SaveBar dirty={b.dirty} saving={b.saving} msg={b.msg} onSave={() => b.save({ ...c, phone: c.phone.trim(), whatsapp: c.whatsapp.replace(/\D/g, ''), email: c.email.trim(), address: c.address.trim(), mapUrl: c.mapUrl.trim(), instagram: c.instagram.trim().replace(/^@/, ''), facebook: (c.facebook || '').trim(), linkedin: (c.linkedin || '').trim(), facebookName: (c.facebookName || '').trim(), linkedinName: (c.linkedinName || '').trim() })} />
     </section>
   )
 }

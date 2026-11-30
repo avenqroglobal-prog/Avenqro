@@ -9,7 +9,7 @@ export const DEFAULTS = JSON.parse(JSON.stringify({
   products: PRODUCTS, markets: MARKETS, team: TEAM, gallery: GALLERY,
   brand: { logo: '', logoShowText: true },
   site: SITE,
-  contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram, facebook: BRAND.facebookUrl, linkedin: BRAND.linkedinUrl },
+  contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram, facebook: BRAND.facebookUrl, linkedin: BRAND.linkedinUrl, facebookName: BRAND.facebookName, linkedinName: BRAND.linkedinName },
 }))
 
 export const initialsOf = (name = '') => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase()
@@ -77,6 +77,8 @@ export function applyContent(data) {
     const okUrl = (u) => /^https?:\/\//i.test(u)
     if (typeof c.facebook === 'string') BRAND.facebookUrl = okUrl(c.facebook.trim()) ? c.facebook.trim() : ''
     if (typeof c.linkedin === 'string') BRAND.linkedinUrl = okUrl(c.linkedin.trim()) ? c.linkedin.trim() : ''
+    if (typeof c.facebookName === 'string' && c.facebookName.trim()) BRAND.facebookName = c.facebookName.trim()
+    if (typeof c.linkedinName === 'string' && c.linkedinName.trim()) BRAND.linkedinName = c.linkedinName.trim()
     if (str(c.instagram).trim()) {
       BRAND.instagram = c.instagram.trim().replace(/^@/, '')
       BRAND.instagramUrl = `https://instagram.com/${BRAND.instagram}`

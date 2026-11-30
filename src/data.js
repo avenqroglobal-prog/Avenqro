@@ -19,6 +19,8 @@ export const BRAND = {
   full: 'Avenqro Global Exports & Imports',
   instagram: 'Avenqro_Exim',
   instagramUrl: 'https://instagram.com/Avenqro_Exim',
+  facebookName: 'Avenqro Hub',
+  linkedinName: 'Avenqro Exim',
   facebookUrl: 'https://www.facebook.com/share/1EwU19sxQ9/',
   linkedinUrl: 'https://www.linkedin.com/in/avenqro-global-exports-and-imports-185268448',
 }
