@@ -2,6 +2,8 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteRule ^admin/?$ /index.html [L]
+  # Google sign-in helper pages, so the popup shows this domain instead of firebaseapp.com.
+  RewriteRule ^(__/(auth|firebase)/.*)$ /api/authproxy.php?p=$1 [L,QSA]
   # Uploaded photos and videos are served by PHP from a folder that survives redeploys.
   RewriteRule ^uploads/([a-f0-9]{20}\.(jpg|png|webp|mp4|webm))$ /api/media.php?f=$1 [L,QSA]
 </IfModule>
