@@ -180,7 +180,7 @@ img{max-width:100%;display:block}
   .is-open .navbar__links{display:flex}
   .navbar__links a:not(.btn){padding:16px 0;border-bottom:1px solid var(--line)}
   .navbar__links .navbar__cta-mobile{display:inline-flex;margin-top:18px;border:0}
-  .topbar__inner>span:first-child{display:none}
+  .topbar__tag{display:none}
   .section{padding:80px 0}
   .hero__inner{padding-top:190px;padding-bottom:90px}
   .facts{grid-template-columns:1fr}
@@ -1199,3 +1199,13 @@ html,body{max-width:100%;overflow-x:hidden}
 .pdots button.on{width:26px;border-radius:6px;background:#fff}
 .product__media .product__tag{z-index:2}
 @media (prefers-reduced-motion:reduce){.product__media .product__img{animation:none}}
+
+/* phone top bar: Instagram id on the left, email on the right, always on one line */
+@media (max-width:600px){
+  .topbar__inner{gap:10px;font-size:12.5px}
+  .topbar__socials{gap:10px;min-width:0}
+  .topbar__socials .topbar__social{font-size:12.5px;white-space:nowrap}
+  .topbar__links{min-width:0}
+  .topbar__links .topbar__mail{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+}
+@media (max-width:420px){.topbar__socials .topbar__icon{display:none}.topbar__inner{font-size:12px}.topbar__socials .topbar__social{font-size:12px}}
