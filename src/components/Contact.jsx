@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { FacebookIcon, LinkedInIcon } from './Icons.jsx'
 import SectionHead from './SectionHead.jsx'
 import { BRAND, CONTACT, TEAM, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
 import { API } from '../remote.js'
@@ -70,6 +71,7 @@ export default function Contact() {
               <div className="contact__phones"><span className="ci" aria-hidden="true">{ICONS.phone}</span><span className="cb"><dt>Direct line</dt><dd className="contact__direct"><a className="cd cd--call" href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>Call {CONTACT.phone}</a><a className="cd cd--wa" href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello Avenqro, I would like a quote.')}`} target="_blank" rel="noreferrer">WhatsApp</a></dd><dt className="contact__more">Team contact numbers</dt>{TEAM.map((t) => <dd key={t.name}><a href={`tel:${t.phone.replace(/[^+\d]/g, '')}`}>{t.phone}</a><em>{t.name} · {t.role}</em></dd>)}</span></div>
               <div><span className="ci" aria-hidden="true">{ICONS.pin}</span><span className="cb"><dt>Office</dt><dd>{CONTACT.address}{CONTACT.mapUrl && <> · <a href={CONTACT.mapUrl} target="_blank" rel="noreferrer">Get directions</a></>}</dd></span></div>
               <div><span className="ci" aria-hidden="true">{ICONS.insta}</span><span className="cb"><dt>Instagram</dt><dd><a href={BRAND.instagramUrl} target="_blank" rel="noreferrer">@{BRAND.instagram}</a></dd></span></div>
+              {(BRAND.facebookUrl || BRAND.linkedinUrl) && <div><span className="ci" aria-hidden="true"><FacebookIcon size={20} /></span><span className="cb"><dt>Follow us</dt><dd className="contact__follow">{BRAND.facebookUrl && <a href={BRAND.facebookUrl} target="_blank" rel="noreferrer">Facebook</a>}{BRAND.linkedinUrl && <a href={BRAND.linkedinUrl} target="_blank" rel="noreferrer">LinkedIn</a>}</dd></span></div>}
             </dl>
           </div>
           <form className="form" onSubmit={onSubmit}>

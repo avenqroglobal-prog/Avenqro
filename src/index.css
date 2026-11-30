@@ -1178,3 +1178,12 @@ html,body{max-width:100%;overflow-x:hidden}
 /* custom uploaded logo */
 .logo__seal.logo__seal--custom{width:auto;height:52px;max-width:150px;border-radius:0;object-fit:contain;filter:none}
 .logo--center .logo__row .logo__seal.logo__seal--custom{height:46px;width:auto}
+
+/* social links: footer row, top bar icons, contact */
+.footer__follow{display:flex;gap:10px;margin-top:6px}
+.footer__follow a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);color:#fff;transition:background .25s,color .25s,border-color .25s,transform .25s}
+.footer__follow a:hover{background:var(--accent-l,#E3B65C);border-color:var(--accent-l,#E3B65C);color:#0B1B36;transform:translateY(-2px)}
+.topbar__socials{display:inline-flex;align-items:center;gap:12px;flex:0 0 auto}
+.topbar__icon{display:inline-grid;place-items:center;color:#fff;opacity:.9;transition:color .2s,opacity .2s}
+.topbar__icon:hover{color:var(--accent-l,#E3B65C);opacity:1}
+.contact__follow{display:flex;gap:16px;flex-wrap:wrap}

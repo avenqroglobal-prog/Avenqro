@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
 import { BRAND, CONTACT, MENU } from '../data.js'
-import { InstagramIcon } from './Icons.jsx'
+import { InstagramIcon, FacebookIcon, LinkedInIcon } from './Icons.jsx'
 
 const SECTION_IDS = ['about', 'why', 'team', 'services', 'products', 'markets', 'process', 'gallery', 'contact']
 
@@ -47,7 +47,11 @@ export default function Header() {
       <a href="#main" className="skip">Skip to content</a>
       <div className="topbar">
         <div className="container topbar__inner">
-          <a href={BRAND.instagramUrl} target="_blank" rel="noreferrer" className="topbar__social" aria-label={`Instagram @${BRAND.instagram}`}><InstagramIcon size={16} /> @{BRAND.instagram}</a>
+          <span className="topbar__socials">
+            <a href={BRAND.instagramUrl} target="_blank" rel="noreferrer" className="topbar__social" aria-label={`Instagram @${BRAND.instagram}`}><InstagramIcon size={16} /> @{BRAND.instagram}</a>
+            {BRAND.facebookUrl && <a href={BRAND.facebookUrl} target="_blank" rel="noreferrer" className="topbar__icon" aria-label="Facebook page" title="Facebook"><FacebookIcon size={16} /></a>}
+            {BRAND.linkedinUrl && <a href={BRAND.linkedinUrl} target="_blank" rel="noreferrer" className="topbar__icon" aria-label="LinkedIn page" title="LinkedIn"><LinkedInIcon size={16} /></a>}
+          </span>
           <span className="topbar__tag">Exporters of fresh produce and spices from India</span>
           <span className="topbar__links">
             <a href={`mailto:${CONTACT.email}`} className="topbar__mail">{CONTACT.email}</a>

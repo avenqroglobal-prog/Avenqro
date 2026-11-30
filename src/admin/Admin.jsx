@@ -312,7 +312,7 @@ function Team({ remote }) {
 }
 
 function Contact({ remote }) {
-  const b = useBlock('contact', remote, DEFAULTS.contact)
+  const b = useBlock('contact', remote && { ...DEFAULTS.contact, ...remote }, DEFAULTS.contact)
   const set = (k) => (e) => b.setItems({ ...b.items, [k]: e.target.value })
   const c = b.items
   return (
@@ -325,10 +325,14 @@ function Contact({ remote }) {
           <Field label="Email"><input type="email" value={c.email} onChange={set('email')} /></Field>
           <Field label="Instagram username" hint="without the @"><input value={c.instagram} onChange={set('instagram')} /></Field>
         </div>
+        <div className="grid2">
+          <Field label="Facebook page link" hint="Full link, starting with https://. Leave empty to hide."><input value={c.facebook || ''} onChange={set('facebook')} placeholder="https://www.facebook.com/…" /></Field>
+          <Field label="LinkedIn page link" hint="Full link, starting with https://. Leave empty to hide."><input value={c.linkedin || ''} onChange={set('linkedin')} placeholder="https://www.linkedin.com/…" /></Field>
+        </div>
         <Field label="Office address"><textarea rows="2" value={c.address} onChange={set('address')} /></Field>
         <Field label="Google Maps link (optional)" hint="Adds a “Get directions” link"><input value={c.mapUrl} onChange={set('mapUrl')} /></Field>
       </article>
-      <SaveBar dirty={b.dirty} saving={b.saving} msg={b.msg} onSave={() => b.save({ ...c, phone: c.phone.trim(), whatsapp: c.whatsapp.replace(/\D/g, ''), email: c.email.trim(), address: c.address.trim(), mapUrl: c.mapUrl.trim(), instagram: c.instagram.trim().replace(/^@/, '') })} />
+      <SaveBar dirty={b.dirty} saving={b.saving} msg={b.msg} onSave={() => b.save({ ...c, phone: c.phone.trim(), whatsapp: c.whatsapp.replace(/\D/g, ''), email: c.email.trim(), address: c.address.trim(), mapUrl: c.mapUrl.trim(), instagram: c.instagram.trim().replace(/^@/, ''), facebook: (c.facebook || '').trim(), linkedin: (c.linkedin || '').trim() })} />
     </section>
   )
 }

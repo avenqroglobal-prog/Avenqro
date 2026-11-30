@@ -1,6 +1,6 @@
 import Logo from './Logo.jsx'
 import { BRAND, CONTACT, NAV, PRODUCTS, slug } from '../data.js'
-import { InstagramIcon } from './Icons.jsx'
+import { InstagramIcon, FacebookIcon, LinkedInIcon } from './Icons.jsx'
 
 export default function Footer() {
   return (
@@ -24,7 +24,11 @@ export default function Footer() {
           <a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a>
           <span>{CONTACT.address}</span>
           {CONTACT.mapUrl && <a href={CONTACT.mapUrl} target="_blank" rel="noreferrer">Get directions</a>}
-          <a href={BRAND.instagramUrl} target="_blank" rel="noreferrer" className="footer__social" aria-label={`Instagram @${BRAND.instagram}`}><InstagramIcon size={18} /> @{BRAND.instagram}</a>
+          <div className="footer__follow">
+            <a href={BRAND.instagramUrl} target="_blank" rel="noreferrer" aria-label={`Instagram @${BRAND.instagram}`} title="Instagram"><InstagramIcon size={18} /></a>
+            {BRAND.facebookUrl && <a href={BRAND.facebookUrl} target="_blank" rel="noreferrer" aria-label="Facebook page" title="Facebook"><FacebookIcon size={18} /></a>}
+            {BRAND.linkedinUrl && <a href={BRAND.linkedinUrl} target="_blank" rel="noreferrer" aria-label="LinkedIn page" title="LinkedIn"><LinkedInIcon size={18} /></a>}
+          </div>
         </div>
       </div>
       <div className="footer__bottom">

@@ -8,7 +8,7 @@ export const API = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')
 export const DEFAULTS = JSON.parse(JSON.stringify({
   products: PRODUCTS, markets: MARKETS, team: TEAM, gallery: GALLERY,
   brand: { logo: '', logoShowText: true },
-  contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram },
+  contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram, facebook: BRAND.facebookUrl, linkedin: BRAND.linkedinUrl },
 }))
 
 export const initialsOf = (name = '') => name.trim().split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase()
@@ -53,6 +53,9 @@ export function applyContent(data) {
   const c = data.contact
   if (c && typeof c === 'object') {
     ;['phone', 'whatsapp', 'email', 'address', 'mapUrl'].forEach((k) => { if (typeof c[k] === 'string') CONTACT[k] = c[k].trim() })
+    const okUrl = (u) => /^https?:\/\//i.test(u)
+    if (typeof c.facebook === 'string') BRAND.facebookUrl = okUrl(c.facebook.trim()) ? c.facebook.trim() : ''
+    if (typeof c.linkedin === 'string') BRAND.linkedinUrl = okUrl(c.linkedin.trim()) ? c.linkedin.trim() : ''
     if (str(c.instagram).trim()) {
       BRAND.instagram = c.instagram.trim().replace(/^@/, '')
       BRAND.instagramUrl = `https://instagram.com/${BRAND.instagram}`
