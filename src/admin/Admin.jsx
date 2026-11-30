@@ -23,6 +23,25 @@ async function call(path, { method = 'GET', body, form } = {}) {
 const move = (list, i, d) => { const j = i + d; if (j < 0 || j >= list.length) return list; const c = [...list]; [c[i], c[j]] = [c[j], c[i]]; return c }
 
 /* ---------- small building blocks ---------- */
+// Drag & drop: returns props for any element that should accept dropped files.
+function useDropZone(onFiles) {
+  const [over, setOver] = useState(false)
+  return {
+    over,
+    props: {
+      onDragOver: (e) => { if (e.dataTransfer?.types?.includes('Files')) { e.preventDefault(); setOver(true) } },
+      onDragLeave: (e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOver(false) },
+      onDrop: (e) => { e.preventDefault(); setOver(false); const f = [...(e.dataTransfer?.files || [])]; if (f.length) onFiles(f) },
+    },
+  }
+}
+async function uploadFile(file) {
+  const isVideo = file.type.startsWith('video/')
+  const blob = isVideo ? file : await shrink(file)
+  const fd = new FormData(); fd.append('file', blob, isVideo ? file.name : 'photo.jpg')
+  const r = await call('upload.php', { method: 'POST', form: fd })
+  return { url: r.url, isVideo }
+}
 function Field({ label, children, hint }) {
   return <label className="af"><span>{label}</span>{children}{hint && <small>{hint}</small>}</label>
 }
@@ -30,26 +49,23 @@ function PhotoField({ value, onChange, label = 'Photo' }) {
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState('')
   const ref = useRef(null)
-  const pick = async (e) => {
-    const file = e.target.files?.[0]; e.target.value = ''
+  const send = async (file) => {
     if (!file) return
+    if (!file.type.startsWith('image/')) { setErr('Please drop an image (JPG, PNG or WebP).'); return }
     setBusy(true); setErr('')
-    try {
-      const blob = await shrink(file)
-      const fd = new FormData(); fd.append('file', blob, 'photo.jpg')
-      const r = await call('upload.php', { method: 'POST', form: fd })
-      onChange(r.url)
-    } catch (x) { setErr(x.message) } finally { setBusy(false) }
+    try { onChange((await uploadFile(file)).url) } catch (x) { setErr(x.message) } finally { setBusy(false) }
   }
+  const dz = useDropZone((files) => send(files[0]))
   return (
     <div className="af photo">
       <span>{label}</span>
-      <div className="photo__row">
-        <div className="photo__thumb">{value ? <img src={value} alt="" /> : <em>No photo</em>}</div>
+      <div className={`photo__row dz ${dz.over ? 'dz--over' : ''}`} {...dz.props}>
+        <div className="photo__thumb">{value ? <img src={value} alt="" /> : <em>Drop photo here</em>}</div>
         <div className="photo__ctl">
-          <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={pick} />
+          <input ref={ref} type="file" accept="image/jpeg,image/png,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; send(f) }} />
           <button type="button" className="ab ab--gold" disabled={busy} onClick={() => ref.current.click()}>{busy ? 'Uploading…' : value ? 'Replace photo' : 'Upload photo'}</button>
           {value && <button type="button" className="ab ab--ghost" onClick={() => onChange('')}>Remove</button>}
+          <small className="dz__hint">or drag a photo onto this box</small>
           <input className="photo__url" placeholder="or paste an image link" value={value || ''} onChange={(e) => onChange(e.target.value)} />
           {err && <small className="err">{err}</small>}
         </div>
@@ -164,24 +180,38 @@ function Markets({ remote }) {
 }
 
 
+function GalleryRow({ onFile, children }) {
+  const dz = useDropZone((files) => onFile(files[0]))
+  return <div className={`photo__row dz ${dz.over ? 'dz--over' : ''}`} {...dz.props}>{children}</div>
+}
+
 function Gallery({ remote }) {
   const b = useBlock('gallery', remote, DEFAULTS.gallery)
   const [busy, setBusy] = useState(-1)
   const [err, setErr] = useState('')
   const refs = useRef({})
   const set = (i, patch) => b.setItems(b.items.map((g, k) => (k === i ? { ...g, ...patch } : g)))
-  const pick = async (i, e) => {
-    const file = e.target.files?.[0]; e.target.value = ''
+  const send = async (i, file) => {
     if (!file) return
-    const isVideo = file.type.startsWith('video/')
     setBusy(i); setErr('')
-    try {
-      const blob = isVideo ? file : await shrink(file)
-      const fd = new FormData(); fd.append('file', blob, isVideo ? file.name : 'photo.jpg')
-      const r = await call('upload.php', { method: 'POST', form: fd })
-      set(i, { src: r.url, type: isVideo ? 'video' : 'image' })
-    } catch (x) { setErr(x.message) } finally { setBusy(-1) }
+    try { const { url, isVideo } = await uploadFile(file); set(i, { src: url, type: isVideo ? 'video' : 'image' }) }
+    catch (x) { setErr(x.message) } finally { setBusy(-1) }
   }
+  const pick = (i, e) => { const f = e.target.files?.[0]; e.target.value = ''; send(i, f) }
+  // Drop many files at once: each becomes a new gallery item.
+  const bulk = async (files) => {
+    const media = files.filter((f) => f.type.startsWith('image/') || f.type.startsWith('video/'))
+    if (!media.length) { setErr('Please drop photos (JPG, PNG, WebP) or videos (MP4, WebM).'); return }
+    setErr(''); setBusy(-2)
+    const added = []
+    for (const f of media) {
+      try { const { url, isVideo } = await uploadFile(f); added.push({ type: isVideo ? 'video' : 'image', src: url, alt: f.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' '), tag: '', c: '#E3B65C', cls: '' }) }
+      catch (x) { setErr(`${f.name}: ${x.message}`) }
+    }
+    if (added.length) b.setItems((cur) => [...cur, ...added])
+    setBusy(-1)
+  }
+  const bz = useDropZone(bulk)
   const valid = b.items.every((g) => g.src.trim())
   const add = (type) => b.setItems([...b.items, { type, src: '', alt: '', tag: '', c: '#E3B65C', cls: '' }])
   return (
@@ -193,7 +223,7 @@ function Gallery({ remote }) {
         return (
           <article className="card" key={i}>
             <header><strong>{g.type === 'video' ? '▶ Video' : '🖼 Photo'}: {g.alt || 'Untitled'}</strong><RowTools i={i} n={b.items.length} onMove={(d) => b.setItems(move(b.items, i, d))} onDelete={() => window.confirm('Remove this from the gallery?') && b.setItems(b.items.filter((_, k) => k !== i))} /></header>
-            <div className="photo__row">
+            <GalleryRow onFile={(f) => send(i, f)}>
               <div className="photo__thumb">
                 {!g.src ? <em>Nothing yet</em> : g.type === 'video' && !yt ? <video src={g.src + '#t=0.1'} muted preload="metadata" /> : <img src={yt ? `https://img.youtube.com/vi/${yt}/hqdefault.jpg` : g.src} alt="" />}
               </div>
@@ -203,7 +233,7 @@ function Gallery({ remote }) {
                 <select className="ab ab--ghost" value={g.type} onChange={(e) => set(i, { type: e.target.value })} aria-label="Type"><option value="image">Photo</option><option value="video">Video</option></select>
                 <input className="photo__url" placeholder={g.type === 'video' ? 'or paste a YouTube link' : 'or paste an image link'} value={g.src} onChange={(e) => set(i, { src: e.target.value })} />
               </div>
-            </div>
+            </GalleryRow>
             <div className="grid2" style={{ marginTop: 14 }}>
               <Field label="Title"><input value={g.alt} onChange={(e) => set(i, { alt: e.target.value })} /></Field>
               <Field label="Small label (e.g. Shipping)"><input value={g.tag} onChange={(e) => set(i, { tag: e.target.value })} /></Field>
@@ -211,6 +241,7 @@ function Gallery({ remote }) {
           </article>
         )
       })}
+      <div className={`dz dz--big ${bz.over ? 'dz--over' : ''}`} {...bz.props}>{busy === -2 ? 'Uploading… please wait' : 'Drag photos or videos here to add them to the gallery (you can drop several at once)'}</div>
       <div className="addrow"><button type="button" className="ab ab--gold add" onClick={() => add('image')}>+ Add photo</button> <button type="button" className="ab ab--gold add" onClick={() => add('video')}>+ Add video</button></div>
       <SaveBar dirty={b.dirty && valid} saving={b.saving} msg={!valid ? 'Every item needs a photo or video' : b.msg} onSave={() => b.save(b.items.map((g) => ({ type: g.type, src: g.src.trim(), alt: g.alt.trim(), tag: g.tag.trim(), c: g.c, cls: g.cls || '' })))} />
     </section>
