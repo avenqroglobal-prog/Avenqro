@@ -4,7 +4,7 @@ import { rich } from '../rich.jsx'
 
 // Renders only once certificates are added in the admin (Page content → Certificates).
 export default function Certifications() {
-  const CERTIFICATIONS = SITE.certs.items
+  const CERTIFICATIONS = SITE.certs.items.filter((c) => c && (c.name || c.image || c.file))
   if (!CERTIFICATIONS.length) return null
   return (
     <section id="certifications" className="section">

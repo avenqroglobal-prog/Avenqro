@@ -473,6 +473,8 @@ function PageContent({ remote }) {
     const value = strip(clean)
     const fix = (arr) => arr
     value.hero.slides = value.hero.slides.map((s) => ({ ...s, chips: (s.chips || []).filter(Boolean) })).map((s) => { if (!s.chips.length) delete s.chips; if (s.cta2 && !s.cta2[0]) delete s.cta2; if (s.cta && !s.cta[0]) delete s.cta; return s })
+    value.certs.items = value.certs.items.filter((c) => c.name || c.image || c.file)
+    value.testimonials.items = value.testimonials.items.filter((t) => t.name || t.text)
     value.ticker = fix(value.ticker).filter(Boolean); value.process.docs = value.process.docs.filter(Boolean)
     if (await b.save(value)) setOrig(JSON.stringify(data))
   }
