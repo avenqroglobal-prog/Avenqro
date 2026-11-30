@@ -1,16 +1,18 @@
 import SectionHead from './SectionHead.jsx'
-import { TESTIMONIALS } from '../data.js'
+import { SITE } from '../data.js'
+import { rich } from '../rich.jsx'
 
 // Renders only when real reviews are added to TESTIMONIALS in data.js.
 export default function Testimonials() {
+  const TESTIMONIALS = SITE.testimonials.items
   if (!TESTIMONIALS.length) return null
   return (
     <section id="testimonials" className="section section--alt">
       <div className="container">
-        <SectionHead no="" label="Client feedback" title="What our buyers say." />
+        <SectionHead no="" label={SITE.testimonials.label} title={rich(SITE.testimonials.title)} />
         <div className="quotes">
           {TESTIMONIALS.map((t) => (
-            <figure className="quote" key={t.name}>
+            <figure className="quote" key={t.name + t.text}>
               <blockquote>{t.text}</blockquote>
               <figcaption><strong>{t.name}</strong><span>{t.country}</span></figcaption>
             </figure>

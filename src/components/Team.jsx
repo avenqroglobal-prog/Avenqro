@@ -1,11 +1,12 @@
 import SectionHead from './SectionHead.jsx'
-import { TEAM } from '../data.js'
+import { TEAM, SITE } from '../data.js'
+import { rich } from '../rich.jsx'
 
 export default function Team() {
   return (
     <section id="team" className="section">
       <div className="container">
-        <SectionHead center no="08" label="Team" title={<>The people behind <span className="hl">Avenqro</span>.</>} />
+        <SectionHead center no="08" label={SITE.team.label} title={rich(SITE.team.title)} />
         <div className="team">
           {TEAM.map((p, n) => (
             <article className="person" key={p.name}>

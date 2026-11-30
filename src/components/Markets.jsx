@@ -1,5 +1,6 @@
 import SectionHead from './SectionHead.jsx'
-import { MARKETS } from '../data.js'
+import { MARKETS, SITE } from '../data.js'
+import { rich } from '../rich.jsx'
 
 // Simplified flags drawn as SVG so they render the same on every device (emoji flags do not show on Windows).
 const F = (children) => (
@@ -22,7 +23,7 @@ export default function Markets() {
   return (
     <section id="markets" className="section section--alt markets-sec">
       <div className="container">
-        <SectionHead center no="05" label="Export markets" title={<>Shipping from India to <span className="hl">buyers worldwide</span>.</>} />
+        <SectionHead center no="05" label={SITE.markets.label} title={rich(SITE.markets.title)} />
         <ul className="markets">
           {MARKETS.map((m, i) => (
             <li key={m.name} style={{ '--mc': TONE[m.name] || '#13294B', '--i': i }}>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import Logo from './Logo.jsx'
-import { BRAND, CONTACT, MENU } from '../data.js'
+import { BRAND, CONTACT, MENU, SITE } from '../data.js'
 import { InstagramIcon, FacebookIcon, LinkedInIcon } from './Icons.jsx'
 
 const SECTION_IDS = ['about', 'why', 'team', 'services', 'products', 'markets', 'process', 'gallery', 'contact']
@@ -52,7 +52,7 @@ export default function Header() {
             {BRAND.facebookUrl && <a href={BRAND.facebookUrl} target="_blank" rel="noreferrer" className="topbar__icon" aria-label="Facebook page" title="Facebook"><FacebookIcon size={16} /></a>}
             {BRAND.linkedinUrl && <a href={BRAND.linkedinUrl} target="_blank" rel="noreferrer" className="topbar__icon" aria-label="LinkedIn page" title="LinkedIn"><LinkedInIcon size={16} /></a>}
           </span>
-          <span className="topbar__tag">Exporters of fresh produce and spices from India</span>
+          <span className="topbar__tag">{SITE.topTag}</span>
           <span className="topbar__links">
             <a href={`mailto:${CONTACT.email}`} className="topbar__mail">{CONTACT.email}</a>
             <a href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>{CONTACT.phone}</a>

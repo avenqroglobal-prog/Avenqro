@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import SectionHead from './SectionHead.jsx'
-import { PRODUCTS, slug } from '../data.js'
+import { PRODUCTS, SITE, slug } from '../data.js'
+import { rich } from '../rich.jsx'
 
 // each product carries its own colour: edge line, number, underline, tag dot and spec labels
 const TONES = {
@@ -40,7 +41,7 @@ export default function Products() {
   return (
     <section id="products" className="section section--alt">
       <div className="container">
-        <SectionHead center no="03" label="Our range" title={<><span className="hl">Our products</span>, sourced fresh from their home regions.</>} />
+        <SectionHead center no="03" label={SITE.products.label} title={rich(SITE.products.title)} />
         <nav className="pchips" aria-label="Jump to a product">
           {PRODUCTS.map((p, i) => (
             <a className="pchip" href={`#product-${slug(p.name)}`} key={p.name} style={{ '--i': i }}>
@@ -61,7 +62,7 @@ export default function Products() {
                 <dl className="specs">
                   {p.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
                 </dl>
-                <a href="#contact" className="btn btn--solid product__cta" onClick={() => window.dispatchEvent(new CustomEvent('avenqro:enquire', { detail: p.name }))}>Request a quote<span aria-hidden="true">→</span></a>
+                <a href="#contact" className="btn btn--solid product__cta" onClick={() => window.dispatchEvent(new CustomEvent('avenqro:enquire', { detail: p.name }))}>{SITE.products.cta}<span aria-hidden="true">→</span></a>
               </div>
             </article>
           ))}

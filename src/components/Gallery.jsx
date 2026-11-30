@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import SectionHead from './SectionHead.jsx'
-import { GALLERY as ITEMS, youtubeId } from '../data.js'
+import { GALLERY as ITEMS, SITE, youtubeId } from '../data.js'
+import { rich } from '../rich.jsx'
 
 const yt = (g) => (g.type === 'video' ? youtubeId(g.src) : '')
 const thumb = (g) => (yt(g) ? `https://img.youtube.com/vi/${yt(g)}/hqdefault.jpg` : g.src)
@@ -22,8 +23,8 @@ export default function Gallery() {
   return (
     <section id="gallery" className="section">
       <div className="container">
-        <SectionHead center no="07" label="Gallery" title={<>From the <span className="hl">field to the port</span>.</>}>
-          <p className="gallery__hint">Tap any photo or video to view it full screen.</p>
+        <SectionHead center no="07" label={SITE.gallery.label} title={rich(SITE.gallery.title)}>
+          <p className="gallery__hint">{SITE.gallery.hint}</p>
         </SectionHead>
         <div className="gallery">
           {ITEMS.map((g, n) => (

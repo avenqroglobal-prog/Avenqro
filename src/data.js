@@ -42,12 +42,6 @@ export const NAV = [
   { href: '#contact', label: 'Contact' },
 ]
 
-export const KEY_FACTS = [
-  { label: 'Products', value: 'Onions, chillies, rice, turmeric, tender coconut, bananas' },
-  { label: 'Sourced from', value: 'Maharashtra, Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Kerala' },
-  { label: 'Exported to', value: 'UAE, Qatar, United Kingdom, Europe, Australia, USA, Sri Lanka, Africa' },
-]
-
 export const PRODUCTS = [
   {
     name: 'Onions',
@@ -111,22 +105,6 @@ export const MARKETS = [
   { name: 'Africa', note: 'Importers and wholesale buyers' },
 ]
 
-export const STEPS = [
-  { n: '01', title: 'Enquiry', text: 'Send us the product, quantity, packing and destination port.' },
-  { n: '02', title: 'Quotation', text: 'We reply with pricing, trade terms and a shipping schedule.' },
-  { n: '03', title: 'Inspection and packing', text: 'Goods are graded, checked and packed to your specification.' },
-  { n: '04', title: 'Shipping and delivery', text: 'We arrange freight and export paperwork, and keep you updated until arrival.' },
-]
-
-export const DOCUMENTS = [
-  'Commercial invoice',
-  'Packing list',
-  'Bill of lading or airway bill',
-  'Certificate of origin',
-  'Phytosanitary certificate',
-  'Quality and inspection report',
-]
-
 export const TEAM = [
   { name: 'Shivaram', role: 'Founder', initials: 'SR', phone: '+91 75697 10799', image: null },
   { name: 'Showry', role: 'Founder', initials: 'SH', phone: '+91 99085 90305', image: null },
@@ -172,3 +150,98 @@ export const GALLERY = [
 
 // YouTube links can be pasted in the admin instead of uploading a video file.
 export const youtubeId = (u = '') => (u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] || ''
+
+// Text and photos for every section of the page. All of this can be edited from /admin → Page content.
+// Markup in titles: [[words]] are highlighted in gold, {{words}} are marked in running text.
+export const SITE = {
+  topTag: 'Exporters of fresh produce and spices from India',
+  hero: {
+    slides: [
+      { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Fresh produce and spices from India to the Gulf, Europe, USA, Australia, Sri Lanka and Africa.', image: PHOTOS.hero, cta: ['Contact us', '#contact'], cta2: ['Our products', '#products'], chips: ['Onions', 'Chillies', 'Rice', 'Turmeric', 'Coconut', 'Bananas'], reach: 'UAE · Qatar · UK · Europe · USA · Australia · Sri Lanka · Africa', brand: true },
+      { kicker: 'Direct from Nashik', title: 'Onions', tone: '#E07AD0', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
+      { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', tone: '#FF5A4F', words: ['#3FE077', '#fff', '#FF5A4F', '#FF5A4F'], text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
+      { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', tone: '#F4C453', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
+      { kicker: 'Nizamabad, Maharashtra & Karnataka', title: 'Turmeric', tone: '#F5A524', text: 'Turmeric with rich colour and aroma, cleaned, sorted and packed dry.', image: PHOTOS.turmeric, cta: ['View turmeric', '#products'] },
+      { kicker: 'Andhra Pradesh, Kerala & Tamil Nadu', title: 'Tender coconut', tone: '#5FD8C4', text: 'Fresh tender coconuts, harvested young and packed to arrive full of water.', image: PHOTOS.coconut, cta: ['View coconuts', '#products'] },
+      { kicker: 'Andhra Pradesh & Kerala', title: 'Bananas', tone: '#F7D84A', text: 'Fresh bananas, harvested at the right stage and packed to ripen on arrival.', image: PHOTOS.banana, cta: ['View bananas', '#products'] },
+    ],
+    facts: [
+      { label: 'Products', value: 'Onions, chillies, rice, turmeric, tender coconut, bananas' },
+      { label: 'Sourced from', value: 'Maharashtra, Andhra Pradesh, Telangana, Tamil Nadu, Karnataka, Kerala' },
+      { label: 'Exported to', value: 'UAE, Qatar, United Kingdom, Europe, Australia, USA, Sri Lanka, Africa' },
+    ],
+  },
+  ticker: ['Onions · Nashik', 'Green chilli · Guntur', 'Red chilli · Guntur & Khammam', 'Rice · Telangana & Andhra Pradesh', 'Turmeric · Nizamabad', 'Tender coconut · Andhra Pradesh, Kerala & Tamil Nadu', 'Bananas · Andhra Pradesh & Kerala', 'UAE', 'Qatar', 'United Kingdom', 'Europe', 'Australia', 'USA', 'Sri Lanka', 'Africa'],
+  about: {
+    label: 'About',
+    title: 'An India-based export company working directly with growers and millers.',
+    image: PHOTOS.port,
+    lead: 'Avenqro Global exports {{onions from Nashik}}, {{green chillies from Guntur}}, {{red chillies from Guntur and Khammam}}, {{rice from Telangana and Andhra Pradesh}}, {{turmeric from Nizamabad, Maharashtra and Karnataka}}, and {{tender coconuts and bananas from Andhra Pradesh, Kerala and Tamil Nadu}}. Our buyers are importers and wholesalers in {{the UAE, Qatar, UK, Europe, Australia, USA, Sri Lanka and Africa}}.',
+    body: 'We keep the process simple: agree the specification, inspect and pack the goods, prepare the documents and ship on schedule. Buyers deal with {{one team}} from {{the first enquiry to delivery}}.',
+    rows: [
+      { label: 'Products', value: 'Onions, chillies, rice, turmeric, tender coconut, bananas' },
+      { label: 'Sourcing', value: 'Direct from growers and millers' },
+      { label: 'Markets', value: 'UAE, Qatar, UK, Europe, Australia, USA, Sri Lanka, Africa' },
+    ],
+    link: 'View our products →',
+  },
+  services: {
+    label: 'What we do',
+    title: 'Everything an importer needs, handled by one team.',
+    bg: PHOTOS.port,
+    items: [
+      { title: 'Export', text: 'We export onions, chillies, rice, turmeric, tender coconuts and bananas to importers in the UAE, Qatar, UK, Europe, Australia, USA, Sri Lanka and Africa.' },
+      { title: 'Sourcing', text: 'We buy directly from growers and millers across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Kerala and Tamil Nadu.' },
+      { title: 'Quality and packing', text: "Every lot is graded, inspected and packed to the buyer's specification before it ships." },
+      { title: 'Documents and shipping', text: 'We prepare the export paperwork and arrange sea or air freight to your destination port.' },
+    ],
+  },
+  products: { label: 'Our range', title: '[[Our products]], sourced fresh from their home regions.', cta: 'Request a quote' },
+  why: {
+    label: 'Why Avenqro',
+    title: 'What importers can [[expect from us]].',
+    items: [
+      { title: 'Quality you can inspect', text: 'Every lot is graded and checked before it is packed, so what you order is what arrives.' },
+      { title: 'Shipments to schedule', text: 'We plan freight and paperwork around your dates and keep you updated until the goods reach port.' },
+      { title: 'Direct from the source', text: 'We buy from growers and millers across Telangana, Andhra Pradesh, Maharashtra, Karnataka, Kerala and Tamil Nadu, with no long chain in between.' },
+      { title: 'Fair, clear pricing', text: 'You get a written quotation with trade terms and freight options before anything is committed.' },
+      { title: 'Responsive communication', text: 'Questions get answered quickly, and you hear from us at each stage of the order.' },
+      { title: 'One point of contact', text: 'A single team handles your enquiry, quotation, packing and documents from start to finish.' },
+    ],
+  },
+  markets: { label: 'Export markets', title: 'Shipping from India to [[buyers worldwide]].' },
+  process: {
+    label: 'How we work',
+    title: 'From [[enquiry to delivery]].',
+    steps: [
+      { title: 'Enquiry', text: 'Send us the product, quantity, packing and destination port.' },
+      { title: 'Quotation', text: 'We reply with pricing, trade terms and a shipping schedule.' },
+      { title: 'Inspection and packing', text: 'Goods are graded, checked and packed to your specification.' },
+      { title: 'Shipping and delivery', text: 'We arrange freight and export paperwork, and keep you updated until arrival.' },
+    ],
+    docsTitle: 'Export documents we prepare',
+    docsText: 'Everything your customs and port need, ready before the goods ship.',
+    docs: ['Commercial invoice', 'Packing list', 'Bill of lading or airway bill', 'Certificate of origin', 'Phytosanitary certificate', 'Quality and inspection report'],
+  },
+  gallery: { label: 'Gallery', title: 'From the [[field to the port]].', hint: 'Tap any photo or video to view it full screen.' },
+  team: { label: 'Team', title: 'The people behind [[Avenqro]].' },
+  testimonials: { label: 'Client feedback', title: 'What our buyers say.', items: [] },
+  certs: { label: 'Membership and certification', title: 'Registered and certified.', items: [] },
+  cta: {
+    eyebrow: 'Free quotation',
+    title: 'Looking for a reliable supplier [[from India?]]',
+    text: 'Tell us what you need and we will send a free quotation.',
+    button: 'Request a free quote',
+    link: 'View products',
+  },
+  contact: {
+    label: 'Contact',
+    title: 'Request [[a quote]].',
+    heading: "Let's talk about your order",
+    text: 'Tell us the product, quantity and destination country. We will reply with pricing and timelines.',
+  },
+  footer: {
+    about: 'Exporters of fresh produce and spices from India to the UAE, Qatar, UK, Europe, Australia, USA, Sri Lanka and Africa.',
+    credit: 'Developed by @kittus.dev',
+  },
+}

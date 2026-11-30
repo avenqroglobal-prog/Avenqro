@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { FacebookIcon, LinkedInIcon } from './Icons.jsx'
 import SectionHead from './SectionHead.jsx'
-import { BRAND, CONTACT, TEAM, FORM_PRODUCTS, FORM_SHIPPING } from '../data.js'
+import { BRAND, CONTACT, TEAM, FORM_PRODUCTS, FORM_SHIPPING, SITE } from '../data.js'
+import { rich } from '../rich.jsx'
 import { API } from '../remote.js'
 
 const Ic = (d) => (
@@ -61,11 +62,11 @@ export default function Contact() {
   return (
     <section id="contact" className="section section--alt">
       <div className="container">
-        <SectionHead center no="09" label="Contact" title={<>Request <span className="hl">a quote</span>.</>} />
+        <SectionHead center no="09" label={SITE.contact.label} title={rich(SITE.contact.title)} />
         <div className="contact">
           <div className="contact__info">
-            <h3>Let's talk about your order</h3>
-            <p>Tell us the product, quantity and destination country. We will reply with pricing and timelines.</p>
+            <h3>{SITE.contact.heading}</h3>
+            <p>{SITE.contact.text}</p>
             <dl>
               <div><span className="ci" aria-hidden="true">{ICONS.mail}</span><span className="cb"><dt>Email</dt><dd><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd></span></div>
               <div className="contact__phones"><span className="ci" aria-hidden="true">{ICONS.phone}</span><span className="cb"><dt>Direct line</dt><dd className="contact__direct"><a className="cd cd--call" href={`tel:${CONTACT.phone.replace(/[^+\d]/g, '')}`}>Call {CONTACT.phone}</a><a className="cd cd--wa" href={`https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent('Hello Avenqro, I would like a quote.')}`} target="_blank" rel="noreferrer">WhatsApp</a></dd><dt className="contact__more">Team contact numbers</dt>{TEAM.map((t) => <dd key={t.name}><a href={`tel:${t.phone.replace(/[^+\d]/g, '')}`}>{t.phone}</a><em>{t.name} · {t.role}</em></dd>)}</span></div>

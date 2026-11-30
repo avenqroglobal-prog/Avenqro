@@ -5,7 +5,7 @@ import { API, DEFAULTS, initialsOf } from '../remote.js'
 import { youtubeId } from '../data.js'
 
 const SPEC_LABELS = ['Origin', 'Grading', 'Packing', 'Shipping']
-const TABS = [['products', 'Products'], ['markets', 'Countries'], ['gallery', 'Gallery'], ['team', 'Team'], ['contact', 'Contact info'], ['brand', 'Logo'], ['enquiries', 'Enquiries']]
+const TABS = [['site', 'Page content'], ['products', 'Products'], ['markets', 'Countries'], ['gallery', 'Gallery'], ['team', 'Team'], ['contact', 'Contact info'], ['brand', 'Logo'], ['enquiries', 'Enquiries']]
 
 async function call(path, { method = 'GET', body, form } = {}) {
   const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null
@@ -157,8 +157,8 @@ function useBlock(key, remote, fallback) {
   const dirty = JSON.stringify(items) !== orig
   const save = async (value = items) => {
     setSaving(true); setMsg('')
-    try { await call('content.php', { method: 'POST', body: { key, value } }); setOrig(JSON.stringify(items)); setMsg('Saved. The website now shows this.') }
-    catch (e) { setMsg(e.message) } finally { setSaving(false) }
+    try { await call('content.php', { method: 'POST', body: { key, value } }); setOrig(JSON.stringify(items)); setMsg('Saved. The website now shows this.'); return true }
+    catch (e) { setMsg(e.message); return false } finally { setSaving(false) }
   }
   useEffect(() => { if (msg.startsWith('Saved') && dirty) setMsg('') }, [dirty, msg])
   return { items, setItems, dirty, saving, msg, save }
@@ -379,6 +379,99 @@ function Contact({ remote }) {
   )
 }
 
+/* ---------- whole-page content ---------- */
+const getP = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o)
+const setP = (o, p, v) => {
+  const ks = p.split('.'); const root = Array.isArray(o) ? [...o] : { ...o }; let cur = root
+  ks.forEach((k, n) => {
+    if (n === ks.length - 1) { cur[k] = v; return }
+    const nx = cur[k]; cur[k] = Array.isArray(nx) ? [...nx] : nx && typeof nx === 'object' ? { ...nx } : /^\d+$/.test(ks[n + 1]) ? [] : {}
+    cur = cur[k]
+  })
+  return root
+}
+const T = (path, label, type = 'text', hint) => ({ path, label, type, hint })
+const MARK = 'Tip: wrap words in [[double square brackets]] to show them in gold.'
+const SECTIONS = [
+  { id: 'top', title: 'Top bar & footer', fields: [T('topTag', 'Tagline in the top bar'), T('footer.about', 'Footer description', 'area'), T('footer.credit', 'Footer credit line')] },
+  { id: 'hero', title: 'Home banner (slides)', fields: [], lists: [{
+    path: 'hero.slides', label: 'Slide', add: '+ Add slide', title: 'title',
+    blank: { kicker: '', title: 'New slide', text: '', image: '', tone: '#F4C453', cta: ['Learn more', '#products'] },
+    fields: [T('kicker', 'Small line above the title'), T('title', 'Big title'), T('text', 'Description', 'area'), T('image', 'Background photo', 'photo'), T('tone', 'Title colour', 'color'), T('cta.0', 'Button text'), T('cta.1', 'Button link', 'text', 'e.g. #contact, #products or a full https:// link'), T('cta2.0', 'Second button text (optional)'), T('cta2.1', 'Second button link'), T('chips', 'Product chips (comma separated, first slide only)', 'csv'), T('reach', 'Shipping-to line (first slide only)')],
+  }, { path: 'hero.facts', label: 'Key fact (strip under the banner)', add: '+ Add fact', title: 'label', blank: { label: '', value: '' }, fields: [T('label', 'Heading'), T('value', 'Text', 'area')] }] },
+  { id: 'ticker', title: 'Scrolling strip', fields: [], lists: [{ path: 'ticker', label: 'Item', add: '+ Add item', simple: true }] },
+  { id: 'about', title: 'About us', fields: [T('about.label', 'Section label'), T('about.title', 'Heading', 'text', MARK), T('about.image', 'Photo', 'photo'), T('about.lead', 'Main paragraph', 'area', 'Tip: wrap words in {{double curly brackets}} to highlight them.'), T('about.body', 'Second paragraph', 'area'), T('about.link', 'Link text')], lists: [{ path: 'about.rows', label: 'Fact row', add: '+ Add row', title: 'label', blank: { label: '', value: '' }, fields: [T('label', 'Label'), T('value', 'Value')] }] },
+  { id: 'services', title: 'What we do', fields: [T('services.label', 'Section label'), T('services.title', 'Heading', 'text', MARK), T('services.bg', 'Background photo', 'photo')], lists: [{ path: 'services.items', label: 'Service', add: '+ Add service', title: 'title', blank: { title: '', text: '' }, fields: [T('title', 'Title'), T('text', 'Text', 'area')] }] },
+  { id: 'products', title: 'Products heading', fields: [T('products.label', 'Section label'), T('products.title', 'Heading', 'text', MARK), T('products.cta', 'Quote button text')] },
+  { id: 'why', title: 'Why Avenqro', fields: [T('why.label', 'Section label'), T('why.title', 'Heading', 'text', MARK)], lists: [{ path: 'why.items', label: 'Point', add: '+ Add point', title: 'title', blank: { title: '', text: '' }, fields: [T('title', 'Title'), T('text', 'Text', 'area')] }] },
+  { id: 'markets', title: 'Export markets heading', fields: [T('markets.label', 'Section label'), T('markets.title', 'Heading', 'text', MARK)] },
+  { id: 'process', title: 'How we work', fields: [T('process.label', 'Section label'), T('process.title', 'Heading', 'text', MARK), T('process.docsTitle', 'Documents box title'), T('process.docsText', 'Documents box text', 'area')], lists: [{ path: 'process.steps', label: 'Step', add: '+ Add step', title: 'title', blank: { title: '', text: '' }, fields: [T('title', 'Title'), T('text', 'Text', 'area')] }, { path: 'process.docs', label: 'Document', add: '+ Add document', simple: true }] },
+  { id: 'gallery', title: 'Gallery & team headings', fields: [T('gallery.label', 'Gallery label'), T('gallery.title', 'Gallery heading', 'text', MARK), T('gallery.hint', 'Gallery hint line'), T('team.label', 'Team label'), T('team.title', 'Team heading', 'text', MARK)] },
+  { id: 'testimonials', title: 'Client feedback (hidden while empty)', fields: [T('testimonials.label', 'Section label'), T('testimonials.title', 'Heading')], lists: [{ path: 'testimonials.items', label: 'Testimonial', add: '+ Add testimonial', title: 'name', blank: { name: '', role: '', text: '' }, fields: [T('name', 'Name'), T('role', 'Company / role'), T('text', 'What they said', 'area')] }] },
+  { id: 'certs', title: 'Certificates (hidden while empty)', fields: [T('certs.label', 'Section label'), T('certs.title', 'Heading')], lists: [{ path: 'certs.items', label: 'Certificate', add: '+ Add certificate', title: 'name', blank: { name: '', text: '', image: '' }, fields: [T('name', 'Name'), T('text', 'Details', 'area'), T('image', 'Photo / badge', 'photo')] }] },
+  { id: 'cta', title: 'Free-quote banner', fields: [T('cta.eyebrow', 'Small label'), T('cta.title', 'Heading', 'text', MARK), T('cta.text', 'Text', 'area'), T('cta.button', 'Main button text'), T('cta.link', 'Second link text')] },
+  { id: 'contact', title: 'Contact section text', fields: [T('contact.label', 'Section label'), T('contact.title', 'Heading', 'text', MARK), T('contact.heading', 'Left box heading'), T('contact.text', 'Left box text', 'area')] },
+]
+function Inp({ f, value, onChange }) {
+  const v = f.type === 'csv' ? (Array.isArray(value) ? value.join(', ') : '') : (value ?? '')
+  if (f.type === 'photo') return <PhotoField value={v} onChange={onChange} label={f.label} />
+  return (
+    <Field label={f.label} hint={f.hint}>
+      {f.type === 'area' ? <textarea rows="3" value={v} onChange={(e) => onChange(e.target.value)} />
+        : f.type === 'color' ? <span className="colorrow"><input type="color" value={/^#[0-9a-f]{6}$/i.test(v) ? v : '#F4C453'} onChange={(e) => onChange(e.target.value)} /><input value={v} onChange={(e) => onChange(e.target.value)} /></span>
+        : <input value={v} onChange={(e) => onChange(f.type === 'csv' ? e.target.value.split(',').map((x) => x.trimStart()) : e.target.value)} />}
+    </Field>
+  )
+}
+function PageContent({ remote }) {
+  const init = () => { const base = JSON.parse(JSON.stringify(DEFAULTS.site)); const merge = (t, s) => { Object.keys(t).forEach((k) => { if (s?.[k] === undefined) return; if (Array.isArray(t[k])) { if (Array.isArray(s[k])) t[k] = s[k] } else if (t[k] && typeof t[k] === 'object') merge(t[k], s[k]); else if (typeof s[k] === typeof t[k]) t[k] = s[k] }) }; if (remote) merge(base, remote); return base }
+  const b = useBlock('site', undefined, undefined)
+  const [data, setData] = useState(init)
+  const [orig, setOrig] = useState(() => JSON.stringify(init()))
+  const dirty = JSON.stringify(data) !== orig
+  const put = (p, v) => setData((d) => setP(d, p, v))
+  const save = async () => {
+    const clean = JSON.parse(JSON.stringify(data, (k, v) => (k === 'csv' ? v : v)))
+    const strip = (o) => { if (Array.isArray(o)) return o.map(strip); if (o && typeof o === 'object') { const r = {}; Object.keys(o).forEach((k) => { r[k] = strip(o[k]) }); return r } return typeof o === 'string' ? o.trim() : o }
+    const value = strip(clean)
+    const fix = (arr) => arr
+    value.hero.slides = value.hero.slides.map((s) => ({ ...s, chips: (s.chips || []).filter(Boolean) })).map((s) => { if (!s.chips.length) delete s.chips; if (s.cta2 && !s.cta2[0]) delete s.cta2; if (s.cta && !s.cta[0]) delete s.cta; return s })
+    value.ticker = fix(value.ticker).filter(Boolean); value.process.docs = value.process.docs.filter(Boolean)
+    if (await b.save(value)) setOrig(JSON.stringify(data))
+  }
+  return (
+    <section>
+      <p className="lead">Every piece of text and the big photos on the home page are here. Open a section, change it, then press Save. Products, countries, gallery, team, logo and contact details have their own tabs.</p>
+      {SECTIONS.map((sec) => (
+        <details className="card sec" key={sec.id}>
+          <summary><strong>{sec.title}</strong></summary>
+          <div className="sec__body">
+            <div className="grid2">{sec.fields.map((f) => <Inp key={f.path} f={f} value={getP(data, f.path)} onChange={(v) => put(f.path, v)} />)}</div>
+            {(sec.lists || []).map((L) => {
+              const list = getP(data, L.path) || []
+              return (
+                <div className="sublist" key={L.path}>
+                  {list.map((it, i) => (
+                    <article className="card card--inner" key={i}>
+                      <header><strong>{L.label} {i + 1}{!L.simple && it[L.title] ? ` · ${String(it[L.title]).slice(0, 40)}` : ''}</strong>
+                        <RowTools i={i} n={list.length} onMove={(d) => put(L.path, move(list, i, d))} onDelete={() => put(L.path, list.filter((_, k) => k !== i))} /></header>
+                      {L.simple
+                        ? <Field label="Text"><input value={it} onChange={(e) => put(L.path, list.map((x, k) => (k === i ? e.target.value : x)))} /></Field>
+                        : <div className="grid2">{L.fields.map((f) => <Inp key={f.path} f={f} value={getP(it, f.path)} onChange={(v) => put(`${L.path}.${i}.${f.path}`, v)} />)}</div>}
+                    </article>
+                  ))}
+                  <button type="button" className="ab ab--gold add" onClick={() => put(L.path, [...list, L.simple ? '' : JSON.parse(JSON.stringify(L.blank))])}>{L.add}</button>
+                </div>
+              )
+            })}
+          </div>
+        </details>
+      ))}
+      <SaveBar dirty={dirty} saving={b.saving} msg={b.msg} onSave={save} />
+    </section>
+  )
+}
+
 function Enquiries() {
   const [rows, setRows] = useState(null)
   const [err, setErr] = useState('')
@@ -471,6 +564,7 @@ export default function Admin() {
       </header>
       <nav className="admin__tabs" aria-label="Sections">{TABS.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</nav>
       <main className="admin__main" key={tab}>
+        {tab === 'site' && <PageContent remote={remote.site} />}
         {tab === 'products' && <Products remote={remote.products} />}
         {tab === 'markets' && <Markets remote={remote.markets} />}
         {tab === 'gallery' && <Gallery remote={remote.gallery} />}

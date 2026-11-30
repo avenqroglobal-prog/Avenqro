@@ -1,5 +1,5 @@
 import Logo from './Logo.jsx'
-import { BRAND, CONTACT, NAV, PRODUCTS, slug } from '../data.js'
+import { BRAND, CONTACT, NAV, PRODUCTS, SITE, slug } from '../data.js'
 import { InstagramIcon, FacebookIcon, LinkedInIcon } from './Icons.jsx'
 
 export default function Footer() {
@@ -8,7 +8,7 @@ export default function Footer() {
       <div className="container footer__top">
         <div className="footer__brand">
           <Logo light />
-          <p>Exporters of fresh produce and spices from India to the UAE, Qatar, UK, Europe, Australia, USA, Sri Lanka and Africa.</p>
+          <p>{SITE.footer.about}</p>
         </div>
         <div className="footer__col">
           <h4>Pages</h4>
@@ -34,7 +34,7 @@ export default function Footer() {
       <div className="footer__bottom">
         <div className="container footer__bar">
           <span>© {new Date().getFullYear()} {BRAND.full}. All rights reserved.</span>
-          <span>Developed by @kittus.dev</span>
+          <span>{SITE.footer.credit}</span>
         </div>
       </div>
     </footer>

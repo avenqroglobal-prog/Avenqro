@@ -59,3 +59,8 @@
 .padd{width:132px;height:100px;border:2px dashed #B8C2D0;border-radius:12px;background:#fff;color:var(--navy);font:inherit;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 .padd span{font-size:26px;line-height:1;color:var(--gold)}.padd small{font-weight:400;color:var(--muted);font-size:11px}
 .photos.dz{margin:0}
+
+.sec{padding:0}.sec>summary{cursor:pointer;padding:16px 18px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.sec>summary::after{content:"+";font-size:22px;color:var(--gold,#d9a02b)}.sec[open]>summary::after{content:"–"}
+.sec__body{padding:0 18px 18px;display:grid;gap:14px}.sublist{display:grid;gap:12px}
+.card--inner{background:rgba(255,255,255,.03)}.colorrow{display:flex;gap:8px;align-items:center}.colorrow input[type=color]{width:44px;height:38px;padding:2px;flex:none}

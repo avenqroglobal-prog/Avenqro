@@ -1,15 +1,6 @@
 import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
-import { PHOTOS, KEY_FACTS } from '../data.js'
+import { SITE } from '../data.js'
 
-const SLIDES = [
-  { kicker: 'Welcome to', title: 'Avenqro Global Exports & Imports', text: 'Fresh produce and spices from India to the Gulf, Europe, USA, Australia, Sri Lanka and Africa.', image: PHOTOS.hero, cta: ['Contact us', '#contact'], cta2: ['Our products', '#products'], chips: ['Onions', 'Chillies', 'Rice', 'Turmeric', 'Coconut', 'Bananas'], reach: 'UAE · Qatar · UK · Europe · USA · Australia · Sri Lanka · Africa', brand: true },
-  { kicker: 'Direct from Nashik', title: 'Onions', tone: '#E07AD0', text: 'Firm, well-cured onions graded by size and packed for long sea voyages.', image: PHOTOS.onions, cta: ['View onions', '#products'] },
-  { kicker: 'Direct from Guntur & Khammam', title: 'Green & red chilli', tone: '#FF5A4F', words: ['#3FE077', '#fff', '#FF5A4F', '#FF5A4F'], text: 'Fresh green and dried red chillies, packed to hold colour, heat and quality.', image: PHOTOS.red, cta: ['View chillies', '#products'] },
-  { kicker: 'Telangana & Andhra Pradesh', title: 'Rice', tone: '#F4C453', text: 'Quality rice, milled and sorted to specification, in retail and bulk packing.', image: PHOTOS.rice, cta: ['View rice', '#products'] },
-  { kicker: 'Nizamabad, Maharashtra & Karnataka', title: 'Turmeric', tone: '#F5A524', text: 'Turmeric with rich colour and aroma, cleaned, sorted and packed dry.', image: PHOTOS.turmeric, cta: ['View turmeric', '#products'] },
-  { kicker: 'Andhra Pradesh, Kerala & Tamil Nadu', title: 'Tender coconut', tone: '#5FD8C4', text: 'Fresh tender coconuts, harvested young and packed to arrive full of water.', image: PHOTOS.coconut, cta: ['View coconuts', '#products'] },
-  { kicker: 'Andhra Pradesh & Kerala', title: 'Bananas', tone: '#F7D84A', text: 'Fresh bananas, harvested at the right stage and packed to ripen on arrival.', image: PHOTOS.banana, cta: ['View bananas', '#products'] },
-]
 const DELAY = 3000
 const ico = (d) => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">{d}</svg>
 const FACT_ICONS = [
@@ -19,6 +10,8 @@ const FACT_ICONS = [
 ]
 
 export default function Hero() {
+  const SLIDES = SITE.hero.slides
+  const KEY_FACTS = SITE.hero.facts
   const [i, setI] = useState(0)
   const [paused, setPaused] = useState(false)
   const [intro, setIntro] = useState(true) // first-load entrance plays once, on the first slide
@@ -71,7 +64,7 @@ export default function Hero() {
         onTouchCancel={() => { touch.current = null; setPaused(false) }}
       >
         {SLIDES.map((s, n) => (
-          <div className={`slide ${s.brand ? 'slide--brand' : ''} ${n === i ? 'is-active' : ''} ${intro && n === 0 ? 'is-intro' : ''}`} key={s.title} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
+          <div className={`slide ${s.brand ? 'slide--brand' : ''} ${n === i ? 'is-active' : ''} ${intro && n === 0 ? 'is-intro' : ''}`} key={s.title + n} aria-hidden={n !== i} role="group" aria-roledescription="slide" aria-label={`${n + 1} of ${SLIDES.length}`}>
             <div className="slide__bg" style={{ backgroundImage: `url(${s.image})` }} />
             <div className="slide__shade" />
             <div className="container slide__content" style={s.tone ? { '--tone': s.tone } : undefined}>
@@ -83,9 +76,9 @@ export default function Hero() {
               </h1>
               <p className="slide__text">{s.text}</p>
               <div className="slide__actions">
-                {s.brand
-                  ? <a href={s.cta[1]} className="btn btn--gold btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta[0]}</a>
-                  : <a href={s.cta[1]} className="btn btn--outline btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta[0]}</a>}
+                {!s.cta ? null : s.brand
+                  ? <a href={(s.cta || [])[1] || '#contact'} className="btn btn--gold btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta[0]}</a>
+                  : <a href={(s.cta || [])[1] || '#products'} className="btn btn--outline btn--lg" tabIndex={n === i ? 0 : -1}>{(s.cta || [])[0] || 'Learn more'}</a>}
                 {s.cta2 && <a href={s.cta2[1]} className="btn btn--outline btn--lg" tabIndex={n === i ? 0 : -1}>{s.cta2[0]}</a>}
               </div>
               {s.chips && (
@@ -101,7 +94,7 @@ export default function Hero() {
         <button type="button" className="arrow arrow--next" aria-label="Next slide" onClick={() => go(i + 1)}>›</button>
         <div className="dots" role="tablist" aria-label="Choose slide">
           {SLIDES.map((s, n) => (
-            <button type="button" key={s.title} role="tab" aria-selected={n === i} aria-label={`Go to slide ${n + 1}`} className={`dot ${n === i ? 'is-active' : ''}`} onClick={() => go(n)}>
+            <button type="button" key={s.title + n} role="tab" aria-selected={n === i} aria-label={`Go to slide ${n + 1}`} className={`dot ${n === i ? 'is-active' : ''}`} onClick={() => go(n)}>
               {n === i && !paused && <i style={{ animationDuration: `${wait}ms` }} key={i} />}
             </button>
           ))}
@@ -111,7 +104,7 @@ export default function Hero() {
         <div className={`container facts ${seen ? 'is-seen' : ''}`} ref={factsRef}>
           {KEY_FACTS.map((f, n) => (
             <div className="fact" key={f.label} style={{ '--n': n }}>
-              <span className="fact__icon" aria-hidden="true">{FACT_ICONS[n]}</span>
+              <span className="fact__icon" aria-hidden="true">{FACT_ICONS[n] || FACT_ICONS[0]}</span>
               <span className="fact__body">
                 <span className="fact__label">{f.label}</span>
                 <span className="fact__value">{f.value}</span>

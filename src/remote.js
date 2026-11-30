@@ -1,6 +1,6 @@
 // Loads content edited in the admin panel and applies it on top of the defaults in data.js.
 // If the API is unreachable or empty, the site simply keeps showing the defaults.
-import { PRODUCTS, MARKETS, TEAM, GALLERY, CONTACT, BRAND, MENU, FORM_PRODUCTS, slug } from './data.js'
+import { PRODUCTS, MARKETS, TEAM, GALLERY, CONTACT, BRAND, MENU, SITE, FORM_PRODUCTS, slug } from './data.js'
 
 export const API = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')
 
@@ -8,6 +8,7 @@ export const API = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')
 export const DEFAULTS = JSON.parse(JSON.stringify({
   products: PRODUCTS, markets: MARKETS, team: TEAM, gallery: GALLERY,
   brand: { logo: '', logoShowText: true },
+  site: SITE,
   contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram, facebook: BRAND.facebookUrl, linkedin: BRAND.linkedinUrl },
 }))
 
@@ -15,6 +16,24 @@ export const initialsOf = (name = '') => name.trim().split(/\s+/).slice(0, 2).ma
 const str = (v) => (typeof v === 'string' ? v : '')
 
 function replace(target, list) { target.splice(0, target.length, ...list) }
+
+// Copies edited text/lists from the admin onto SITE. Only keys that exist in SITE are accepted, and only plain strings/lists.
+function cleanVal(v) {
+  if (typeof v === 'string') return v
+  if (typeof v === 'boolean') return v
+  if (Array.isArray(v)) return v.map(cleanVal).filter((x) => x !== undefined)
+  if (v && typeof v === 'object') { const o = {}; Object.keys(v).forEach((k) => { const c = cleanVal(v[k]); if (c !== undefined) o[k] = c }); return o }
+  return undefined
+}
+function mergeSite(target, src) {
+  Object.keys(target).forEach((k) => {
+    const t = target[k], s = src[k]
+    if (s === undefined) return
+    if (typeof t === 'string') { if (typeof s === 'string') target[k] = s }
+    else if (Array.isArray(t)) { if (Array.isArray(s) && (s.length || !t.length)) replace(t, cleanVal(s)) }
+    else if (t && typeof t === 'object' && s && typeof s === 'object' && !Array.isArray(s)) mergeSite(t, s)
+  })
+}
 
 export function applyContent(data) {
   if (!data || typeof data !== 'object') return
@@ -41,6 +60,7 @@ export function applyContent(data) {
       type: g.type === 'video' ? 'video' : 'image', src: str(g.src), alt: str(g.alt) || 'Avenqro', tag: str(g.tag), c: str(g.c) || '#E3B65C', cls: str(g.cls),
     })))
   }
+  if (data.site && typeof data.site === 'object') mergeSite(SITE, data.site)
   const br = data.brand
   if (br && typeof br === 'object') {
     BRAND.logo = str(br.logo).trim()
