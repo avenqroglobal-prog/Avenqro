@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { onAuthStateChanged, signInWithPopup, signInWithRedirect, signOut } from 'firebase/auth'
 import { auth, provider, firebaseReady } from '../firebase.js'
 import { API, DEFAULTS, initialsOf } from '../remote.js'
+import { youtubeId } from '../data.js'
 
 const SPEC_LABELS = ['Origin', 'Grading', 'Packing', 'Shipping']
-const TABS = [['products', 'Products'], ['markets', 'Countries'], ['team', 'Team'], ['contact', 'Contact info'], ['enquiries', 'Enquiries']]
+const TABS = [['products', 'Products'], ['markets', 'Countries'], ['gallery', 'Gallery'], ['team', 'Team'], ['contact', 'Contact info'], ['enquiries', 'Enquiries']]
 
 async function call(path, { method = 'GET', body, form } = {}) {
   const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null
@@ -162,6 +163,60 @@ function Markets({ remote }) {
   )
 }
 
+
+function Gallery({ remote }) {
+  const b = useBlock('gallery', remote, DEFAULTS.gallery)
+  const [busy, setBusy] = useState(-1)
+  const [err, setErr] = useState('')
+  const refs = useRef({})
+  const set = (i, patch) => b.setItems(b.items.map((g, k) => (k === i ? { ...g, ...patch } : g)))
+  const pick = async (i, e) => {
+    const file = e.target.files?.[0]; e.target.value = ''
+    if (!file) return
+    const isVideo = file.type.startsWith('video/')
+    setBusy(i); setErr('')
+    try {
+      const blob = isVideo ? file : await shrink(file)
+      const fd = new FormData(); fd.append('file', blob, isVideo ? file.name : 'photo.jpg')
+      const r = await call('upload.php', { method: 'POST', form: fd })
+      set(i, { src: r.url, type: isVideo ? 'video' : 'image' })
+    } catch (x) { setErr(x.message) } finally { setBusy(-1) }
+  }
+  const valid = b.items.every((g) => g.src.trim())
+  const add = (type) => b.setItems([...b.items, { type, src: '', alt: '', tag: '', c: '#E3B65C', cls: '' }])
+  return (
+    <section>
+      <p className="lead">Photos and videos shown in the Gallery. Upload a photo, an MP4/WebM video (up to about 100 MB), or paste a YouTube link for a video.</p>
+      {err && <p className="err">{err}</p>}
+      {b.items.map((g, i) => {
+        const yt = g.type === 'video' ? youtubeId(g.src) : ''
+        return (
+          <article className="card" key={i}>
+            <header><strong>{g.type === 'video' ? '▶ Video' : '🖼 Photo'}: {g.alt || 'Untitled'}</strong><RowTools i={i} n={b.items.length} onMove={(d) => b.setItems(move(b.items, i, d))} onDelete={() => window.confirm('Remove this from the gallery?') && b.setItems(b.items.filter((_, k) => k !== i))} /></header>
+            <div className="photo__row">
+              <div className="photo__thumb">
+                {!g.src ? <em>Nothing yet</em> : g.type === 'video' && !yt ? <video src={g.src + '#t=0.1'} muted preload="metadata" /> : <img src={yt ? `https://img.youtube.com/vi/${yt}/hqdefault.jpg` : g.src} alt="" />}
+              </div>
+              <div className="photo__ctl">
+                <input ref={(el) => (refs.current[i] = el)} type="file" accept={g.type === 'video' ? 'video/mp4,video/webm' : 'image/jpeg,image/png,image/webp'} hidden onChange={(e) => pick(i, e)} />
+                <button type="button" className="ab ab--gold" disabled={busy === i} onClick={() => refs.current[i].click()}>{busy === i ? (g.type === 'video' ? 'Uploading video… please wait' : 'Uploading…') : g.src ? 'Replace file' : g.type === 'video' ? 'Upload video' : 'Upload photo'}</button>
+                <select className="ab ab--ghost" value={g.type} onChange={(e) => set(i, { type: e.target.value })} aria-label="Type"><option value="image">Photo</option><option value="video">Video</option></select>
+                <input className="photo__url" placeholder={g.type === 'video' ? 'or paste a YouTube link' : 'or paste an image link'} value={g.src} onChange={(e) => set(i, { src: e.target.value })} />
+              </div>
+            </div>
+            <div className="grid2" style={{ marginTop: 14 }}>
+              <Field label="Title"><input value={g.alt} onChange={(e) => set(i, { alt: e.target.value })} /></Field>
+              <Field label="Small label (e.g. Shipping)"><input value={g.tag} onChange={(e) => set(i, { tag: e.target.value })} /></Field>
+            </div>
+          </article>
+        )
+      })}
+      <div className="addrow"><button type="button" className="ab ab--gold add" onClick={() => add('image')}>+ Add photo</button> <button type="button" className="ab ab--gold add" onClick={() => add('video')}>+ Add video</button></div>
+      <SaveBar dirty={b.dirty && valid} saving={b.saving} msg={!valid ? 'Every item needs a photo or video' : b.msg} onSave={() => b.save(b.items.map((g) => ({ type: g.type, src: g.src.trim(), alt: g.alt.trim(), tag: g.tag.trim(), c: g.c, cls: g.cls || '' })))} />
+    </section>
+  )
+}
+
 function Team({ remote }) {
   const b = useBlock('team', remote?.map((p) => ({ name: p.name, role: p.role, phone: p.phone || '', image: p.image || '' })), DEFAULTS.team.map((p) => ({ name: p.name, role: p.role, phone: p.phone || '', image: p.image || '' })))
   const set = (i, patch) => b.setItems(b.items.map((p, k) => (k === i ? { ...p, ...patch } : p)))
@@ -299,6 +354,7 @@ export default function Admin() {
       <main className="admin__main" key={tab}>
         {tab === 'products' && <Products remote={remote.products} />}
         {tab === 'markets' && <Markets remote={remote.markets} />}
+        {tab === 'gallery' && <Gallery remote={remote.gallery} />}
         {tab === 'team' && <Team remote={remote.team} />}
         {tab === 'contact' && <Contact remote={remote.contact} />}
         {tab === 'enquiries' && <Enquiries />}

@@ -3,7 +3,7 @@
 // POST -> admin only: {key, value} saves one block.
 require __DIR__ . '/_lib.php';
 cors();
-const KEYS = ['products', 'markets', 'team', 'contact'];
+const KEYS = ['products', 'markets', 'team', 'contact', 'gallery'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $out = [];

@@ -155,3 +155,18 @@ export const TESTIMONIALS = []
 // Add real memberships/certificates here and a Certifications section appears automatically.
 // Example: { name: 'FSSAI' }  (add `image: '/images/fssai.png'` to show a logo)
 export const CERTIFICATIONS = []
+
+export const GALLERY = [
+  { type: 'image', src: PHOTOS.onions, alt: 'Onions', tag: 'Nashik', c: '#9B2A8A', cls: 'g-hero' },
+  { type: 'image', src: PHOTOS.green, alt: 'Green chilli', tag: 'Guntur', c: '#2EAA55' },
+  { type: 'image', src: PHOTOS.red, alt: 'Red chilli', tag: 'Guntur & Khammam', c: '#D8232A' },
+  { type: 'image', src: PHOTOS.rice, alt: 'Rice', tag: 'Telangana & AP', c: '#D9A02B', cls: 'g-wide' },
+  { type: 'image', src: PHOTOS.turmeric, alt: 'Turmeric', tag: 'Nizamabad', c: '#F5A524' },
+  { type: 'image', src: PHOTOS.coconut, alt: 'Tender coconut', tag: 'AP, Kerala & TN', c: '#14907F' },
+  { type: 'image', src: PHOTOS.banana, alt: 'Bananas', tag: 'AP & Kerala', c: '#E8C21A', cls: 'g-wide' },
+  { type: 'image', src: PHOTOS.port, alt: 'Container port', tag: 'Shipping', c: '#E3B65C', cls: 'g-wide' },
+  { type: 'image', src: PHOTOS.hero, alt: 'Crop fields', tag: 'At source', c: '#E3B65C', cls: 'g-wide' },
+]
+
+// YouTube links can be pasted in the admin instead of uploading a video file.
+export const youtubeId = (u = '') => (u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([\w-]{11})/) || [])[1] || ''

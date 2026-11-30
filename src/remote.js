@@ -1,12 +1,12 @@
 // Loads content edited in the admin panel and applies it on top of the defaults in data.js.
 // If the API is unreachable or empty, the site simply keeps showing the defaults.
-import { PRODUCTS, MARKETS, TEAM, CONTACT, BRAND, MENU, FORM_PRODUCTS, slug } from './data.js'
+import { PRODUCTS, MARKETS, TEAM, GALLERY, CONTACT, BRAND, MENU, FORM_PRODUCTS, slug } from './data.js'
 
 export const API = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')
 
 // Pristine copy of the built-in content, taken before anything is overridden (the admin starts from this).
 export const DEFAULTS = JSON.parse(JSON.stringify({
-  products: PRODUCTS, markets: MARKETS, team: TEAM,
+  products: PRODUCTS, markets: MARKETS, team: TEAM, gallery: GALLERY,
   contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram },
 }))
 
@@ -32,6 +32,11 @@ export function applyContent(data) {
   if (Array.isArray(data.team) && data.team.length) {
     replace(TEAM, data.team.filter((p) => p && str(p.name)).map((p) => ({
       name: str(p.name), role: str(p.role), phone: str(p.phone), image: str(p.image) || null, initials: initialsOf(p.name),
+    })))
+  }
+  if (Array.isArray(data.gallery) && data.gallery.length) {
+    replace(GALLERY, data.gallery.filter((g) => g && str(g.src)).map((g) => ({
+      type: g.type === 'video' ? 'video' : 'image', src: str(g.src), alt: str(g.alt) || 'Avenqro', tag: str(g.tag), c: str(g.c) || '#E3B65C', cls: str(g.cls),
     })))
   }
   const c = data.contact
