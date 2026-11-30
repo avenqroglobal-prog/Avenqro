@@ -12,7 +12,14 @@ export function useReveal() {
         if (e.isIntersecting) {
           e.target.classList.add('is-in'); io.unobserve(e.target)
           // the photo is clip-masked until revealed, so it can never report itself as visible: open it with its card
-          e.target.querySelectorAll('.product__img').forEach((img) => img.classList.add('is-in'))
+          // wait until the photo has actually loaded, so the wipe never shows an empty grey box (uploaded photos are bigger than the stock ones)
+          e.target.querySelectorAll('.product__img').forEach((img) => {
+            const open = () => img.classList.add('is-in')
+            if (img.complete && img.naturalWidth > 0) { open(); return }
+            img.loading = 'eager'
+            const wait = new Promise((r) => setTimeout(r, 3000))
+            Promise.race([img.decode ? img.decode() : new Promise((r) => { img.onload = r }), wait]).then(open, open)
+          })
         }
       })
     }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' })

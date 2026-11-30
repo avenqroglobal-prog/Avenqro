@@ -22,7 +22,7 @@ function Media({ product }) {
   const go = (d) => setI((v) => (v + d + n) % n)
   return (
     <div className="product__media" onTouchStart={(e) => { x0.current = e.touches[0].clientX }} onTouchEnd={(e) => { if (n > 1 && x0.current !== null) { const dx = e.changedTouches[0].clientX - x0.current; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1) } x0.current = null }}>
-      <img className="product__img" key={i} src={list[i % (n || 1)] || product.image} alt={`${product.name}${n > 1 ? `, photo ${i + 1} of ${n}` : ''}`} loading="lazy" />
+      <img className="product__img" key={i} src={list[i % (n || 1)] || product.image} alt={`${product.name}${n > 1 ? `, photo ${i + 1} of ${n}` : ''}`} loading="lazy" decoding="async" />
       {n > 1 && <img src={list[(i + 1) % n]} alt="" aria-hidden="true" width="1" height="1" style={{ position: 'absolute', opacity: 0, pointerEvents: 'none' }} />}
       <span className="product__tag"><i aria-hidden="true" />{product.specs[0][1]}</span>
       {n > 1 && (
