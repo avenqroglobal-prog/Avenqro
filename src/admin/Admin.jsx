@@ -403,7 +403,7 @@ const SECTIONS = [
     blank: { kicker: '', title: 'New slide', text: '', image: '', tone: '#F4C453', cta: ['Learn more', '#products'] },
     fields: [T('kicker', 'Small line above the title'), T('title', 'Big title'), T('text', 'Description', 'area'), T('image', 'Background photo', 'photo'), T('tone', 'Title colour', 'color'), T('cta.0', 'Button text'), T('cta.1', 'Button link', 'text', 'e.g. #contact, #products or a full https:// link'), T('cta2.0', 'Second button text (optional)'), T('cta2.1', 'Second button link'), T('chips', 'Product chips (comma separated, first slide only)', 'csv'), T('reach', 'Shipping-to line (first slide only)')],
   }, { path: 'hero.facts', label: 'Key fact (strip under the banner)', add: '+ Add fact', title: 'label', blank: { label: '', value: '' }, fields: [T('label', 'Heading'), T('value', 'Text', 'area')] }] },
-  { id: 'ticker', title: 'Scrolling strip', fields: [], lists: [{ path: 'ticker', label: 'Item', add: '+ Add item', simple: true }] },
+  { id: 'ticker', title: 'Scrolling strip', fields: [], lists: [{ path: 'ticker', label: 'Scrolling text', add: '+ Add item', simple: true }] },
   { id: 'about', title: 'About us', fields: [T('about.label', 'Section label'), T('about.title', 'Heading', 'text', MARK), T('about.image', 'Photo', 'photo'), T('about.lead', 'Main paragraph', 'area', 'Tip: wrap words in {{double curly brackets}} to highlight them.'), T('about.body', 'Second paragraph', 'area'), T('about.link', 'Link text')], lists: [{ path: 'about.rows', label: 'Fact row', add: '+ Add row', title: 'label', blank: { label: '', value: '' }, fields: [T('label', 'Label'), T('value', 'Value')] }] },
   { id: 'services', title: 'What we do', fields: [T('services.label', 'Section label'), T('services.title', 'Heading', 'text', MARK), T('services.bg', 'Background photo', 'photo')], lists: [{ path: 'services.items', label: 'Service', add: '+ Add service', title: 'title', blank: { title: '', text: '' }, fields: [T('title', 'Title'), T('text', 'Text', 'area')] }] },
   { id: 'products', title: 'Products heading', fields: [T('products.label', 'Section label'), T('products.title', 'Heading', 'text', MARK), T('products.cta', 'Quote button text')] },
@@ -457,7 +457,7 @@ function PageContent({ remote }) {
                 <div className="sublist" key={L.path}>
                   {list.map((it, i) => (
                     <article className="card card--inner" key={i}>
-                      <header><strong>{L.label} {i + 1}{!L.simple && it[L.title] ? ` · ${String(it[L.title]).slice(0, 40)}` : ''}</strong>
+                      <header><strong>{L.label} {i + 1}{(L.simple ? it : it[L.title]) ? ` · ${String(L.simple ? it : it[L.title]).slice(0, 40)}` : ''}</strong>
                         <RowTools i={i} n={list.length} onMove={(d) => put(L.path, move(list, i, d))} onDelete={() => put(L.path, list.filter((_, k) => k !== i))} /></header>
                       {L.simple
                         ? <Field label="Text"><input value={it} onChange={(e) => put(L.path, list.map((x, k) => (k === i ? e.target.value : x)))} /></Field>
