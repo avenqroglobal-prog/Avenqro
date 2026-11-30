@@ -20,6 +20,7 @@ async function call(path, { method = 'GET', body, form } = {}) {
   return data
 }
 
+const DEFAULT_LOGO = `${import.meta.env.BASE_URL}logo-avenqro.png`
 const move = (list, i, d) => { const j = i + d; if (j < 0 || j >= list.length) return list; const c = [...list]; [c[i], c[j]] = [c[j], c[i]]; return c }
 
 /* ---------- small building blocks ---------- */
@@ -328,7 +329,7 @@ function Brand({ remote, onLogo }) {
   const [err, setErr] = useState('')
   const ref = useRef(null)
   const x = b.items
-  const shown = x.logo || `${import.meta.env.BASE_URL}logo-seal.svg`
+  const shown = x.logo || DEFAULT_LOGO
   const send = async (file) => {
     if (!file) return
     if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') { setErr('Please use a PNG, JPG or WebP image (SVG is not supported).'); return }
@@ -338,22 +339,22 @@ function Brand({ remote, onLogo }) {
   const dz = useDropZone((f) => send(f[0]))
   return (
     <section>
-      <p className="lead">Upload the company logo. It replaces the round seal in the website header and footer, the browser tab icon, and this admin. A PNG with a transparent background looks best.</p>
+      <p className="lead">Upload the company logo. It replaces the current logo in the website header and footer, and in this admin. A PNG with a transparent background looks best.</p>
       <article className="card">
         <div className={`logo-drop dz ${dz.over ? 'dz--over' : ''}`} {...dz.props}>
           <figure className="logo-fig"><div className="logo-prev logo-prev--light"><img src={shown} alt="" /></div><figcaption>On light background</figcaption></figure>
-          <figure className="logo-fig"><div className="logo-prev logo-prev--dark"><img src={shown} alt="" /></div><figcaption>On dark background</figcaption></figure>
+          <figure className="logo-fig"><div className="logo-prev logo-prev--dark"><img src={shown} alt="" className={x.logo ? '' : 'invert'} /></div><figcaption>On dark background</figcaption></figure>
           <div className="logo-ctl">
             <input ref={ref} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; send(f) }} />
             <div className="logo-ctl__btns">
               <button type="button" className="ab ab--gold" disabled={busy} onClick={() => ref.current.click()}>{busy ? 'Uploading…' : x.logo ? 'Replace logo' : 'Upload logo'}</button>
               {x.logo && <button type="button" className="ab ab--ghost" onClick={() => b.setItems({ ...x, logo: '' })}>Use the default seal</button>}
             </div>
-            <small className="dz__hint">{x.logo ? 'Your logo is shown above.' : 'Showing the built-in seal.'} You can also drag a logo file onto this box.</small>
+            <small className="dz__hint">{x.logo ? 'Your logo is shown above.' : 'Showing the built-in Avenqro Global logo.'} You can also drag a logo file onto this box.</small>
             {err && <small className="err">{err}</small>}
           </div>
         </div>
-        <label className="check"><input type="checkbox" checked={x.logoShowText !== false} onChange={(e) => b.setItems({ ...x, logoShowText: e.target.checked })} /> Show the “AVENQRO – Global Exports &amp; Imports” text next to the logo <small>(turn off if your logo already contains the name)</small></label>
+        {x.logo && <label className="check"><input type="checkbox" checked={x.logoShowText !== false} onChange={(e) => b.setItems({ ...x, logoShowText: e.target.checked })} /> Show the “AVENQRO – Global Exports &amp; Imports” text next to the logo <small>(turn off if your logo already contains the name)</small></label>}
       </article>
       <SaveBar dirty={b.dirty} saving={b.saving} msg={b.msg} onSave={async () => { await b.save({ logo: x.logo, logoShowText: x.logoShowText !== false }); onLogo(x.logo) }} />
     </section>
@@ -595,7 +596,7 @@ export default function Admin() {
   return (
     <div className="admin">
       <header className="admin__bar">
-        <div className="admin__brand"><img src={logo || `${import.meta.env.BASE_URL}logo-seal.svg`} alt="" className="admin__logo" /><div><strong>Avenqro admin</strong><small>{user.email}</small></div></div>
+        <div className="admin__brand"><img src={logo || DEFAULT_LOGO} alt="" className="admin__logo" /><div><strong>Avenqro admin</strong><small>{user.email}</small></div></div>
         <div><a className="ab ab--ghost" href="/" target="_blank" rel="noreferrer">View website ↗</a> <button className="ab ab--ghost" onClick={() => signOut(auth)}>Sign out</button></div>
       </header>
       <nav className="admin__tabs" aria-label="Sections">{TABS.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</nav>
@@ -615,7 +616,7 @@ export default function Admin() {
 function Gate({ logo, title, text, msg, children }) {
   return (
     <div className="gate"><div className="gate__box">
-      <img src={logo || `${import.meta.env.BASE_URL}logo-seal.svg`} alt="" className="gate__logo" />
+      <img src={logo || DEFAULT_LOGO} alt="" className="gate__logo" />
       <h1>{title}</h1>{text && <p>{text}</p>}{msg && <p className="err">{msg}</p>}{children}
     </div></div>
   )
