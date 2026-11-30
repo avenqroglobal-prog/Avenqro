@@ -5,7 +5,7 @@ import { API, DEFAULTS, initialsOf } from '../remote.js'
 import { youtubeId } from '../data.js'
 
 const SPEC_LABELS = ['Origin', 'Grading', 'Packing', 'Shipping']
-const TABS = [['products', 'Products'], ['markets', 'Countries'], ['gallery', 'Gallery'], ['team', 'Team'], ['contact', 'Contact info'], ['enquiries', 'Enquiries']]
+const TABS = [['products', 'Products'], ['markets', 'Countries'], ['gallery', 'Gallery'], ['team', 'Team'], ['contact', 'Contact info'], ['brand', 'Logo'], ['enquiries', 'Enquiries']]
 
 async function call(path, { method = 'GET', body, form } = {}) {
   const token = auth?.currentUser ? await auth.currentUser.getIdToken() : null
@@ -35,10 +35,10 @@ function useDropZone(onFiles) {
     },
   }
 }
-async function uploadFile(file) {
+async function uploadFile(file, { png = false } = {}) {
   const isVideo = file.type.startsWith('video/')
-  const blob = isVideo ? file : await shrink(file)
-  const fd = new FormData(); fd.append('file', blob, isVideo ? file.name : 'photo.jpg')
+  const blob = isVideo ? file : png ? await shrink(file, 800, 'image/png') : await shrink(file)
+  const fd = new FormData(); fd.append('file', blob, isVideo ? file.name : png ? 'logo.png' : 'photo.jpg')
   const r = await call('upload.php', { method: 'POST', form: fd })
   return { url: r.url, isVideo }
 }
@@ -74,14 +74,14 @@ function PhotoField({ value, onChange, label = 'Photo' }) {
   )
 }
 // Phone photos are big; shrink to max 1600px wide JPEG before uploading.
-function shrink(file, max = 1600) {
+function shrink(file, max = 1600, type = 'image/jpeg') {
   return new Promise((resolve, reject) => {
     const img = new Image()
     img.onload = () => {
       const r = Math.min(1, max / img.width)
       const c = document.createElement('canvas'); c.width = Math.round(img.width * r); c.height = Math.round(img.height * r)
       c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
-      c.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not read that image.'))), 'image/jpeg', 0.85)
+      c.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not read that image.'))), type, 0.85)
       URL.revokeObjectURL(img.src)
     }
     img.onerror = () => reject(new Error('Could not read that image.'))
@@ -248,6 +248,42 @@ function Gallery({ remote }) {
   )
 }
 
+
+function Brand({ remote, onLogo }) {
+  const b = useBlock('brand', remote, DEFAULTS.brand)
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const ref = useRef(null)
+  const x = b.items
+  const send = async (file) => {
+    if (!file) return
+    if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') { setErr('Please use a PNG, JPG or WebP image (SVG is not supported).'); return }
+    setBusy(true); setErr('')
+    try { b.setItems({ ...x, logo: (await uploadFile(file, { png: true })).url }) } catch (e) { setErr(e.message) } finally { setBusy(false) }
+  }
+  const dz = useDropZone((f) => send(f[0]))
+  return (
+    <section>
+      <p className="lead">Upload the company logo. It replaces the round seal in the website header and footer, the browser tab icon, and this admin. A PNG with a transparent background looks best.</p>
+      <article className="card">
+        <div className={`logo-drop dz ${dz.over ? 'dz--over' : ''}`} {...dz.props}>
+          <div className="logo-prev logo-prev--light">{x.logo ? <img src={x.logo} alt="" /> : <img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" />}</div>
+          <div className="logo-prev logo-prev--dark">{x.logo ? <img src={x.logo} alt="" /> : <img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" />}</div>
+          <div className="photo__ctl">
+            <input ref={ref} type="file" accept="image/png,image/jpeg,image/webp" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; send(f) }} />
+            <button type="button" className="ab ab--gold" disabled={busy} onClick={() => ref.current.click()}>{busy ? 'Uploading…' : x.logo ? 'Replace logo' : 'Upload logo'}</button>
+            {x.logo && <button type="button" className="ab ab--ghost" onClick={() => b.setItems({ ...x, logo: '' })}>Use the default seal</button>}
+            <small className="dz__hint">or drag the logo file onto this box. {x.logo ? 'Shown on a light and a dark background (left and middle).' : 'Currently showing the built-in seal.'}</small>
+            {err && <small className="err">{err}</small>}
+          </div>
+        </div>
+        <label className="check"><input type="checkbox" checked={x.logoShowText !== false} onChange={(e) => b.setItems({ ...x, logoShowText: e.target.checked })} /> Show the “AVENQRO – Global Exports &amp; Imports” text next to the logo <small>(turn off if your logo already contains the name)</small></label>
+      </article>
+      <SaveBar dirty={b.dirty} saving={b.saving} msg={b.msg} onSave={async () => { await b.save({ logo: x.logo, logoShowText: x.logoShowText !== false }); onLogo(x.logo) }} />
+    </section>
+  )
+}
+
 function Team({ remote }) {
   const b = useBlock('team', remote?.map((p) => ({ name: p.name, role: p.role, phone: p.phone || '', image: p.image || '' })), DEFAULTS.team.map((p) => ({ name: p.name, role: p.role, phone: p.phone || '', image: p.image || '' })))
   const set = (i, patch) => b.setItems(b.items.map((p, k) => (k === i ? { ...p, ...patch } : p)))
@@ -345,6 +381,9 @@ export default function Admin() {
   const [remote, setRemote] = useState(null)
   const [tab, setTab] = useState('products')
   const [msg, setMsg] = useState('')
+  const [logo, setLogo] = useState('')
+
+  useEffect(() => { fetch(`${API}/content.php`).then((r) => r.json()).then((d) => setLogo(d?.brand?.logo || '')).catch(() => {}) }, [])
 
   useEffect(() => {
     if (!auth) { setUser(null); return }
@@ -369,16 +408,16 @@ export default function Admin() {
     }
   }
 
-  if (!firebaseReady) return <Gate title="Admin not configured" text="The Firebase settings (VITE_FIREBASE_…) are missing from this build. Add them in Hostinger and redeploy." />
-  if (user === undefined) return <Gate title="Loading…" />
-  if (!user) return <Gate title="Avenqro admin" text="Sign in with the company Google account to manage the website." msg={msg}><button className="ab ab--solid big" onClick={login}><GoogleG /> Sign in with Google</button></Gate>
-  if (state === 'checking') return <Gate title="Checking access…" />
-  if (state === 'denied') return <Gate title="No access" text={msg || 'This account is not allowed to manage the site.'}><button className="ab ab--ghost big" onClick={() => signOut(auth)}>Sign out and use another account</button></Gate>
+  if (!firebaseReady) return <Gate logo={logo} title="Admin not configured" text="The Firebase settings (VITE_FIREBASE_…) are missing from this build. Add them in Hostinger and redeploy." />
+  if (user === undefined) return <Gate logo={logo} title="Loading…" />
+  if (!user) return <Gate logo={logo} title="Avenqro admin" text="Sign in with the company Google account to manage the website." msg={msg}><button className="ab ab--solid big" onClick={login}><GoogleG /> Sign in with Google</button></Gate>
+  if (state === 'checking') return <Gate logo={logo} title="Checking access…" />
+  if (state === 'denied') return <Gate logo={logo} title="No access" text={msg || 'This account is not allowed to manage the site.'}><button className="ab ab--ghost big" onClick={() => signOut(auth)}>Sign out and use another account</button></Gate>
 
   return (
     <div className="admin">
       <header className="admin__bar">
-        <div className="admin__brand"><img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" width="38" height="38" /><div><strong>Avenqro admin</strong><small>{user.email}</small></div></div>
+        <div className="admin__brand"><img src={logo || `${import.meta.env.BASE_URL}logo-seal.svg`} alt="" className="admin__logo" /><div><strong>Avenqro admin</strong><small>{user.email}</small></div></div>
         <div><a className="ab ab--ghost" href="/" target="_blank" rel="noreferrer">View website ↗</a> <button className="ab ab--ghost" onClick={() => signOut(auth)}>Sign out</button></div>
       </header>
       <nav className="admin__tabs" aria-label="Sections">{TABS.map(([k, l]) => <button key={k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{l}</button>)}</nav>
@@ -386,6 +425,7 @@ export default function Admin() {
         {tab === 'products' && <Products remote={remote.products} />}
         {tab === 'markets' && <Markets remote={remote.markets} />}
         {tab === 'gallery' && <Gallery remote={remote.gallery} />}
+        {tab === 'brand' && <Brand remote={remote.brand} onLogo={setLogo} />}
         {tab === 'team' && <Team remote={remote.team} />}
         {tab === 'contact' && <Contact remote={remote.contact} />}
         {tab === 'enquiries' && <Enquiries />}
@@ -393,10 +433,10 @@ export default function Admin() {
     </div>
   )
 }
-function Gate({ title, text, msg, children }) {
+function Gate({ logo, title, text, msg, children }) {
   return (
     <div className="gate"><div className="gate__box">
-      <img src={`${import.meta.env.BASE_URL}logo-seal.svg`} alt="" width="72" height="72" />
+      <img src={logo || `${import.meta.env.BASE_URL}logo-seal.svg`} alt="" className="gate__logo" />
       <h1>{title}</h1>{text && <p>{text}</p>}{msg && <p className="err">{msg}</p>}{children}
     </div></div>
   )

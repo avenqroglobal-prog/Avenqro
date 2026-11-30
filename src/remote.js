@@ -7,6 +7,7 @@ export const API = (import.meta.env.VITE_API_BASE || '/api').replace(/\/$/, '')
 // Pristine copy of the built-in content, taken before anything is overridden (the admin starts from this).
 export const DEFAULTS = JSON.parse(JSON.stringify({
   products: PRODUCTS, markets: MARKETS, team: TEAM, gallery: GALLERY,
+  brand: { logo: '', logoShowText: true },
   contact: { phone: CONTACT.phone, whatsapp: CONTACT.whatsapp, email: CONTACT.email, address: CONTACT.address, mapUrl: CONTACT.mapUrl, instagram: BRAND.instagram },
 }))
 
@@ -38,6 +39,16 @@ export function applyContent(data) {
     replace(GALLERY, data.gallery.filter((g) => g && str(g.src)).map((g) => ({
       type: g.type === 'video' ? 'video' : 'image', src: str(g.src), alt: str(g.alt) || 'Avenqro', tag: str(g.tag), c: str(g.c) || '#E3B65C', cls: str(g.cls),
     })))
+  }
+  const br = data.brand
+  if (br && typeof br === 'object') {
+    BRAND.logo = str(br.logo).trim()
+    BRAND.logoShowText = br.logoShowText !== false
+    if (BRAND.logo && typeof document !== 'undefined') {
+      let l = document.querySelector('link[rel="icon"]')
+      if (!l) { l = document.createElement('link'); l.rel = 'icon'; document.head.appendChild(l) }
+      l.removeAttribute('type'); l.href = BRAND.logo
+    }
   }
   const c = data.contact
   if (c && typeof c === 'object') {

@@ -1174,3 +1174,7 @@ html,body{max-width:100%;overflow-x:hidden}
 .gallery__play{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;display:grid;place-items:center;color:#0B1B36;background:linear-gradient(180deg,#F0CB77,#D29A35);box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:2;pointer-events:none}
 .gallery__play svg{margin-left:3px}
 .lightbox__video{width:min(94vw,1100px);height:min(80vh,620px);max-height:80vh;background:#000;border:0;border-radius:12px;object-fit:contain}
+
+/* custom uploaded logo */
+.logo__seal.logo__seal--custom{width:auto;height:52px;max-width:150px;border-radius:0;object-fit:contain;filter:none}
+.logo--center .logo__row .logo__seal.logo__seal--custom{height:46px;width:auto}
