@@ -1209,3 +1209,10 @@ html,body{max-width:100%;overflow-x:hidden}
   .topbar__links .topbar__mail{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 }
 @media (max-width:420px){.topbar__socials .topbar__icon{display:none}.topbar__inner{font-size:12px}.topbar__socials .topbar__social{font-size:12px}}
+
+.certs li{padding:0;display:block;text-align:center;font-weight:400}
+.certs li>a,.certs .cert__in{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px;height:100%;color:inherit;text-decoration:none}
+.certs li strong{color:var(--ink,#0B1B36);font-weight:700}.certs li small{color:var(--muted);font-size:14px}
+.certs li em{font-style:normal;font-weight:600;color:var(--accent);font-size:14px}
+.certs li>a:hover{background:rgba(227,182,92,.08)}
+.cert__pdf{display:grid;place-items:center;width:56px;height:64px;border-radius:6px;background:#C62828;color:#fff;font-weight:800;letter-spacing:.06em;font-size:15px}

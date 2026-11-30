@@ -36,6 +36,10 @@ function useDropZone(onFiles) {
   }
 }
 async function uploadFile(file, { png = false } = {}) {
+  if (file.type === 'application/pdf') {
+    const fd = new FormData(); fd.append('file', file, 'certificate.pdf')
+    return { url: (await call('upload.php', { method: 'POST', form: fd })).url }
+  }
   const isVideo = file.type.startsWith('video/')
   const blob = isVideo ? file : png ? await shrink(file, 800, 'image/png') : await shrink(file)
   const fd = new FormData(); fd.append('file', blob, isVideo ? file.name : png ? 'logo.png' : 'photo.jpg')
@@ -67,6 +71,33 @@ function PhotoField({ value, onChange, label = 'Photo' }) {
           {value && <button type="button" className="ab ab--ghost" onClick={() => onChange('')}>Remove</button>}
           <small className="dz__hint">or drag a photo onto this box</small>
           <input className="photo__url" placeholder="or paste an image link" value={value || ''} onChange={(e) => onChange(e.target.value)} />
+          {err && <small className="err">{err}</small>}
+        </div>
+      </div>
+    </div>
+  )
+}
+function PdfField({ value, onChange, label = 'Certificate PDF (optional)' }) {
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const ref = useRef(null)
+  const send = async (file) => {
+    if (!file) return
+    if (file.type !== 'application/pdf') { setErr('Please choose a PDF file.'); return }
+    setBusy(true); setErr('')
+    try { onChange((await uploadFile(file)).url) } catch (x) { setErr(x.message) } finally { setBusy(false) }
+  }
+  const dz = useDropZone((files) => send(files[0]))
+  return (
+    <div className="af photo">
+      <span>{label}</span>
+      <div className={`photo__row dz ${dz.over ? 'dz--over' : ''}`} {...dz.props}>
+        <div className="photo__ctl">
+          <input ref={ref} type="file" accept="application/pdf" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; send(f) }} />
+          <button type="button" className="ab ab--gold" disabled={busy} onClick={() => ref.current.click()}>{busy ? 'Uploading…' : value ? 'Replace PDF' : 'Upload PDF'}</button>
+          {value && <a className="ab ab--ghost" href={value} target="_blank" rel="noreferrer">Open PDF ↗</a>}
+          {value && <button type="button" className="ab ab--ghost" onClick={() => onChange('')}>Remove</button>}
+          <small className="dz__hint">or drag a PDF onto this box (up to 10 MB)</small>
           {err && <small className="err">{err}</small>}
         </div>
       </div>
@@ -412,13 +443,14 @@ const SECTIONS = [
   { id: 'process', title: 'How we work', fields: [T('process.label', 'Section label'), T('process.title', 'Heading', 'text', MARK), T('process.docsTitle', 'Documents box title'), T('process.docsText', 'Documents box text', 'area')], lists: [{ path: 'process.steps', label: 'Step', add: '+ Add step', title: 'title', blank: { title: '', text: '' }, fields: [T('title', 'Title'), T('text', 'Text', 'area')] }, { path: 'process.docs', label: 'Document', add: '+ Add document', simple: true }] },
   { id: 'gallery', title: 'Gallery & team headings', fields: [T('gallery.label', 'Gallery label'), T('gallery.title', 'Gallery heading', 'text', MARK), T('gallery.hint', 'Gallery hint line'), T('team.label', 'Team label'), T('team.title', 'Team heading', 'text', MARK)] },
   { id: 'testimonials', title: 'Client feedback (hidden while empty)', fields: [T('testimonials.label', 'Section label'), T('testimonials.title', 'Heading')], lists: [{ path: 'testimonials.items', label: 'Testimonial', add: '+ Add testimonial', title: 'name', blank: { name: '', role: '', text: '' }, fields: [T('name', 'Name'), T('role', 'Company / role'), T('text', 'What they said', 'area')] }] },
-  { id: 'certs', title: 'Certificates (hidden while empty)', fields: [T('certs.label', 'Section label'), T('certs.title', 'Heading')], lists: [{ path: 'certs.items', label: 'Certificate', add: '+ Add certificate', title: 'name', blank: { name: '', text: '', image: '' }, fields: [T('name', 'Name'), T('text', 'Details', 'area'), T('image', 'Photo / badge', 'photo')] }] },
+  { id: 'certs', title: 'Certificates (hidden while empty)', fields: [T('certs.label', 'Section label'), T('certs.title', 'Heading')], lists: [{ path: 'certs.items', label: 'Certificate', add: '+ Add certificate', title: 'name', blank: { name: '', text: '', image: '', file: '' }, fields: [T('name', 'Name'), T('text', 'Details', 'area'), T('image', 'Photo / badge (shown on the card)', 'photo'), T('file', 'Certificate PDF (opens when a visitor clicks)', 'pdf')] }] },
   { id: 'cta', title: 'Free-quote banner', fields: [T('cta.eyebrow', 'Small label'), T('cta.title', 'Heading', 'text', MARK), T('cta.text', 'Text', 'area'), T('cta.button', 'Main button text'), T('cta.link', 'Second link text')] },
   { id: 'contact', title: 'Contact section text', fields: [T('contact.label', 'Section label'), T('contact.title', 'Heading', 'text', MARK), T('contact.heading', 'Left box heading'), T('contact.text', 'Left box text', 'area')] },
 ]
 function Inp({ f, value, onChange }) {
   const v = f.type === 'csv' ? (Array.isArray(value) ? value.join(', ') : '') : (value ?? '')
   if (f.type === 'photo') return <PhotoField value={v} onChange={onChange} label={f.label} />
+  if (f.type === 'pdf') return <PdfField value={v} onChange={onChange} label={f.label} />
   return (
     <Field label={f.label} hint={f.hint}>
       {f.type === 'area' ? <textarea rows="3" value={v} onChange={(e) => onChange(e.target.value)} />

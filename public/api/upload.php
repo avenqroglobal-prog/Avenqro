@@ -10,14 +10,20 @@ $maxVid = (int)($c['MAX_VIDEO_MB'] ?? 100) * 1024 * 1024;
 $f = $_FILES['file'] ?? null;
 if (!$f || $f['error'] !== UPLOAD_ERR_OK) respond(400, ['error' => 'No file received (or it is larger than the server allows).']);
 $mime = (new finfo(FILEINFO_MIME_TYPE))->file($f['tmp_name']);
+$isPdf = $mime === 'application/pdf';
 $video = ['video/mp4' => 'mp4', 'video/webm' => 'webm'][$mime] ?? null;
-if ($video) {
+if ($isPdf) {
+  $maxPdf = (int)($c['MAX_PDF_MB'] ?? 10) * 1024 * 1024;
+  if ($f['size'] > $maxPdf) respond(413, ['error' => 'PDF is too large (limit ' . (int)($maxPdf / 1048576) . ' MB).']);
+  if (strncmp(file_get_contents($f['tmp_name'], false, null, 0, 5), '%PDF-', 5) !== 0) respond(415, ['error' => 'That is not a valid PDF.']);
+  $ext = 'pdf';
+} elseif ($video) {
   if ($f['size'] > $maxVid) respond(413, ['error' => 'Video is too large (limit ' . (int)($maxVid / 1048576) . ' MB). Compress it, or paste a YouTube link instead.']);
   $ext = $video;
 } else {
   if ($f['size'] > $maxImg) respond(413, ['error' => 'Image is too large.']);
   $ext = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'][$mime] ?? null;
-  if (!$ext || @getimagesize($f['tmp_name']) === false) respond(415, ['error' => 'Only JPG, PNG, WebP images or MP4/WebM videos are allowed.']);
+  if (!$ext || @getimagesize($f['tmp_name']) === false) respond(415, ['error' => 'Only JPG, PNG, WebP images, PDFs or MP4/WebM videos are allowed.']);
 }
 $dir = media_primary_dir();
 if (!is_dir($dir) && !@mkdir($dir, 0755, true)) respond(500, ['error' => 'Cannot create the uploads folder.']);
