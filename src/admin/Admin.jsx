@@ -429,7 +429,7 @@ const setP = (o, p, v) => {
 const T = (path, label, type = 'text', hint) => ({ path, label, type, hint })
 const MARK = 'Tip: wrap words in [[double square brackets]] to show them in gold.'
 const SECTIONS = [
-  { id: 'top', title: 'Top bar & footer', fields: [T('topTag', 'Tagline in the top bar'), T('footer.about', 'Footer description', 'area'), T('footer.credit', 'Footer credit line')] },
+  { id: 'top', title: 'Top bar & footer', fields: [T('topTag', 'Tagline in the top bar'), T('footer.about', 'Footer description', 'area'), T('footer.creditText', 'Footer credit text'), T('footer.creditHandle', 'Footer credit Instagram name', 'text', 'without the @')] },
   { id: 'hero', title: 'Home banner (slides)', fields: [], lists: [{
     path: 'hero.slides', label: 'Slide', add: '+ Add slide', title: 'title',
     blank: { kicker: '', title: 'New slide', text: '', image: '', tone: '#F4C453', cta: ['Learn more', '#products'] },

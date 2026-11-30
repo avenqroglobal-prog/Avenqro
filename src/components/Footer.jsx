@@ -34,7 +34,14 @@ export default function Footer() {
       <div className="footer__bottom">
         <div className="container footer__bar">
           <span>© {new Date().getFullYear()} {BRAND.full}. All rights reserved.</span>
-          <span>{SITE.footer.credit}</span>
+          <span className="footer__credit">
+            {SITE.footer.creditText}
+            {SITE.footer.creditHandle && (
+              <a href={`https://instagram.com/${SITE.footer.creditHandle.replace(/^@/, '')}`} target="_blank" rel="noreferrer" aria-label={`${SITE.footer.creditText} ${SITE.footer.creditHandle} on Instagram`}>
+                <InstagramIcon size={14} /> @{SITE.footer.creditHandle.replace(/^@/, '')}
+              </a>
+            )}
+          </span>
         </div>
       </div>
     </footer>

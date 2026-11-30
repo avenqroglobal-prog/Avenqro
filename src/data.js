@@ -248,6 +248,7 @@ export const SITE = {
   },
   footer: {
     about: 'Exporters of fresh produce and spices from India to the UAE, Qatar, UK, Europe, Australia, USA, Sri Lanka and Africa.',
-    credit: 'Developed by @kittus.dev',
+    creditText: 'Designed & developed by',
+    creditHandle: 'kittus.dev',
   },
 }
